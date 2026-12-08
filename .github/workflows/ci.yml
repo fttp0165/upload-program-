@@ -159,12 +159,15 @@ jobs:
       - name: 冒煙測試 /health(不接任何相依)
         run: |
           set -e
-          # 🐛 2026-12-08(PR #47 / T153):runner 是同一台 VM 的 dockerd,而下面的
-          # stop/rm 只在全部成功時才走到 —— 某次失敗留下的 `smoke` 容器讓之後每一次
-          # 建置都撞名(exit 125)。先清掉殘骸,並用 trap 保證不論成敗都清理。
-          docker rm -f smoke >/dev/null 2>&1 || true
-          trap 'docker rm -f smoke >/dev/null 2>&1 || true' EXIT
-          docker run -d --name smoke -p 18080:8080 \
+          # 🐛 2026-12-08(PR #47 / T153):runner 所在的 VM 是**共用的 dockerd**。
+          # 原本固定用容器名 `smoke` 與主機埠 18080:某次失敗建置留下的 `smoke` 讓之後
+          # 每次都撞名(exit 125);清掉之後又撞到 18080 已被佔用(其他專案的 CI 或程序)。
+          # 🔴 不要改回固定名稱 / 固定埠,也不要 `docker rm -f smoke` —— 在共用主機上
+          # 那可能刪掉別的專案正在跑的容器。改成:名稱帶本次執行編號(只屬於自己)、
+          # 主機埠交給 Docker 配一個空的,再用 `docker port` 查出來;trap 保證不論成敗都清理。
+          NAME="smoke-upload-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
+          docker run -d --name "$NAME" -p 127.0.0.1::8080 \
             -e PUBLIC_BASE_URL=https://catsapp.example.test \
             -e API_PREFIX=/upload \
             -e DATABASE_URL=postgresql+asyncpg://u:p@db:5432/upload_db \
@@ -174,22 +177,24 @@ jobs:
             -e S3_ENDPOINT_URL=http://minio:9000 -e S3_BUCKET=b \
             -e S3_ACCESS_KEY=a -e S3_SECRET_KEY=b \
             upload-program:ci
+          PORT=$(docker port "$NAME" 8080/tcp | head -n1 | sed 's/.*://')
+          echo "冒煙容器 ${NAME} 對應主機埠 ${PORT}"
           # 規約:啟動到 /health 回 200 不得超過 60 秒
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:18080/health >/dev/null 2>&1; then
+            if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then
               echo "✅ /health 在第 ${i} 秒回 200(未接 DB/MinIO)"
               break
             fi
-            [ "$i" = "60" ] && { echo "::error::/health 60 秒內未就緒"; docker logs smoke; exit 1; }
+            [ "$i" = "60" ] && { echo "::error::/health 60 秒內未就緒"; docker logs "$NAME"; exit 1; }
             sleep 1
           done
           # /ready 相反:相依不通就該回 503
-          CODE=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/ready)
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/ready")
           echo "/ready = ${CODE}(無相依時應為 503)"
           [ "$CODE" = "503" ] || { echo "::error::/ready 在相依不通時未回 503"; exit 1; }
           # SIGTERM 要能優雅關閉
-          docker stop -t 35 smoke
-          docker rm smoke
+          docker stop -t 35 "$NAME"
+          docker rm "$NAME"
 
       # 🔴 有 high / critical 即失敗
       # 2026-07-30 run #86:trivy-action 的 install.sh 從 GitHub Releases 資產域

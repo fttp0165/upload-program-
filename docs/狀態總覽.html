@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-08 17:13
-<strong>版本:</strong> v2.10</p>
+<strong>最後更新:</strong> 2026-12-08 17:42
+<strong>版本:</strong> v2.11</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -64,8 +64,8 @@ summary { cursor:pointer; color:#12228f; }
 </blockquote>
 <hr />
 <h2>1. 一句話</h2>
-<p><strong>線上是 <code>v0.4.4</code>(2026-12-08 15:24 換版,容器實測 <code>running 0.4.4</code>)。
-<code>v0.4.5</code>(T173 依設計稿優化介面)準備發布;安全修補順延為 <code>v0.4.6</code>(T154 等,待 Q4 裁示)。</strong></p>
+<p><strong>線上是 <code>v0.4.5</code>(2026-12-08 17:40 換版,容器實測 <code>running 0.4.5</code>)—— 依設計稿改版的介面已上線。
+下一版:教學導覽(T175,施工中);安全修補 <code>v0.4.6</code>(T154 等)待 Q4 裁示。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -82,15 +82,15 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>最後發布的 tag</td>
-<td><strong>v0.4.4</strong>(2026-12-08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
+<td><strong>v0.4.5</strong>(2026-12-08 17:27;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
 </tr>
 <tr>
 <td>VM 實測</td>
-<td><strong>v0.4.4</strong>(2026-12-08 15:24,<code>docker exec … APP_VERSION</code> → <code>running 0.4.4</code>)。換版前 compose 為 v0.4.3(即 v0.4.3 已於此前換上)</td>
+<td><strong>v0.4.5</strong>(2026-12-08 17:40,<code>docker exec … APP_VERSION</code> → <code>running 0.4.5</code>)</td>
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.5</strong>(T173 全站樣式 + 首頁改版;🟢 無 migration、無新 <code>.env</code> 變數;⚠ 全站外觀改變)</td>
+<td>未定:教學導覽(T175)施工中;安全修補 <strong>v0.4.6</strong> 待 Q4</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -142,7 +142,7 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.5:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.5:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-08 17:40</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -165,7 +165,7 @@ summary { cursor:pointer; color:#12228f; }
 </tbody>
 </table>
 <p>⚠ 全站外觀改變,換版後建議逐頁看一遍(特別是管理後台與教學頁)。</p>
-<h2>3a. v0.4.4:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
+<h2>3a. v0.4.4:上一版有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -545,6 +545,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.11</td>
+<td>2026-12-08 17:42</td>
+<td>Claude(Benny 貼 VM 換版輸出)</td>
+<td><strong>VM 實測改為 v0.4.5</strong>(17:40,<code>running 0.4.5</code>);§1 / §2 / §3 標題回寫</td>
+</tr>
 <tr>
 <td>v2.10</td>
 <td>2026-12-08 17:13</td>

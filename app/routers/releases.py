@@ -16,6 +16,7 @@ from ..models import ArtifactKind, ProjectRole, Release, ReleaseStatus, UploadSt
 from ..queries import query_releases
 from ..schemas import ReleaseCreate, ReleaseOut, ReleasePage, ReleaseReject, ReleaseUpdate
 from ..security import (
+    RELEASE_DELETE_MIN_ROLE,
     AdminUser,
     CurrentUser,
     DbSession,
@@ -346,25 +347,73 @@ async def reject_release(
     "/releases/{release_id}", status_code=status.HTTP_204_NO_CONTENT, summary="刪除版本"
 )
 async def delete_release(
-    release_id: str, request: Request, session: DbSession, identity: CurrentUser
+    release_id: str,
+    request: Request,
+    session: DbSession,
+    identity: CurrentUser,
+    confirm_version: Annotated[str, Query(max_length=64)] = "",
 ) -> Response:
-    release = await load_release(session, release_id)
-    await require_project_role(session, release.project, identity, ProjectRole.owner)
+    """刪除一個版本(API)。權限依版本狀態分級(T161,見 `RELEASE_DELETE_MIN_ROLE`)。
 
+    參數:release_id;`confirm_version`(query)—— **已發布**的版本必須帶,且與版本號相同。
+    回傳:204;已發布而確認不符回 422 `confirm-version-mismatch`。副作用:見 `delete_release_core`。
+    ⚠ T161 起 maintainer 可以刪**草稿**(原本一律要 owner);待審 / 已發布仍要 owner 或平台管理員。
+    ⚠ T161 起刪**已發布**版本要帶 `confirm_version`(原本 owner 送一個空的 DELETE 就刪掉)——
+    規則是 API 與網頁同一套,原本這一步只做在網頁上(獨立審查抓到)。
+    """
+    release = await load_release(session, release_id)
+    await require_project_role(
+        session, release.project, identity, RELEASE_DELETE_MIN_ROLE[release.status]
+    )
+    if not delete_confirmation_ok(release, confirm_version):
+        raise problems.unprocessable(
+            "confirm-version-mismatch",
+            "版本號確認不符",
+            f"刪除已發布的版本須帶 confirm_version,且與版本號完全相同(應為「{release.version}」)。",
+        )
+    await delete_release_core(session, request.app.state.storage, release, identity.user.id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+def delete_confirmation_ok(release: Release, confirm_version: str) -> bool:
+    """刪除前的確認是否通過:**已發布**的版本要(去掉前後空白後)逐字等於版本號,其他狀態不需要。
+
+    參數:release、confirm_version 使用者輸入的確認值。回傳:是否放行。副作用:無。
+
+    🔴 API 與網頁共用這一條(T161 審查補強):原本只寫在網頁表單裡,API 沒有這一步。
+    已發布要停一下:別人可能已經下載或引用了這一版的連結;草稿與待審只影響作者與管理員。
+    """
+    return release.status is not ReleaseStatus.published or confirm_version.strip() == release.version
+
+
+async def delete_release_core(session, storage, release: Release, actor_id) -> None:
+    """刪除一個版本:物件、資料列(檔案隨 CASCADE)、回扣專案容量、留 `release.delete` 稽核。
+
+    參數:session、storage、release(呼叫端已完成權限判斷)、actor_id 操作者 user id。
+    副作用:刪除物件儲存 `projects/<專案>/releases/<版本>/` 前綴、刪資料列、改 `total_bytes`、commit。
+
+    🔴 **API 與網頁共用這一份**(T161):刪物件、回扣容量、稽核只有一條路,
+    與 T148 的 `submit_for_review` 同一個理由 —— 第二條路徑最容易漏改。
+
+    ⚠ 順序維持「先刪物件、再刪資料列」(與後台刪專案相同):反過來的話物件刪除失敗
+    會留下**沒有任何資料列指向的孤兒**,而找孤兒的清理工具(T162)還不存在。
+    ⚠ 物件是**逐一**刪除的(T147),刪到一半失敗時前面幾個物件已經不在,例外往上拋、
+    資料列與容量都沒動(沒有 commit)—— 也就是「部分檔案已刪、版本還在」。
+    再呼叫一次會刪掉剩下的物件並完成刪除,所以呼叫端應該告訴使用者「請再按一次」,不是給 500。
+    """
     project = release.project
     # 刪除前先取:delete 之後這些屬性就過期了,而它們正是稽核唯一有價值的部分。
     release_id_value, label = release.id, f"{project.slug}:{release.version}"
     freed = sum(a.size_bytes for a in release.artifacts if a.upload_status is UploadStatus.ready)
-    await request.app.state.storage.delete_prefix(f"projects/{project.id}/releases/{release.id}/")
+    await storage.delete_prefix(f"projects/{project.id}/releases/{release.id}/")
     await session.delete(release)
     project.total_bytes = max(0, project.total_bytes - freed)
     record(
         session,
         action=AuditAction.release_delete,
-        actor_id=identity.user.id,
+        actor_id=actor_id,
         target_type="release",
         target_id=release_id_value,
         target_label=label,
     )
     await session.commit()
-    return Response(status_code=status.HTTP_204_NO_CONTENT)

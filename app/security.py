@@ -27,6 +27,7 @@ from .models import (
     Project,
     ProjectMember,
     ProjectRole,
+    ReleaseStatus,
     User,
     UserStatus,
     Visibility,
@@ -333,6 +334,32 @@ def may_manage_releases(role: ProjectRole | None, user: User) -> bool:
     if user.is_admin:
         return True
     return role is not None and _ROLE_RANK[role] >= _ROLE_RANK[ProjectRole.maintainer]
+
+
+# T161(Q7 裁示「依狀態分級」):刪除一個版本需要的最低專案角色。
+# 草稿只影響作者自己 → maintainer 即可;待審 / 已發布牽涉管理員的審核或別人的下載 → owner。
+# 平台管理員在 `require_project_role` 視同 owner,所以三種狀態都能刪。
+# 🔴 這張表是唯一的判準:API、網頁表單、按鈕要不要出現,全部查它,不各寫一份。
+RELEASE_DELETE_MIN_ROLE = {
+    ReleaseStatus.draft: ProjectRole.maintainer,
+    ReleaseStatus.pending_review: ProjectRole.owner,
+    ReleaseStatus.published: ProjectRole.owner,
+}
+
+
+def may_delete_release(role: ProjectRole | None, user: User, release_status: ReleaseStatus) -> bool:
+    """這個人能不能刪這個狀態的版本(網頁用來決定刪除鈕要不要出現)。
+
+    參數:role 當事人在該專案的角色(`None` = 非成員)、user 當事人、release_status 版本狀態。
+    回傳:能否刪除。副作用:無(純判斷)。
+
+    與 `may_manage_releases` 同一個道理:真正的把關在 `require_project_role`,這裡只決定入口;
+    但判準查的是同一張 `RELEASE_DELETE_MIN_ROLE`,兩邊才不會說法不一。
+    """
+    if user.is_admin:
+        return True
+    minimum = RELEASE_DELETE_MIN_ROLE[release_status]
+    return role is not None and _ROLE_RANK[role] >= _ROLE_RANK[minimum]
 
 
 async def require_project_role(

@@ -10,7 +10,7 @@
 
 import re
 
-from tests.conftest import auth, complete_kinds, make_user
+from tests.conftest import approve_as_admin, auth, complete_kinds, make_user
 
 BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 PREFIX = "/upload"
@@ -65,11 +65,14 @@ async def test_不需curl即可完成一輪上傳與發布(client, active_user):
     assert up.status_code == 201, up.text
     await complete_kinds(client, token, release_id)  # T65:發布需三類齊備
 
-    # 4. 發布(HTML 表單 POST)
+    # 4. 送審(HTML 表單 POST)
     published = await client.post(
         f"/releases/{release_id}/publish", headers=headers, follow_redirects=False
     )
     assert published.status_code in (302, 303), published.text
+    # 5. 管理員核准(T148:網頁送審不再直接上架 —— 原本這裡不用核准就斷言看得到,
+    #    正是靠 T123 的繞過才綠。改寫是需求變更的預期結果,下面的斷言一條都沒刪。)
+    await approve_as_admin(client, release_id)
 
     # 驗:專案頁看得到已發布的版本與下載按鈕
     page = await client.get("/projects/round-trip", headers=headers)
@@ -232,6 +235,7 @@ async def test_已發布的版本不給上傳(client, active_user):
         headers={**BROWSER, **auth(token)},
         follow_redirects=False,
     )
+    await approve_as_admin(client, release_id)  # T148:網頁送審後要核准才是「已發布」
 
     body = (await client.get(f"/releases/{release_id}/upload", headers={**BROWSER, **auth(token)})).text
     assert "已發布" in body

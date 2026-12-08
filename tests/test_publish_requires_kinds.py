@@ -106,5 +106,5 @@ async def test_上傳頁缺類_顯示缺項且發布鈕停用(client, active_use
     await complete_kinds(client, token, release_id)
     page = await client.get(f"/releases/{release_id}/upload", headers=headers)
     assert "目前還缺" not in page.text
-    assert ">發布這個版本</button>" in page.text
+    assert ">送審</button>" in page.text  # T148:按鈕改寫「送審」(按下去不是上架)
     assert "disabled" not in page.text

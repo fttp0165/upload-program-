@@ -114,7 +114,7 @@ async def test_未上傳的卡片標示尚缺(client, active_user):
 
 async def test_已發布版本沒有任何上傳卡片(client, active_user):
     """🔴 既有規則:發布後不可再變更檔案。改版不是放寬它的機會。"""
-    from tests.conftest import complete_kinds
+    from tests.conftest import approve_as_admin, complete_kinds
 
     _, token = active_user
     release_id = await _release(client, token)
@@ -128,6 +128,9 @@ async def test_已發布版本沒有任何上傳卡片(client, active_user):
         f"/releases/{release_id}/publish", headers={**BROWSER, **auth(token)}, follow_redirects=False
     )
     assert published.status_code in (302, 303), published.text
+    # T148:網頁送審後要核准才是「已發布」。不核准的話這條測的會是「待審」,
+    # 名實不符 —— 待審的鎖定另有 test_web_publish_review 釘住。
+    await approve_as_admin(client, release_id)
 
     body = await _page(client, token, release_id)
     assert _cards(body) == []

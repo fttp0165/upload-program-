@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-08 13:10
-<strong>版本:</strong> v2.09</p>
+<strong>最後更新:</strong> 2026-12-08 14:20
+<strong>版本:</strong> v2.10</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1002,6 +1002,13 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>Benny 截圖回報後台刪除 <code>fccid-downloader</code> 出現 500(trace 104d8986…);正式 log 指向 <code>storage.delete_prefix</code> 的 <code>delete_objects</code> → <code>MissingContentMD5</code>。🔴 <strong>根因:botocore ≥1.36 對 DeleteObjects 改送 CRC32、不附 Content-MD5,正式環境 MinIO RELEASE.2024-09-13 只認 MD5</strong>;四個呼叫點(後台刪專案、API 刪專案、刪版本、purge_issues)全部受影響,但失敗都在改 DB 之前,<strong>正式資料一致</strong>。改成逐一 <code>delete_object</code>(不需檢查碼標頭)+ 前綴必須非空且以 <code>/</code> 結尾的防呆(<code>FakeStorage</code> 同步);捨棄升級 MinIO(基礎設施風險)與 <code>when_required</code>(對 DeleteObjects 無效)。⚠ <strong>CI 為何沒抓到</strong>:其他測試全用 <code>FakeStorage</code>,從未執行真的 <code>ObjectStorage.delete_prefix</code> —— 新測試直接測真類別、只換假 S3 client;<strong>6 條新增(5 紅起步)+ 反向守門「只刪第一頁」→ 只有跨頁那條紅,全套 711</strong></td>
 </tr>
 <tr>
+<td>T148</td>
+<td>🔴 網頁「發布」改為送審(修 T123 審核繞過)</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「查看並優化上傳檔案與編輯說明」→ 計畫書 <code>plans/計畫_上傳檔案與版本說明優化_T148-T152.md</code>(草稿編 T146–T150,撞號改編)。🔴 <strong><code>web.py</code> 的網頁發布直接把狀態設成 <code>published</code>,一般使用者不經管理員核准就上架,也不留稽核</strong> —— T123 只改了 API 那條路徑。抽出 <code>submit_for_review()</code> 讓 API 與網頁共用;上傳頁:送審鈕只在草稿、待審中鎖定並顯示「審核中」、顯示退回理由、狀態中文化;教學頁同步改「送審」。⚠ 既有四條測試<strong>正是靠繞過才綠</strong>,改成送審後核准(斷言一條未刪)。🔴 反向守門用 AST 找指派語句(字串搜尋會抓到 docstring 裡的警告句)。<strong>8 條新增(7 紅起步),全套 719</strong></td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1329,6 +1336,12 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.10</td>
+<td>2026-12-08 14:20</td>
+<td>Claude(Benny 裁示先修審核繞過)</td>
+<td><strong>T148 🔴 網頁發布改為送審</strong>:網頁表單繞過 T123 審核直接上架、不留稽核 → 與 API 共用 <code>submit_for_review()</code>。計畫書 T148–T152 入庫(Q1-B、Q2-A、Q3-A)。<strong>719 passed</strong></td>
+</tr>
 <tr>
 <td>v2.09</td>
 <td>2026-12-08 13:10</td>

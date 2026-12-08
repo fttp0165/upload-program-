@@ -18,7 +18,8 @@ import re
 BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 
 # 教學清單的七步(與 help.html 的 <ol class="help-steps"> 同一組字)
-STEPS = ["登入", "等待開通", "建立專案", "建立版本", "上傳三類檔案", "發布", "分享與下載"]
+STEPS = ["登入", "等待開通", "建立專案", "建立版本", "上傳三類檔案", "送審", "分享與下載"]
+# T148:第六步由「發布」改為「送審」(網頁按鈕已是「送審」,管理員核准後才發布)。
 
 
 def _svgs(html: str) -> list[str]:
@@ -70,6 +71,29 @@ async def test_流程圖的七步與教學清單一致(client):
     for step in STEPS:
         assert step in flow, f"流程圖缺少步驟「{step}」"
         assert step in body
+
+
+async def test_教學清單的步驟標題就是STEPS(client):
+    """🔴 T148 遺留:原本只用 `step in body` 在**整頁**找子字串 —— 頁面別處只要還有
+    「發布」兩個字,清單第六步改了沒改都會過,所以流程圖剩下的「發布」一直沒被抓到。
+    這裡直接取 `<ol class="help-steps">` 每一步的 `<strong>`,逐項比對。
+    """
+    body = await _help(client)
+    ol = re.search(r'<ol class="help-steps">(.*?)</ol>', body, re.DOTALL)
+    assert ol is not None, "教學頁應有 <ol class=\"help-steps\">"
+    labels = re.findall(r"<li>\s*<strong>(.*?)</strong>", ol.group(1))
+    assert labels == STEPS
+
+
+async def test_流程圖不再把第六步寫成發布(client):
+    """🔴 網頁上沒有叫「發布」的按鈕(T148 起是「送審」),流程圖照舊寫會讓人找不到鈕。
+
+    只檢查流程圖(「快速上手」那張):其他圖談「發布規則」「已發布」是在講狀態,不是按鈕。
+    """
+    body = await _help(client)
+    flow = next(svg for svg in _diagrams(body) if "快速上手" in svg)
+    assert ">發布<" not in flow
+    assert "「發布」" not in flow
 
 
 async def test_頁面圖標出側欄與三個主要畫面(client):

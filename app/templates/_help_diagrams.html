@@ -21,7 +21,7 @@
 <figure class="help-figure">
   <svg class="help-svg" viewBox="0 0 880 250" role="img" aria-labelledby="dg-flow-t dg-flow-d">
     <title id="dg-flow-t">快速上手七步流程圖</title>
-    <desc id="dg-flow-d">登入 → 等待開通 → 建立專案 → 建立版本 → 上傳三類檔案 → 發布 → 分享與下載;其中發布必須三類檔案齊備才會亮起。</desc>
+    <desc id="dg-flow-d">登入 → 等待開通 → 建立專案 → 建立版本 → 上傳三類檔案 → 送審 → 分享與下載;其中送審必須三類檔案齊備才會亮起,管理員核准後才發布。</desc>
 
     <g fill="#ffffff" stroke="#e3e7f0">
       <rect x="8" y="24" width="196" height="58" rx="12"/>
@@ -53,7 +53,7 @@
       <text x="496" y="50">建立專案</text>
       <text x="716" y="50">建立版本</text>
       <text x="56" y="176">上傳三類檔案</text>
-      <text x="276" y="176">發布</text>
+      <text x="276" y="176">送審</text>
       <text x="496" y="176">分享與下載</text>
     </g>
     <g fill="#6b7280" font-size="11.5">
@@ -76,13 +76,13 @@
       <path d="M426 179h18m-4-4 4 4-4 4"/>
     </g>
 
-    {# 唯一的閘門:三類不齊,發布鈕不會亮——教學裡最常被問的一句 #}
+    {# 唯一的閘門:三類不齊,送審鈕不會亮——教學裡最常被問的一句(T148:按鈕由「發布」改「送審」) #}
     <g>
       <rect x="228" y="216" width="230" height="26" rx="8" fill="#eaf6ef" stroke="#2f9e5b"/>
-      <text x="243" y="234" font-size="12" fill="#1b2a6b">🔒 三類齊備,「發布」才會亮起</text>
+      <text x="243" y="234" font-size="12" fill="#1b2a6b">🔒 三類齊備,「送審」才會亮起</text>
     </g>
   </svg>
-  <figcaption>圖一:從登入到讓同事下載的七個步驟。發布是唯一有前置條件的一步。</figcaption>
+  <figcaption>圖一:從登入到讓同事下載的七個步驟。送審是唯一有前置條件的一步,管理員核准後同事才下載得到。</figcaption>
 </figure>
 
 {# --- 圖二:頁面圖(Benny 要的本體)---------------------------------------- #}
@@ -141,7 +141,7 @@
     <text x="460" y="114" font-size="11" fill="#6b7280">v1.1.0 最新版 + 下載</text>
     <text x="460" y="144" font-size="11" fill="#8a90a0">v1.0.0 歷史版本</text>
 
-    {# 上傳頁:三格卡片 + 發布鈕 #}
+    {# 上傳頁:三格卡片 + 送審鈕 #}
     <g fill="#f2f4f9" stroke="#e3e7f0">
       <rect x="680" y="64" width="56" height="56" rx="8"/>
       <rect x="744" y="64" width="56" height="56" rx="8"/>
@@ -164,19 +164,19 @@
     <g fill="#6b7280" font-size="11.5">
       <text x="200" y="212">找專案</text>
       <text x="432" y="212">看版本、開新版</text>
-      <text x="664" y="212">傳檔案、發布</text>
+      <text x="664" y="212">傳檔案、送審</text>
     </g>
     <rect x="200" y="232" width="668" height="30" rx="8" fill="#fdf3e3" stroke="#f2ddb8"/>
     <text x="214" y="252" font-size="11.5" fill="#a35c14">⚠ 首次登入的帳號是「待開通」:能看,但建立專案的入口要等管理員開通後才可用。</text>
   </svg>
-  <figcaption>圖二:頁面圖——側欄固定在每一頁,右邊三個畫面就是一輪發布會經過的全部地方。</figcaption>
+  <figcaption>圖二:頁面圖——側欄固定在每一頁,右邊三個畫面就是發一個新版本會經過的全部地方。</figcaption>
 </figure>
 
-{# --- 圖三:三類齊備與發布的關係 ------------------------------------------- #}
+{# --- 圖三:三類齊備與送審的關係 ------------------------------------------- #}
 <figure class="help-figure">
   <svg class="help-svg" viewBox="0 0 880 190" role="img" aria-labelledby="dg-kinds-t dg-kinds-d">
-    <title id="dg-kinds-t">三類齊備才能發布</title>
-    <desc id="dg-kinds-d">每一版必須有 doc 更新文件、binary 執行檔、source 原始碼包各至少一個;三類齊備後發布鈕才會亮起,缺任何一類都無法發布。</desc>
+    <title id="dg-kinds-t">三類齊備才能送審</title>
+    <desc id="dg-kinds-d">每一版必須有 doc 更新文件、binary 執行檔、source 原始碼包各至少一個;三類齊備後送審鈕才會亮起,缺任何一類都無法送審。</desc>
 
     <g fill="#ffffff" stroke="#e3e7f0">
       <rect x="8" y="24" width="180" height="86" rx="12"/>

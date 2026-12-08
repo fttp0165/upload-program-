@@ -190,9 +190,24 @@ class ObjectStorage:
             await s3.delete_object(Bucket=self._bucket, Key=key)
 
     async def delete_prefix(self, prefix: str) -> None:
+        """刪除某個前綴下的全部物件(刪專案 / 刪版本用)。
+
+        參數:prefix(例 `projects/{id}/`,🔴 呼叫端必須帶結尾 `/`,否則 p1 會連 p10 一起刪)。
+        回傳:None。副作用:刪除物件儲存中的物件;失敗時拋 ClientError。
+
+        🐛 T151 根因(後台刪除專案 500):原本用 `DeleteObjects` 批次刪除。botocore 1.36 起
+        該操作只送 `x-amz-checksum-crc32`、**不再送 `Content-MD5`**,而部署用的 MinIO
+        (RELEASE.2024-09)要求 `Content-MD5`,缺了就回 `MissingContentMD5`。
+        🔴 **不要改回 `delete_objects`**,除非 MinIO 已升級且有對真 MinIO 的測試 ——
+        逐一 `DeleteObject` 不需要任何 checksum 標頭,新舊 MinIO / botocore 都成立;
+        一個專案的物件數是「版本數 × 檔案數」,請求數的代價可以接受。
+
+        先列完再刪:邊分頁邊刪會讓 continuation token 指向已經變動的清單。
+        """
         async with self._client() as s3:
             paginator = s3.get_paginator("list_objects_v2")
+            keys: list[str] = []
             async for page in paginator.paginate(Bucket=self._bucket, Prefix=prefix):
-                keys = [{"Key": obj["Key"]} for obj in page.get("Contents", [])]
-                if keys:
-                    await s3.delete_objects(Bucket=self._bucket, Delete={"Objects": keys})
+                keys.extend(obj["Key"] for obj in page.get("Contents", []))
+            for key in keys:
+                await s3.delete_object(Bucket=self._bucket, Key=key)

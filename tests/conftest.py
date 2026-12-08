@@ -120,6 +120,9 @@ class FakeStorage:
         self.objects.pop(key, None)
 
     async def delete_prefix(self, prefix: str) -> None:
+        # 與 ObjectStorage 同一條防呆(T147):呼叫端若傳出不以 / 結尾的前綴,路由測試也要紅。
+        if not prefix or not prefix.endswith("/"):
+            raise ValueError(f"delete_prefix 的前綴必須非空且以 / 結尾:{prefix!r}")
         for key in [k for k in self.objects if k.startswith(prefix)]:
             del self.objects[key]
 

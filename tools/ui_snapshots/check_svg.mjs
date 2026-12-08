@@ -20,8 +20,9 @@ const checks = [
     texts(svg('10-help')).some((t) => /^\s*1\.\s*$/.test(t))],
   ['F 無序清單要有圓點(10 教學頁)', () =>
     texts(svg('10-help')).some((t) => /^\s*•\s*$/.test(t))],
-  ['G 內嵌圖示要帶顏色(04 作用中選單的白色圖示)', () =>
-    /<svg\b[^>]*\bcolor="rgb\(255, 255, 255\)"/.test(svg('04-project-new'))],
+  // T173 改版後:選單選中項是綠色淡底 + 綠色圖示(原本是藏青底 + 白色圖示)
+  ['G 內嵌圖示要帶顏色(04 作用中選單的綠色圖示)', () =>
+    /<svg\b[^>]*\bcolor="rgb\(8, 116, 86\)"/.test(svg('04-project-new'))],
   ['G 內嵌圖的文字要帶字型(10 教學流程圖)', () =>
     /<svg\b[^>]*\bfont-family="/.test(svg('10-help'))],
   ['B 多行文字框要換行(02 專案簡介在欄位的裁切框內至少兩行)', () => {
@@ -33,7 +34,8 @@ const checks = [
     svg('02-project').includes('data-role="select-arrow"') && svg('04-project-new').includes('data-role="select-arrow"')],
   ['D 檔案欄位不得寫死文字,要依瀏覽器語系(08)', () =>
     !svg('08-upload').includes('選擇檔案  未選擇任何檔案')],
-  ['H 頁面背景漸層要畫出來(01)', () => /<rect x="0" y="0" width="\d+" height="\d+" fill="url\(#grad-/.test(svg('01-home'))],
+  // T173 改版後:頁面背景改純色,漸層在首頁橫幅(.overview-hero)上
+  ['H 漸層背景要畫出來(01 首頁橫幅)', () => /<rect [^>]*fill="url\(#grad-/.test(svg('01-home'))],
   ['H 漸層色標不得是無效色(單位 px 要換算)', () => !/stop-color="[^"]*px"/.test(svg('01-home'))],
   ['I 漸層字要用漸層填字,不是畫成色塊(20)', () =>
     /<text\b[^>]*fill="url\(#grad-[^"]*"[^>]*>404/.test(svg('20-error-404'))],
@@ -41,8 +43,9 @@ const checks = [
     texts(svg('03-project-viewer')).some((t) => t.startsWith(' · ') && t.includes('次下載'))],
   ['K 透明度要整組套用,不是每個圖形各自套(08 停用的送審鈕)', () =>
     /<g opacity="0\.45"/.test(svg('08-upload'))],
-  ['K 透明底元素的陰影只畫外圈,不整塊填色(08 停用的送審鈕)', () =>
-    /<g opacity="0\.45"><rect [^>]*fill="none"[^>]*data-role="shadow"/.test(svg('08-upload'))],
+  // T173 改版後按鈕沒有陰影;這條改成「停用鈕的群組裡不得有整塊填色的陰影」
+  ['K 透明底元素的陰影不得整塊填色(08 停用的送審鈕)', () =>
+    !/<g opacity="0\.45"><rect [^>]*fill="rgba?\([^"]*"[^>]*data-role="shadow"/.test(svg('08-upload'))],
   ['L 單邊虛線要畫成虛線(06 刪除區上方的分隔線)', () => /stroke-dasharray/.test(svg('06-releases'))],
 ];
 

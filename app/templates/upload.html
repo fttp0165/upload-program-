@@ -78,7 +78,8 @@
             {% else %}
               <p class="upload-card-state muted">尚缺</p>
             {% endif %}
-            <input type="file" class="upload-file">
+            {# T173:檔案欄位要有可讀名稱 —— 三張卡片的欄位原本都沒有標籤,螢幕閱讀器只念得出「選擇檔案」。 #}
+            <input type="file" class="upload-file" aria-label="選擇{{ item.title }}檔案">
             <div class="form-actions">
               <button type="button" class="btn upload-start">
                 {% if existing %}換一個檔案{% else %}上傳{% endif %}

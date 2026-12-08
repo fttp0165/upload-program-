@@ -221,6 +221,24 @@
     </form>
     <p class="muted small">平台管理員一律看得到所有專案(稽核與維運需要)。</p>
 
+    {# T178:程式碼下載要不要申請。🔴 與可見性分開兩張表單:兩件事一起送,
+       改其中一個就得重新確認另一個,而手滑改錯可見性的代價高得多。 #}
+    <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/source-access') }}" class="inline-form">
+      <label>
+        <span>程式碼下載</span>
+        <select name="requires_approval">
+          <option value="1" {% if project.source_requires_approval %}selected{% endif %}>
+            需要申請 —— 非成員要你核准才能下載
+          </option>
+          <option value="0" {% if not project.source_requires_approval %}selected{% endif %}>
+            不需申請 —— 看得到專案的人都能直接下載
+          </option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-sm">儲存</button>
+    </form>
+    <p class="muted small">只影響程式碼;執行檔與說明一律可直接下載。私人專案仍只有成員看得到。</p>
+
     <h3 class="member-title">成員</h3>
     <ul class="member-list">
       {% for m in members %}

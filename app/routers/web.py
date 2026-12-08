@@ -51,7 +51,7 @@ from ..models import (
     UserStatus,
     Visibility,
 )
-from ..queries import query_projects, query_releases, ready_artifacts
+from ..queries import artifact_sort_key, query_projects, query_releases, ready_artifacts
 from ..quota import project_limit
 from ..schemas import (
     ProjectCommentCreate,
@@ -807,6 +807,48 @@ async def set_visibility(
     return _redirect(request, f"/projects/{slug}")
 
 
+@router.post("/projects/{slug}/source-access", summary="設定程式碼下載是否需要申請")
+async def set_source_access(
+    slug: str,
+    request: Request,
+    session: DbSession,
+    identity: OptionalUser,
+    requires_approval: Annotated[str, Form()] = "",
+) -> Response:
+    """切換「程式碼下載是否需要作者核准」(T178)。
+
+    參數:slug、requires_approval 表單值('1' 需要申請 / '0' 不需申請)。
+    回傳:303 回專案頁。副作用:改 `projects.source_requires_approval` + 一筆稽核。
+
+    🔴 權限比照可見性:**擁有者**(平台管理員視同擁有者)。它決定的是「誰拿得到原始碼」,
+       maintainer 能上傳不代表能替作者決定開放。
+    🔴 不認得的值**不改設定**,回專案頁:預設是「需要申請」,任何猜測都只能往嚴的方向,
+       而這裡最安全的猜測就是什麼都不做。
+    """
+    if identity is None:
+        return _login_redirect(request, f"/projects/{slug}")
+    project = await get_project(session, slug)
+    await require_project_role(session, project, identity, ProjectRole.owner)
+
+    if requires_approval not in ("0", "1"):
+        return _redirect(request, f"/projects/{slug}")
+    wanted = requires_approval == "1"
+
+    if wanted is not project.source_requires_approval:
+        project.source_requires_approval = wanted
+        record(
+            session,
+            action=AuditAction.project_set_source_access,
+            actor_id=identity.user.id,
+            target_type="project",
+            target_id=project.id,
+            target_label=f"{project.slug}:{'approval' if wanted else 'open'}",
+        )
+        await session.commit()
+        log.info("設定程式碼下載", extra={"project": project.slug, "requires_approval": wanted})
+    return _redirect(request, f"/projects/{slug}")
+
+
 @router.post("/projects/{slug}/members", summary="加入或調整成員(誰看得到)")
 async def add_member_form(
     slug: str,
@@ -1177,7 +1219,8 @@ async def upload_page(
             identity=identity,
             release=release,
             project=release.project,
-            artifacts=sorted(release.artifacts, key=lambda a: a.filename),
+            # T180:與專案頁同一個順序(執行檔 → 說明 → 程式碼),作者看到的就是同仁看到的。
+            artifacts=sorted(release.artifacts, key=artifact_sort_key),
             # JS 要打的端點:由伺服器算好前綴放進 data-* 屬性,
             # JS 不自己拼路徑(它不知道前綴是什麼)。
             upload_base=web_url(settings, f"/v1/releases/{release.id}/artifacts"),

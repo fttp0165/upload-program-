@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     DateTime,
     Enum,
     ForeignKey,
@@ -18,6 +19,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     Uuid,
+    true,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -179,6 +181,14 @@ class Project(Base):
     # 容量級距(F17);只有平台管理員能改,對應的上限位元組數見 app/quota.py。
     quota_tier: Mapped[QuotaTier] = mapped_column(
         _enum(QuotaTier, "quota_tier"), default=QuotaTier.standard, nullable=False
+    )
+    # T178:程式碼(source)下載要不要作者核准。由專案擁有者在專案頁設定。
+    # 🔴 預設 True = T142 的現行行為:既有專案與新專案都不會因為多了一個開關
+    #    就默默對非成員開放(Benny 2026-12-08 裁示:新專案預設「需要申請」)。
+    # 🔴 這個開關**不改可見性**:它只決定「看得到專案的人」能不能直接下載原始碼;
+    #    私人專案的原始碼仍然只有成員拿得到。判斷只寫在 `source_access.may_download()`。
+    source_requires_approval: Mapped[bool] = mapped_column(
+        Boolean, default=True, server_default=true(), nullable=False
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)

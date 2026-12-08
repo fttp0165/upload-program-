@@ -1,0 +1,167 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-owner
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link active" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.4</p>
+  </aside>
+
+
+<main class="page">
+
+
+
+  <h1>專案</h1>
+
+  
+
+  
+    <ul class="project-list">
+      
+        <li class="project">
+          <div class="project-head">
+            <a class="project-name" href="../02-project/index.html">影像處理工具組</a>
+            <code class="project-slug">image-toolkit</code>
+            
+          </div>
+          <p class="project-summary">批次轉檔、裁切與浮水印的小工具。支援 PNG / JPG / TIFF,可用命令列或拖放執行。</p>
+          
+            <p class="project-tags">
+              
+                <a class="tag" href="../01-home/index.html">批次</a>
+              
+                <a class="tag" href="../01-home/index.html">影像</a>
+              
+            </p>
+          
+        </li>
+      
+        <li class="project">
+          <div class="project-head">
+            <a class="project-name" href="#" data-href="/upload/projects/report-gen">測試報告產生器</a>
+            <code class="project-slug">report-gen</code>
+            
+          </div>
+          <p class="project-summary">把量測資料轉成制式報告。</p>
+          
+        </li>
+      
+    </ul>
+
+    
+
+  
+
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+</body>
+</html>

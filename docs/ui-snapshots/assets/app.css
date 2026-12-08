@@ -1,0 +1,1105 @@
+/* upload-program 全站樣式(T40 骨架;T56 依 UI 設計稿全面重塑)。
+ *
+ * 憲法第四條:一律 light 主題、白底深字;**不做依系統偏好自動切深色的 @media 查詢**,
+ * 也不載任何外部資源(內部平台不外連;而且錯誤頁正是在服務半殘時要顯示的東西)。
+ *
+ * 註:本檔刻意不出現那個媒體查詢的名稱字串——有一條測試直接以字串比對把關,
+ * 讓「哪天有人手滑加了深色模式」當場紅燈。
+ *
+ * T56 設計語言(2026-07-29,依設計稿):
+ *   主色藏青 + 強調綠、膠囊按鈕、白卡片 + 頂部藏青→綠漸層條、amber 警示徽章。
+ *   卡片漸層條與導航列雙圓 logo 一律用偽元素——不為裝飾增加標記。
+ */
+
+:root {
+  color-scheme: light;
+  /* 設計 token(對應設計稿) */
+  --ink: #1b2a6b;          /* 主色:藏青 */
+  --ink-strong: #152159;   /* 主色 hover */
+  --green: #2f9e5b;        /* 強調綠 */
+  --green-soft: #eaf6ef;
+  --bg-page: #eef0f5;      /* 頁面底 */
+  --surface: #ffffff;      /* 卡片 */
+  --fg: #24282f;
+  --fg-strong: #3d434f;
+  --fg-muted: #6b7280;
+  --fg-faint: #8a90a0;
+  --fg-ghost: #9aa3b8;
+  --line: #e3e7f0;
+  --line-soft: #f2f4f9;
+  --line-input: #d7ddea;
+  --amber: #a35c14;        /* 警示:未掃描/待開通 */
+  --amber-bg: #fdf3e3;
+  --amber-line: #f2ddb8;
+  --red: #a93226;
+  --red-bg: #fdf1f0;
+  --red-line: #f0c9c4;
+  /* T57:陰影改雙層(貼地 + 環境光)——單層陰影在淺灰底上顯得死平 */
+  --shadow: 0 1px 2px rgba(27, 42, 107, .06), 0 2px 10px rgba(27, 42, 107, .07);
+  --shadow-hover: 0 4px 10px rgba(27, 42, 107, .10), 0 14px 30px rgba(27, 42, 107, .15);
+  --grad: linear-gradient(90deg, #1b2a6b, #2f9e5b);
+  --mono: ui-monospace, Menlo, "Cascadia Code", Consolas, monospace;
+  /* 舊名沿用(避免漏改殘留) */
+  --bg: var(--surface);
+  --bg-soft: #f6f8fc;
+  --link: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  /* T57:頁面頂部加極淡的漸層 wash,收在 --bg-page 上——導航列下方不再一片死平。
+     終點色 = 頁底色,捲動再深也不會出現色階斷差。 */
+  background: linear-gradient(180deg, #e8ebf4 0, var(--bg-page) 20rem);
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  color: var(--fg);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+}
+
+/* 反白選取用強調綠——小地方,但整套配色的一致感就是靠這種地方 */
+::selection { background: #c9ead6; }
+
+a { color: var(--ink); }
+a:hover { color: var(--green); }
+
+/* T58:Bootstrap 5 進場(vendor 先載、本檔後載,本檔是佈景權威)。
+   reboot 的字級是 calc(...+vw) 流式標題、code 是粉紅——都不是本站的設計語言,
+   在此釘回。標題字級從此以本檔為準,不再依賴瀏覽器/框架預設。 */
+h1 { color: var(--ink); font-weight: 800; letter-spacing: .01em; font-size: 2rem; }
+h2 { color: var(--ink); font-weight: 700; font-size: 1.45rem; }
+code { color: inherit; }
+
+input:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible,
+textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* T58:Bootstrap 對 .btn / .nav-link 的 :focus-visible 是「outline: 0 + 藍光圈」,
+   選擇器權重壓過上面的全域規則——把焦點樣式搶回綠色系,不讓框架配色滲進來 */
+.btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: 0 1px 3px rgba(27, 42, 107, .28);
+}
+.nav-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* --- 導航列 --- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  padding: .8rem 1.5rem;
+  /* T57:半透明白 + 毛玻璃——sticky 疊在內容上時看得出層次;
+     不支援 backdrop-filter 的瀏覽器退回近乎不透明的白,可讀性不受影響 */
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* 品牌標誌(T80)
+ *
+ * 這裡原本是 `.nav-brand::before` —— 用一個藏青圓 + box-shadow 疊出綠圓,
+ * 「純偽元素、零標記」地近似設計稿的雙圓標誌。
+ * 2026-08-03 改為載入**入口網站的官方檔**(/static/logo.png):
+ * 偽元素畫得出形狀與比例,畫不出兩個橢圓之間交錯的白色鋸齒與 SPORTON LAB. 字樣,
+ * 於是使用者從 portal 首頁點進來,看到的是一個「很像但不一樣」的標記。
+ *
+ * 🔴 偽元素必須整段移除,不能只是被圖蓋住 —— 留著會在真圖旁邊再畫一個近似標記。
+ * (Keycloak login theme 那次就是兩層 header 各畫一個 logo,本機預覽的 DOM 只有
+ *  一層所以看起來正常,上線才發現;回歸斷言在 tests/test_branding.py。)
+ *
+ * 官方檔是 320×328 的透明底 PNG,略高於寬;固定高度 + width:auto 讓它按原比例縮,
+ * 不會被壓扁。
+ */
+.nav-brand-logo {
+  height: 22px;
+  width: auto;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.nav-search { flex: 1 1 14rem; margin: 0; }
+
+.nav-search input {
+  width: 100%;
+  max-width: 24rem;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f4f6fa;
+  color: var(--fg);
+  font: inherit;
+  font-size: .92rem;
+}
+
+/* T57:文字輸入類的 focus 統一為「藏青框 + 綠柔光圈」。
+   取代全域的 outline(對文字框而言 outline + 邊框變色是雙重框,顯得粗糙);
+   光圈本身就是清楚的可視焦點,無障礙不打折。 */
+.nav-search input:focus,
+.stack-form input[type="text"]:focus,
+.stack-form select:focus,
+.stack-form textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(47, 158, 91, .18);
+}
+
+/* T58:.nav-user 改為 Bootstrap 的 ul.navbar-nav——排列方向與收合交給框架
+   (桌面橫排、窄幅直列),本檔只管字級與配色 */
+.nav-user { font-size: .92rem; }
+.nav-name { color: var(--fg-muted); }
+.nav-link { text-decoration: none; color: var(--fg-strong); font-weight: 600; }
+
+/* T58:漢堡鈕。字元「☰」自繪——Bootstrap 的 .navbar-toggler-icon 是 data: URI,
+   會被 CSP(default-src 'self')擋下,而放寬 CSP 是 §4.10 紅線 */
+.nav-toggler {
+  border: none;
+  background: transparent;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ink);
+  padding: .3rem .6rem;
+}
+
+/* T58:使用者下拉選單(帳號設定/登出)佈景成本站卡片語言 */
+.dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+  padding: .5rem;
+  font-size: .92rem;
+}
+.dropdown-item {
+  border-radius: 8px;
+  padding: .45rem .9rem;
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+.dropdown-item:hover, .dropdown-item:focus { background: var(--green-soft); color: var(--ink); }
+.dropdown-divider { border-color: var(--line); opacity: 1; margin: .35rem .5rem; }
+
+/* 窄幅展開時,搜尋框與選單項目之間留呼吸空間 */
+.navbar-collapse .nav-search { margin: .4rem 0; }
+
+/* 登入/登出:藏青膠囊(設計稿的主要動作鈕) */
+.nav-pill {
+  background: var(--ink);
+  color: #ffffff;
+  padding: .42rem 1.1rem;
+  border-radius: 999px;
+  font-size: .88rem;
+}
+.nav-pill:hover { background: var(--ink-strong); color: #ffffff; }
+
+/* --- 內容區 --- */
+
+.page { max-width: 73rem; margin: 0 auto; padding: 2.2rem 2rem 5rem; }
+.lead { font-size: 1.02rem; color: var(--fg-muted); }
+.muted { color: var(--fg-faint); }
+
+/* 卡片基底:白面、12px 圓角、柔和陰影、頂部漸層條(偽元素,零標記) */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: none;   /* T58:Bootstrap 的 .card 會加 1px 框——本站卡片靠陰影不靠框線 */
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 1.4rem 1.6rem;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--grad);
+}
+
+/* --- 未登入首頁 hero(T56) --- */
+
+.hero { max-width: 44rem; margin: 3.2rem auto 0; text-align: center; }
+.hero h1 { font-size: 2.3rem; margin: 0 0 .8rem; }
+.hero .lead { max-width: 33rem; margin: 0 auto 2rem; }
+.hero .notice { background: transparent; border: none; padding: 0; }
+
+.hero-cta {
+  display: inline-block;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+  padding: .8rem 2.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  /* T57:整站唯一的主 CTA,給明顯一點的浮起陰影 */
+  box-shadow: 0 6px 16px rgba(27, 42, 107, .24);
+}
+.hero-cta:hover { background: var(--ink-strong); color: #ffffff; box-shadow: 0 8px 20px rgba(27, 42, 107, .30); }
+.hero-note { margin-top: .9rem; font-size: .88rem; color: var(--fg-faint); }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2.6rem;
+  text-align: left;
+}
+.feature h3 { margin: 0 0 .3rem; font-size: .95rem; color: var(--ink); }
+.feature p { margin: 0; font-size: .86rem; color: var(--fg-muted); }
+
+/* --- 錯誤頁 --- */
+
+.err-code {
+  font-size: 5.5rem;
+  font-weight: 800;
+  /* T57:大字狀態碼改漸層字(藏青→綠)。color 留作 background-clip 不支援時的退路 */
+  color: var(--ink);
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* 寬度收到文字本身再置中:漸層以元素為座標,滿版時置中的字只吃得到中段色 */
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-align: center;
+}
+.err-code + h1, .err-page h1 { text-align: center; }
+
+.err-detail {
+  background: var(--surface);
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.3rem 1.5rem;
+  margin: 1.2rem auto 1.5rem;
+  max-width: 40rem;
+}
+
+.err-meta { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }
+.err-meta dt { color: var(--fg-faint); font-size: .85rem; }
+.err-meta dd { margin: 0; font-family: var(--mono); font-size: .88rem; word-break: break-all; }
+
+.err-hint {
+  font-size: .88rem;
+  color: var(--fg-faint);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* --- 提示區塊 --- */
+
+.notice {
+  background: #f6f8fc;
+  border: 1px solid #dfe4f0;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  font-size: .95rem;
+  color: var(--fg-strong);
+}
+
+.notice.error {
+  background: var(--red-bg);
+  border-color: var(--red-line);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.filter-note { font-size: .92rem; }
+
+/* --- 首頁:專案卡片(T41 → T56 卡片化) --- */
+
+.project-list {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.1rem;
+}
+
+.project {
+  position: relative;
+  background: var(--surface);
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 1.3rem 1.4rem 1.2rem;
+  margin: 0;
+  /* T57:過渡收斂到檔尾的 reduced-motion 媒體區塊,關動畫的使用者就真的沒有動畫 */
+}
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--grad);
+}
+.project:hover { box-shadow: var(--shadow-hover); }
+
+.project-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.project-name { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+
+.project-slug {
+  color: var(--fg-faint);
+  font-family: var(--mono);
+  font-size: .8rem;
+}
+
+.badge {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--fg-muted);
+  background: #f0f2f8;
+  border: none;
+  border-radius: 999px;
+  padding: .12rem .65rem;
+  white-space: nowrap;
+}
+
+/* 警示徽章:未掃描 / 待開通 / 草稿(設計稿 amber) */
+.badge-warn {
+  color: var(--amber);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-line);
+}
+
+.badge-ok { color: var(--green); background: var(--green-soft); }
+
+.project-summary { margin: .45rem 0 0; color: var(--fg-muted); font-size: .9rem; }
+.project-tags { margin: .7rem 0 0; display: flex; gap: .4rem; flex-wrap: wrap; }
+
+.tag {
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--green);
+  background: var(--green-soft);
+  border: none;
+  border-radius: 999px;
+  padding: .18rem .7rem;
+}
+.tag:hover { color: #ffffff; background: var(--green); }
+
+.pager { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; }
+.pager a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .4rem 1.1rem;
+}
+/* T57:hover 直接填色——「這是一顆可以按的按鈕」不該用猜的 */
+.pager a:hover { border-color: var(--ink); background: var(--ink); color: #ffffff; }
+
+/* --- 專案頁(T42) --- */
+
+.project-header { border-bottom: none; padding-bottom: .4rem; }
+.project-header h1 { margin-bottom: .35rem; font-size: 1.8rem; }
+.project-header .project-head { margin: 0 0 .5rem; }
+
+.latest {
+  position: relative;
+  margin-top: 1.4rem;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 1.5rem 1.8rem 1.6rem;
+}
+.latest::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--grad);
+}
+.latest h2 { font-size: .8rem; letter-spacing: .1em; color: var(--fg-faint); margin: 0 0 .8rem; }
+
+.release-head { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin: 0; }
+.release-version { font-weight: 800; font-size: 1.35rem; color: var(--ink); }
+.release-notes { white-space: pre-wrap; margin: .5rem 0 1rem; color: var(--fg-strong); }
+
+/* T121:草稿的「繼續編輯」入口。刻意做成連結而不是 .btn——
+   它與旁邊的「草稿」徽章是一組(狀態 + 該狀態下唯一能做的事),
+   做成實心按鈕會比版本號本身還搶眼。 */
+.release-edit {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.release-edit:hover { color: var(--ink-strong); }
+
+/* T161:刪除表單。放在每一版展開內容的最底下,與下載鈕隔開,避免誤按;
+   窄螢幕時欄位與按鈕各佔一行(flex-wrap),長版本號不撐破。 */
+.release-delete {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line, #e3e7f0);
+}
+.release-delete label { flex-basis: 100%; overflow-wrap: anywhere; }
+.release-delete input { min-width: 10em; max-width: 100%; }
+
+/* T125:版本建立者。與 T118 專案頁的擁有者同一個視覺分量——
+   它是輔助資訊,不該跟版本號搶。 */
+.release-author { font-size: .8rem; white-space: nowrap; }
+
+/* T124 專案留言板 */
+.comments { margin-top: 2.5rem; }
+.comment-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.comment {
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: .9rem 1.2rem;
+  margin-bottom: .8rem;
+}
+.comment-head {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin: 0 0 .4rem;
+  font-size: .85rem;
+}
+.comment-head form { margin: 0; }
+.comment-body { color: var(--fg-strong); }
+.comment-body > :first-child { margin-top: 0; }
+.comment-body > :last-child { margin-bottom: 0; }
+
+/* 刪除是低調動作,不做成實心按鈕——它不該跟「送出回饋」搶注意力 */
+.btn-plain {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--fg-faint);
+  font: inherit;
+  font-size: .82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.btn-plain:hover { color: var(--red); }
+
+.artifact-list { list-style: none; margin: 0; padding: 0; }
+
+.artifact {
+  border: 1px solid #e8ecf5;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: .8rem;
+  background: var(--surface);
+}
+
+.artifact-head { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: .45rem 1.4rem;
+  font-weight: 700;
+  font-size: .9rem;
+  border: none;   /* T58:Bootstrap 的 .btn 有 1px 透明框,會把按鈕撐大 2px */
+  /* T57:主要動作鈕給一點「浮起」的實體感,hover 陰影加深(位移在動效區塊) */
+  box-shadow: 0 1px 3px rgba(27, 42, 107, .28);
+}
+.btn:hover { background: var(--ink-strong); color: #ffffff; box-shadow: 0 3px 8px rgba(27, 42, 107, .32); }
+
+.btn-green { background: var(--green); }
+.btn-green:hover { background: #27834c; }
+
+.artifact-meta,
+.info-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .3rem 1rem;
+  margin: .8rem 0 0;
+  font-size: .85rem;
+}
+
+.artifact-meta dt,
+.info-grid dt { color: var(--fg-faint); font-weight: 600; }
+
+.artifact-meta dd,
+.info-grid dd {
+  margin: 0;
+  font-family: var(--mono);
+  word-break: break-all;
+  color: var(--fg-strong);
+}
+
+.project-info {
+  margin-top: 1.4rem;
+  border-top: none;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.3rem 1.8rem 1.5rem;
+}
+.project-info h2 { font-size: .8rem; letter-spacing: .1em; color: var(--fg-faint); }
+
+/* 容量條:原生 progress(CSP 禁 inline style,動態寬度只有原生元素做得到) */
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 20rem;
+  height: 8px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-page);
+  accent-color: var(--green);
+  display: block;
+  margin-top: .4rem;
+}
+progress::-webkit-progress-bar { background: var(--bg-page); border-radius: 999px; box-shadow: inset 0 1px 2px rgba(27, 42, 107, .10); }
+progress::-webkit-progress-value { background: var(--grad); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--green); border-radius: 999px; }
+
+/* --- 版本歷史(T43) --- */
+
+.history-link { margin-top: 1.4rem; font-weight: 600; }
+
+.release-list { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+
+.release {
+  background: var(--surface);
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem 1.4rem;
+  margin-bottom: .7rem;
+}
+
+.release > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  flex-wrap: wrap;
+  list-style: none;   /* 自畫箭頭,關掉瀏覽器預設三角 */
+}
+.release > summary::-webkit-details-marker { display: none; }
+
+/* T57:摺疊箭頭——收合狀態現況完全看不出「可以展開」,這是可供性缺口不是裝飾 */
+.release > summary::after {
+  content: "▾";
+  margin-left: auto;
+  color: var(--fg-ghost);
+}
+.release[open] > summary::after {
+  content: "▴";
+  color: var(--ink);
+}
+.release > summary:hover::after { color: var(--ink); }
+.release > summary .release-version { font-size: 1.1rem; }
+
+.release[open] > summary { border-bottom: 1px solid var(--line-soft); padding-bottom: .7rem; }
+.release .artifact-list { margin-top: .9rem; }
+.release .release-notes { margin: .75rem 0 0; white-space: pre-wrap; }
+
+/* --- 表單與上傳(T44) --- */
+
+.stack-form {
+  display: grid;
+  gap: 1.3rem;
+  max-width: 38rem;
+  margin-top: 1.4rem;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.8rem 2rem;
+}
+.stack-form label { display: grid; gap: .35rem; }
+.stack-form label > span { font-weight: 600; font-size: .92rem; color: var(--fg-strong); }
+
+.stack-form input[type="text"],
+.stack-form select {
+  width: 100%;
+  padding: .6rem 1.1rem;
+  border: 1px solid var(--line-input);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: .95rem;
+}
+
+.stack-form input[type="file"] {
+  width: 100%;
+  padding: .6rem 1rem;
+  border: 2px dashed #cdd5e6;
+  border-radius: 14px;
+  background: #fafbfe;
+  color: var(--fg-muted);
+  font: inherit;
+}
+/* T57:選檔區 hover 給綠色暗示——呼應設計稿的拖放視覺(行為仍是選檔,見 T56 偏離表) */
+.stack-form input[type="file"]:hover {
+  border-color: var(--green);
+  background: #f3faf6;
+}
+
+.stack-form textarea {
+  width: 100%;
+  padding: .8rem 1.1rem;
+  border: 1px solid var(--line-input);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: .95rem;
+  resize: vertical;
+}
+
+.form-actions { display: flex; align-items: center; gap: 1rem; }
+button.btn { border: none; cursor: pointer; font: inherit; font-weight: 700; }
+button.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+#upload-progress { max-width: 38rem; margin-top: 1rem; height: 10px; }
+.artifact-section,
+#uploader {
+  margin-top: 1.4rem;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.3rem 1.8rem 1.5rem;
+  border-top: none;
+}
+.artifact-section h2, #uploader h2 { font-size: .8rem; letter-spacing: .1em; color: var(--fg-faint); }
+.publish-form { margin-top: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+
+/* --- 待開通頁(T45 → T56) --- */
+
+.sub-box {
+  background: #f6f8fc;
+  border: 1px solid #dfe4f0;
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  margin: 1rem 0;
+}
+.sub-box code {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-all;
+}
+.sub-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .9rem; }
+
+/* --- 管理後台(T45/T38 → T56) --- */
+
+.admin-tabs {
+  display: flex;
+  gap: 1.6rem;
+  font-size: .95rem;
+  margin: .6rem 0 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.admin-tabs a, .admin-tabs .current {
+  text-decoration: none;
+  padding-bottom: .5rem;
+  color: var(--fg-muted);
+}
+.admin-tabs .current {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+}
+/* T57:非當前分頁 hover 變藏青(a:hover 的全域綠寫在前面,選擇器同權重時後者蓋前者,
+   這裡被 .admin-tabs a 蓋掉了 hover——補上,不然看起來像死字) */
+.admin-tabs a:hover { color: var(--ink); }
+
+/* 管理清單沿用 .project-list 但單欄 */
+.admin-list { grid-template-columns: 1fr; }
+
+/* --- 左側欄(T62,參考 PLM:圖示 + 現用項目藏青反白) --- */
+
+.layout { display: flex; align-items: stretch; }
+.layout > .page { flex: 1 1 auto; min-width: 0; }
+
+.sidebar {
+  flex: 0 0 15rem;
+  flex-direction: column;
+  gap: .2rem;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 1.5rem 1rem 2rem;
+}
+.side-head { margin: 0 .9rem 1rem; }
+.side-title { font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+.side-sub { font-size: .78rem; color: var(--fg-faint); }
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .9rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--fg-strong);
+  font-weight: 600;
+  font-size: .92rem;
+}
+.side-link svg { flex-shrink: 0; }
+.side-link:hover { background: var(--green-soft); color: var(--ink); }
+.side-link.active,
+.side-link.active:hover { background: var(--ink); color: #ffffff; }
+
+/* T89:入口連結貼側欄底部。側欄是 flex column,`margin-top: auto` 把剩餘空間
+   全部推到它上面——項目數隨管理權限而變,用固定間距一定有一種身分看起來是壞的。
+   上方細線讓「離開這個 App」與上面那些站內連結看得出是不同層級(T67 的原意)。 */
+.side-exit {
+  margin-top: auto;
+  padding-top: .55rem;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  color: var(--fg-muted);
+}
+
+/* T95:側欄底部的版號。跟在入口連結之後,用更小更淡的字與它拉開層級
+   ——它是「這台跑的是哪一版」的事實,不是可以點的東西。 */
+.side-version {
+  margin: .5rem .9rem 0;
+  font-size: .72rem;
+  color: var(--fg-faint);
+}
+
+.side-sect {
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--fg-faint);
+  margin: .9rem .9rem .25rem;
+}
+
+/* T91:教學頁的內嵌 SVG 圖示。
+   `max-width: 100%` + viewBox 讓圖隨欄寬縮放;窄螢幕再縮就看不見字了,
+   所以外層 `overflow-x: auto` 讓它可以橫向捲——**縮到看不見比捲動糟**。 */
+.help-figure {
+  margin: 0 0 1.6rem;
+  padding: 0;
+  overflow-x: auto;
+}
+.help-svg {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  max-width: 100%;
+  height: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: .6rem;
+}
+.help-figure figcaption {
+  margin: .45rem 0 0;
+  font-size: .85rem;
+  color: var(--fg-muted);
+}
+
+/* T90:建立版本表單的歷史版本號提示。橫排、可換行——版本號短,直排會把
+   輸入框推離頁面上緣,而它是這一頁唯一要填的東西。 */
+.version-hint { margin: -.35rem 0 .2rem; font-size: .85rem; }
+.version-hint-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  list-style: none;
+  margin: .3rem 0;
+  padding: 0;
+}
+.version-hint-list li { display: flex; align-items: center; gap: .25rem; }
+
+/* T100:查看權限區塊(成員清單與候選清單)。
+   每一列是「名字 + 角色 + 一個小表單」,所以用 flex 而不是表格
+   —— 表格裡塞 <form> 在窄欄位下會擠爆。 */
+.member-title { font-size: .95rem; margin: 1rem 0 .35rem; }
+.member-list { list-style: none; margin: 0; padding: 0; }
+.member-list li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  padding: .35rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: .9rem;
+}
+.member-list form { display: inline; margin: 0; }
+.member-name { font-weight: 600; color: var(--fg-strong); }
+.inline-form { display: flex; align-items: flex-end; gap: .5rem; flex-wrap: wrap; }
+.btn-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--green);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.btn-link:hover { color: var(--ink); }
+.btn-sm { padding: .35rem .9rem; font-size: .85rem; }
+.small { font-size: .8rem; }
+
+/* --- 麵包屑(T61,Bootstrap breadcrumb 佈景成本站配色) --- */
+
+.breadcrumb { font-size: .85rem; margin: 0 0 .4rem; }
+.breadcrumb-item a { text-decoration: none; color: var(--fg-muted); font-weight: 600; }
+.breadcrumb-item a:hover { color: var(--green); }
+.breadcrumb-item.active { color: var(--ink); font-weight: 600; }
+.breadcrumb-item + .breadcrumb-item::before { color: var(--fg-ghost); }
+
+/* --- 動效(T57) ---
+ *
+ * 全部收在 reduced-motion 媒體查詢內:使用者在系統層關掉動畫,這裡就一條都不生效。
+ * 注意:被測試禁止的是「依系統偏好切深色」的那個配色媒體查詢——與這個無關,
+ * 動效偏好本來就該尊重,這是無障礙要求不是主題切換。
+ */
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  .btn,
+  .tag,
+  .pager a,
+  .nav-pill,
+  .hero-cta,
+  .admin-tabs a,
+  .nav-search input,
+  .stack-form input,
+  .stack-form select,
+  .stack-form textarea,
+  .release > summary::after {
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease,
+                box-shadow .15s ease, transform .15s ease;
+  }
+
+  .project { transition: box-shadow .18s ease, transform .18s ease; }
+  .project:hover { transform: translateY(-2px); }
+
+  /* 按下去要有「按下去」的回饋:hover 微浮、active 落回 */
+  .btn:hover, .nav-pill:hover, .hero-cta:hover { transform: translateY(-1px); }
+  .btn:active, .nav-pill:active, .hero-cta:active { transform: translateY(0); }
+}
+
+/* --- T70 管理後台總覽:KPI 卡與待辦清單 -------------------------------------
+   憲法第四條:light 主題;CSP 禁 inline style,所以樣式一律寫在這裡。
+   色彩沿用既有 token(藏青 / 綠),不新增設計語言。 */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0 2rem;
+}
+.kpi { padding: 1.1rem 1.2rem; }
+.kpi-label { color: var(--fg-muted); font-size: .9rem; }
+.kpi-value {
+  color: var(--ink);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: .2rem 0 .1rem;
+}
+.kpi-note { color: var(--fg-muted); font-size: .88rem; }
+.kpi-note strong { color: var(--ink); }
+
+.admin-todos .todo { margin-bottom: 1rem; padding: 1.1rem 1.3rem; }
+.admin-todos h3 { color: var(--ink); font-size: 1.1rem; margin: 0 0 .5rem; }
+.todo-list { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.todo-list li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.todo-list li:last-child { border-bottom: none; }
+.todo-list .muted { display: block; font-size: .88rem; }
+
+.admin-system .artifact-meta { margin-top: .6rem; }
+
+/* --- T77 問題回報 ---------------------------------------------------------
+   使用者寫的內容以 markdown_lite 轉譯後放進 .issue-body / .issue-comment;
+   樣式只管排版,安全性在轉譯器(見 app/markdown_lite.py)。 */
+.issue-body, .issue-comment { margin: 1rem 0; padding: 1.1rem 1.3rem; }
+.issue-body p, .issue-comment p { margin: .4rem 0; }
+.issue-body pre, .issue-comment pre {
+  background: var(--line-soft);
+  border-radius: 8px;
+  padding: .8rem 1rem;
+  overflow-x: auto;
+  font-size: .86rem;
+}
+.issue-body code, .issue-comment code { background: var(--line-soft); border-radius: 4px; padding: 1px 5px; }
+.issue-body pre code, .issue-comment pre code { background: none; padding: 0; }
+.issue-body blockquote, .issue-comment blockquote {
+  border-left: 4px solid var(--line);
+  margin: .6rem 0;
+  padding: .2rem 0 .2rem .9rem;
+  color: var(--fg-muted);
+}
+/* 截圖(T78 起才會有):限制寬度,不讓大圖撐破版面 */
+.issue-image { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.issue-comment.staff { border-left: 4px solid var(--green); }
+.issue-thread h2 { margin-top: 1.6rem; }
+.issue-admin { margin-top: 1.6rem; }
+
+.badge-open        { background: #fdf0d5; color: #8a5a00; }
+.badge-in_progress { background: #e6efff; color: #1b2a6b; }
+.badge-resolved    { background: var(--green-soft); color: #1d6b3f; }
+.badge-closed      { background: var(--line-soft); color: #4b5563; }
+.badge-wontfix     { background: var(--line-soft); color: #6b7280; }
+
+/* T78 附件 */
+.issue-figure { margin: .8rem 0; }
+.issue-figure figcaption { font-size: .85rem; margin-top: .3rem; }
+.issue-attach { margin: 1.2rem 0; }
+
+/* T86:上傳三格卡片(說明 / 程式碼 / 執行檔)。
+   沿用 .project 的卡片語彙(圓角、陰影、頂部漸層線),不另創一套視覺。
+   auto-fit 讓窄螢幕自動疊成一欄——內部工具以桌面為主,但不該在筆電上爆版。 */
+.upload-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.1rem;
+  margin-top: 1rem;
+}
+
+.upload-card {
+  position: relative;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 1.2rem 1.3rem 1.1rem;
+}
+.upload-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--grad);
+}
+/* 已經有檔案的那一格改用綠色頂線:一眼看得出「這格齊了」。 */
+.upload-card-done::before { background: var(--green); }
+
+.upload-card h3 { margin: .2rem 0 .3rem; font-size: 1.05rem; }
+.upload-card-hint { margin: 0 0 .6rem; font-size: .85rem; }
+.upload-card-state { margin: 0 0 .7rem; font-size: .9rem; }
+.upload-card .upload-file { display: block; width: 100%; margin-bottom: .7rem; }
+.upload-card .form-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.upload-card .upload-progress { width: 100%; margin-top: .7rem; }
+.upload-card .upload-status { margin: .5rem 0 0; font-size: .85rem; }
+
+/* 取消是次要動作:看得到、按得到,但不跟「上傳」搶視線。 */
+.btn-quiet {
+  background: transparent;
+  color: var(--fg-muted);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.btn-quiet:hover { background: #f2f4f8; color: var(--ink); box-shadow: none; }
+
+/* T133:專案頁的主要動作列。原本是 `.history-link`(純文字連結 + 一個 `·`),
+   而那是這一頁唯一往下走的動作 —— 長得像內文連結就等於藏起來。
+   ⚠ 保留 `.history-link` 不刪:release_new.html 還在用它(那裡是輔助資訊,
+   不是主要動作,刻意不一起改成按鈕)。 */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin: 1.25rem 0 0;
+}
+
+/* T134:後台專案管理。🔴 這一頁有不可逆的刪除按鈕,樣式要讓它看起來就是那樣 ——
+   把危險的動作做得跟其他按鈕一樣,是把判斷責任丟給眼睛。 */
+.admin-proj-list { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+.admin-proj {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.admin-proj-head { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.admin-proj-name { font-weight: 700; font-size: 1.05rem; }
+.admin-proj-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .2rem .9rem;
+  margin: .7rem 0 0;
+  font-size: .92rem;
+}
+.admin-proj-meta dt { color: var(--fg-muted); }
+.admin-proj-meta dd { margin: 0; }
+.admin-proj-del { margin-top: .9rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
+.admin-proj-del label { display: block; font-size: .88rem; color: var(--fg-muted); margin-bottom: .35rem; }
+.admin-proj-del-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-proj-del-row input { flex: 1 1 14rem; }
+.dup-group { margin-bottom: 1.6rem; }
+.dup-group > h3 { font-size: 1rem; margin: 0 0 .6rem; }
+
+/* 危險動作:紅色實心。⚠ 只有「刪除」用它 —— 到處都紅等於沒有紅色。 */
+.btn-danger { background: var(--red); }
+.btn-danger:hover { background: #8f1d17; box-shadow: 0 3px 8px rgba(179, 38, 30, .32); }
+
+/* 提示的兩個變體:錯誤(紅)與警告(琥珀)。原本只有中性的 .notice。 */
+.notice-err { border-left: 3px solid var(--red); background: var(--red-bg); }
+.notice-warn { border-left: 3px solid var(--amber); background: var(--amber-bg); }
+
+/* T141:使用者列的「單檔上限」表單。與該列的其他按鈕分行,
+   理由:它是一個要打字的欄位,和一排按鈕擺在同一行會讓人以為它也是按鈕。 */
+.limit-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.limit-form input[type="number"] {
+  width: 7rem;
+}
+
+/* T144:可讀性優化。
+   🔴 這三個 class 都是為了「不用滑鼠精準拖選」而存在 —— SHA-256 有 64 個字,
+   固定連結有 80 幾個,而它們的用途都是**被複製走**。`user-select: all` 讓
+   點一下就全選;不加 JS 複製鈕的理由是 CSP 之下每一段 JS 都是成本,
+   而這個做法已經達到同樣的目的。 */
+.hash,
+.permalink {
+  user-select: all;
+  word-break: break-all;
+}
+.permalink {
+  font-family: var(--mono);
+  font-size: .85em;
+}
+
+/* 容量條逼近上限:轉 amber。門檻與管理總覽的 QUOTA_WARN_RATIO 同一個數字(80%)
+   —— 兩邊各寫一個門檻,遲早出現「總覽說要注意了,而專案頁還是綠的」。 */
+progress.quota-warn::-webkit-progress-value { background: var(--amber); }
+progress.quota-warn::-moz-progress-bar { background: var(--amber); }

@@ -1,0 +1,114 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帳號待開通 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-pending
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+
+<main class="page">
+
+
+<h1>帳號待開通</h1>
+
+<p class="notice">你的帳號已建立但尚未開通。請聯絡 upload-program 平台管理員為你指派角色後再使用;你可以在「帳號設定」查看自己的帳號資料。</p>
+
+<h2>請把下面這串識別碼給管理員</h2>
+<p class="muted">
+  本平台依帳號系統接入契約,資料庫<strong>只存這串識別碼(sub)</strong>,不落地你的
+  名字與信箱。管理員的畫面上因此只看得到識別碼——你不給他這一串,他無法確定要開通誰。
+</p>
+
+<div class="sub-box">
+  <div class="muted">你的識別碼(sub)</div>
+  <code id="my-sub">ui-pending</code>
+  <div class="sub-actions">
+    
+    <button type="button" class="btn" id="copy-sub" hidden>複製識別碼</button>
+    <span class="muted" id="copy-done" hidden>已複製</span>
+  </div>
+  
+</div>
+
+<p class="err-hint">
+  想確認自己的帳號資料(名字、信箱、密碼)請到
+  <a href="/account">帳號設定</a>——那是平台統一的帳號中心,
+  本服務不自建註冊或改密碼頁(契約 §4.8)。
+</p>
+
+<p class="history-link">
+  開通後即可<a href="../01-home/index.html">回到首頁</a>瀏覽專案。
+</p>
+
+
+</main>
+
+
+  <p class="muted app-version">upload-program v0.4.4</p>
+
+</div>
+
+
+
+
+
+</body>
+</html>

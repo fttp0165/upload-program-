@@ -459,6 +459,15 @@ textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 }
 .release-edit:hover { color: var(--ink-strong); }
 
+/* T161:刪除表單。放在每一版展開內容的最底下,與下載鈕隔開,避免誤按;
+   窄螢幕時欄位與按鈕各佔一行(flex-wrap),長版本號不撐破。 */
+.release-delete {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line, #e3e7f0);
+}
+.release-delete label { flex-basis: 100%; overflow-wrap: anywhere; }
+.release-delete input { min-width: 10em; max-width: 100%; }
+
 /* T125:版本建立者。與 T118 專案頁的擁有者同一個視覺分量——
    它是輔助資訊,不該跟版本號搶。 */
 .release-author { font-size: .8rem; white-space: nowrap; }

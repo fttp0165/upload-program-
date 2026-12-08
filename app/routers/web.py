@@ -64,6 +64,7 @@ from ..security import (
     DbSession,
     OptionalUser,
     get_project,
+    may_delete_release,
     may_manage_releases,
     parse_uuid,
     project_role,
@@ -76,8 +77,10 @@ from ..templating import render
 from ..web_urls import web_url
 from .projects import create_comment, delete_comment
 from .releases import (
+    RELEASE_DELETE_MIN_ROLE,
     REQUIRED_KINDS,
     approve_release,
+    delete_release_core,
     latest_published_release,
     load_release,
     missing_required_kinds,
@@ -889,8 +892,13 @@ async def project_releases_page(
     session: DbSession,
     identity: OptionalUser,
     offset: Annotated[int, Query(ge=0)] = 0,
+    deleted: Annotated[int, Query(ge=0, le=1)] = 0,
+    delete_error: Annotated[str, Query(max_length=32)] = "",
 ) -> Response:
     """專案歷史:版本列表,**依發布時間倒序**,可展開看各版檔案並下載(F73)。
+
+    T161:`deleted=1` / `delete_error=confirm` 是刪除表單導回時帶的提示旗標(只是顯示用,
+    不帶任何使用者輸入回頁面 —— 版本號等內容不經網址回顯)。
 
     🔴 匿名/待開通一律不查詢,理由同專案頁:先查再判身分的話,
     存在與不存在會回不同狀態碼,回應本身就洩漏了答案。
@@ -965,6 +973,11 @@ async def project_releases_page(
             # T125 / T132:每一版的建立者。🔴 一次批次查完(見 `_labels_by_id`);
             # 顯示名字(契約 v3.4 已准),沒有名字者退回 sub 前 8 碼。
             creator_label=lambda release: creator_labels.get(release.created_by_id, ""),
+            # T161:每一版的刪除鈕依狀態分級出現(與伺服器端同一張 RELEASE_DELETE_MIN_ROLE)。
+            can_delete=lambda release: may_delete_release(role, identity.user, release.status),
+            delete_url=lambda release: web_url(settings, f"/releases/{release.id}/delete"),
+            deleted=bool(deleted),
+            delete_error=delete_error == "confirm",
         )
     )
 
@@ -1148,13 +1161,15 @@ async def upload_page(
         )
 
     release = await load_release(session, release_id)
-    await require_project_role(session, release.project, identity, ProjectRole.maintainer)
+    role = await require_project_role(session, release.project, identity, ProjectRole.maintainer)
 
     settings = request.app.state.settings
     return HTMLResponse(
         render(
             request,
             "upload.html",
+            # T161:刪除入口依狀態分級(草稿 maintainer、待審 / 已發布 owner),判準只有一張表。
+            can_delete=may_delete_release(role, identity.user, release.status),
             identity=identity,
             release=release,
             project=release.project,
@@ -1218,6 +1233,44 @@ async def publish_release_form(
         await submit_for_review(session, release, identity.user.id)
 
     return _redirect(request, f"/releases/{release.id}/upload")
+
+
+@router.post("/releases/{release_id}/delete", summary="刪除版本或草稿(表單)")
+async def delete_release_form(
+    release_id: str,
+    request: Request,
+    session: DbSession,
+    identity: OptionalUser,
+    confirm_version: Annotated[str, Form()] = "",
+) -> Response:
+    """刪除一個版本(T161)。純表單 POST,不需要 JS。
+
+    權限依狀態分級(Q7):草稿 maintainer 以上;待審 / 已發布要 owner 或平台管理員。
+    🔴 **已發布**的版本,`confirm_version` 必須(去掉前後空白後)逐字等於版本號,
+    不符就什麼都不做,導回版本歷史頁顯示「版本號不符」—— 別人可能已經下載或引用了連結,
+    這一步要讓人停下來想一次。草稿與待審只影響作者自己與管理員,直接按即可。
+
+    參數:release_id、confirm_version(表單)。
+    回傳:303 回版本歷史頁(`?deleted=1` 或 `?delete_error=confirm`)。
+    副作用:見 `releases.delete_release_core`(與 API 共用)。
+    """
+    if identity is None:
+        return _login_redirect(request, f"/releases/{release_id}/upload")
+    # deny-by-default:未開通 / 停權的帳號即使還掛著成員身分,也不能從網頁刪東西。
+    if not identity.user.is_active:
+        return _redirect(request, "/pending")
+
+    release = await load_release(session, release_id)
+    project_slug = release.project.slug
+    await require_project_role(
+        session, release.project, identity, RELEASE_DELETE_MIN_ROLE[release.status]
+    )
+
+    if release.status is ReleaseStatus.published and confirm_version.strip() != release.version:
+        return _redirect(request, f"/projects/{project_slug}/releases?delete_error=confirm")
+
+    await delete_release_core(session, request.app.state.storage, release, identity.user.id)
+    return _redirect(request, f"/projects/{project_slug}/releases?deleted=1")
 
 
 # --- T66 使用教學頁 ----------------------------------------------------------

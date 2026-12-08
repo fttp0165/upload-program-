@@ -16,6 +16,7 @@ from ..models import ArtifactKind, ProjectRole, Release, ReleaseStatus, UploadSt
 from ..queries import query_releases
 from ..schemas import ReleaseCreate, ReleaseOut, ReleasePage, ReleaseReject, ReleaseUpdate
 from ..security import (
+    RELEASE_DELETE_MIN_ROLE,
     AdminUser,
     CurrentUser,
     DbSession,
@@ -348,23 +349,45 @@ async def reject_release(
 async def delete_release(
     release_id: str, request: Request, session: DbSession, identity: CurrentUser
 ) -> Response:
-    release = await load_release(session, release_id)
-    await require_project_role(session, release.project, identity, ProjectRole.owner)
+    """刪除一個版本(API)。權限依版本狀態分級(T161,見 `RELEASE_DELETE_MIN_ROLE`)。
 
+    回傳:204。副作用:見 `delete_release_core`。
+    ⚠ T161 起 maintainer 可以刪**草稿**(原本一律要 owner);待審 / 已發布仍要 owner 或平台管理員。
+    """
+    release = await load_release(session, release_id)
+    await require_project_role(
+        session, release.project, identity, RELEASE_DELETE_MIN_ROLE[release.status]
+    )
+    await delete_release_core(session, request.app.state.storage, release, identity.user.id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+async def delete_release_core(session, storage, release: Release, actor_id) -> None:
+    """刪除一個版本:物件、資料列(檔案隨 CASCADE)、回扣專案容量、留 `release.delete` 稽核。
+
+    參數:session、storage、release(呼叫端已完成權限判斷)、actor_id 操作者 user id。
+    副作用:刪除物件儲存 `projects/<專案>/releases/<版本>/` 前綴、刪資料列、改 `total_bytes`、commit。
+
+    🔴 **API 與網頁共用這一份**(T161):刪物件、回扣容量、稽核只有一條路,
+    與 T148 的 `submit_for_review` 同一個理由 —— 第二條路徑最容易漏改。
+
+    ⚠ 順序維持「先刪物件、再刪資料列」(與後台刪專案相同):反過來的話物件刪除失敗
+    會留下**沒有任何資料列指向的孤兒**,而找孤兒的清理工具(T162)還不存在。
+    現行順序在物件刪除失敗時是「什麼都沒刪」的一致狀態,使用者可以再按一次。
+    """
     project = release.project
     # 刪除前先取:delete 之後這些屬性就過期了,而它們正是稽核唯一有價值的部分。
     release_id_value, label = release.id, f"{project.slug}:{release.version}"
     freed = sum(a.size_bytes for a in release.artifacts if a.upload_status is UploadStatus.ready)
-    await request.app.state.storage.delete_prefix(f"projects/{project.id}/releases/{release.id}/")
+    await storage.delete_prefix(f"projects/{project.id}/releases/{release.id}/")
     await session.delete(release)
     project.total_bytes = max(0, project.total_bytes - freed)
     record(
         session,
         action=AuditAction.release_delete,
-        actor_id=identity.user.id,
+        actor_id=actor_id,
         target_type="release",
         target_id=release_id_value,
         target_label=label,
     )
     await session.commit()
-    return Response(status_code=status.HTTP_204_NO_CONTENT)

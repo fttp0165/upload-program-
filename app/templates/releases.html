@@ -41,6 +41,14 @@
     </p>
   </header>
 
+  {# T161:刪除表單導回時的提示。只顯示固定文字,不回顯任何使用者輸入。 #}
+  {% if deleted %}
+    <p class="notice" role="status">已刪除一個版本。</p>
+  {% endif %}
+  {% if delete_error %}
+    <p class="notice error" role="alert">版本號不符,沒有刪除任何東西。刪除已發布的版本時,請輸入與該版完全相同的版本號。</p>
+  {% endif %}
+
   {% if releases %}
     <ul class="release-list">
       {% for release in releases %}
@@ -112,6 +120,26 @@
               </ul>
             {% else %}
               <p class="muted">這一版沒有檔案。</p>
+            {% endif %}
+
+            {#
+              T161:刪除。權限依狀態分級(草稿 maintainer;待審 / 已發布 owner 或平台管理員),
+              與伺服器端查同一張 RELEASE_DELETE_MIN_ROLE —— 這裡只決定按鈕要不要出現,
+              真正的把關在伺服器(表單可以偽造)。
+              🔴 已發布版本要輸入版本號才刪:別人可能已經下載或引用了這一版的連結。
+            #}
+            {% if can_delete(release) %}
+              <form method="post" action="{{ delete_url(release) }}" class="release-delete">
+                {% if release.status.value == 'published' %}
+                  <label for="confirm-{{ release.id }}">要刪除已發布的版本,請輸入版本號 <code>{{ release.version }}</code>:</label>
+                  <input id="confirm-{{ release.id }}" name="confirm_version" autocomplete="off" required>
+                  <button type="submit" class="btn btn-danger">刪除這個版本</button>
+                  <span class="muted">刪除後已下載的人不受影響,但連結會失效;此動作無法復原。</span>
+                {% else %}
+                  <button type="submit" class="btn btn-danger">{% if release.status.value == 'draft' %}刪除這份草稿{% else %}刪除這個版本{% endif %}</button>
+                  <span class="muted">連同已上傳的檔案一起刪除,無法復原。</span>
+                {% endif %}
+              </form>
             {% endif %}
           </details>
         </li>

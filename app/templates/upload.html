@@ -130,6 +130,15 @@
       <span class="muted">管理員核准後才可下載;送審後不可再變更檔案。</span>
     </form>
   {% endif %}
+
+  {# T161:刪除這個版本(草稿 maintainer;待審 owner 或平台管理員)。
+     已發布的版本不在這裡刪 —— 那要輸入版本號確認,入口在版本歷史頁。 #}
+  {% if can_delete and release.status.value != 'published' %}
+    <form method="post" action="{{ url('/releases/' ~ release.id ~ '/delete') }}" class="release-delete">
+      <button type="submit" class="btn btn-danger">刪除這個版本</button>
+      <span class="muted">連同已上傳的檔案一起刪除,無法復原。</span>
+    </form>
+  {% endif %}
 {% endif %}
 {% endblock %}
 

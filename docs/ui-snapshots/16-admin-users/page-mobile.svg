@@ -3,14 +3,17 @@
      頁面:使用者管理 — upload-program · 寬 390px · 每個區塊為一個 <g>(id 為圖層名,data-name 為區塊說明)。 -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="1580" viewBox="0 0 390 1580">
 <title>使用者管理 — upload-program</title>
-<defs><filter id="blur-1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><filter id="blur-2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="grad-1" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="rgb(27, 42, 107)"/><stop offset="100%" stop-color="rgb(47, 158, 91)"/></linearGradient><filter id="blur-3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter></defs>
+<defs><linearGradient id="grad-1" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="rgb(232, 235, 244)"/><stop offset="20.3%" stop-color="rgb(238, 240, 245)"/></linearGradient><filter id="blur-2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><filter id="blur-3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="grad-4" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="rgb(27, 42, 107)"/><stop offset="100%" stop-color="rgb(47, 158, 91)"/></linearGradient><filter id="blur-5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="clip-6"><rect x="122" y="731.5" width="108" height="27.2"/></clipPath><clipPath id="clip-7"><rect x="122" y="955.8" width="108" height="27.2"/></clipPath><clipPath id="clip-8"><rect x="122" y="1180.1" width="108" height="27.2"/></clipPath><clipPath id="clip-9"><rect x="122" y="1404.4" width="108" height="27.2"/></clipPath></defs>
   <rect x="0" y="0" width="390" height="1580" fill="rgb(238, 240, 245)"/>
+  <rect x="0" y="0" width="390" height="1580" fill="url(#grad-1)"/>
   <g id="nav-1" data-name="nav.nav">
     <rect x="0" y="0" width="390" height="64.6" fill="rgba(255, 255, 255, 0.92)"/>
-    <line x1="0" y1="64.1" x2="390" y2="64.1" stroke="rgb(227, 231, 240)" stroke-width="1"/>
+    <rect x="0" y="63.6" width="390" height="1" fill="rgb(227, 231, 240)"/>
     <image x="24" y="20.8" width="21.5" height="22" href="data:image/png;base64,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"/>
     <text x="64.3" y="37.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(27, 42, 107)" xml:space="preserve">AI 小程式分享平台</text>
-    <text x="334.8" y="38.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="21.6" font-weight="400" fill="rgb(27, 42, 107)" xml:space="preserve">☰</text>
+    <rect x="336.5" y="24.1" width="18.1" height="2.3" rx="1" fill="rgb(27, 42, 107)" data-role="menu-icon"/>
+    <rect x="336.5" y="29.3" width="18.1" height="2.3" rx="1" fill="rgb(27, 42, 107)" data-role="menu-icon"/>
+    <rect x="336.5" y="34.5" width="18.1" height="2.3" rx="1" fill="rgb(27, 42, 107)" data-role="menu-icon"/>
   </g>
   <g id="main-2" data-name="main.page 使用者管理">
     <text x="32" y="129.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="rgb(27, 42, 107)" xml:space="preserve">使用者管理</text>
@@ -22,7 +25,7 @@
     <text x="32" y="283.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(138, 144, 160)" xml:space="preserve">取</text>
     <text x="48" y="283.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">(契約 §4.2a L1,僅</text>
     <text x="176.8" y="284.8" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="14" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">name</text>
-    <text x="210.4" y="283.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">claim)—— IdP 沒有</text>
+    <text x="210.4" y="283.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> claim)—— IdP 沒有</text>
     <text x="32" y="312" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">姓名、或那個人最後一次登入早於本功能上線,</text>
     <text x="32" y="340" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">就會是空白。 空白時請他到「帳號待開通」頁</text>
     <text x="32" y="368" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">把自己的識別碼複製給你,並對照下面的申請時</text>
@@ -30,35 +33,35 @@
     <text x="32" y="441.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="23.2" font-weight="700" fill="rgb(27, 42, 107)" xml:space="preserve">待開通(1)</text>
     <text x="32" y="606.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="23.2" font-weight="700" fill="rgb(27, 42, 107)" xml:space="preserve">其他帳號(4)</text>
     <g id="nav-3" data-name="nav.admin-tabs">
-      <line x1="32" y1="184.9" x2="358" y2="184.9" stroke="rgb(227, 231, 240)" stroke-width="1"/>
+      <rect x="32" y="184.4" width="326" height="1" fill="rgb(227, 231, 240)"/>
       <text x="32" y="165.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">總覽</text>
-      <line x1="88" y1="183.4" x2="133.6" y2="183.4" stroke="rgb(27, 42, 107)" stroke-width="2"/>
+      <rect x="88" y="182.4" width="45.6" height="2" fill="rgb(27, 42, 107)"/>
       <text x="88" y="165.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="700" fill="rgb(27, 42, 107)" xml:space="preserve">使用者</text>
       <text x="159.1" y="165.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">專案</text>
       <text x="215.1" y="165.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">待審核</text>
       <text x="286.3" y="165.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">稽核紀錄</text>
     </g>
     <g id="ul-4" data-name="ul.project-list">
-      <rect x="32" y="471.5" width="326" height="114.3" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-1)" data-role="shadow"/>
-      <rect x="32" y="472.5" width="326" height="114.3" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="471.5" width="326" height="114.3" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="472.5" width="326" height="114.3" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-3)" data-role="shadow"/>
       <rect x="32" y="470.5" width="326" height="114.3" rx="12" fill="rgb(255, 255, 255)"/>
-      <rect x="32" y="470.5" width="326" height="4" fill="url(#grad-1)"/>
+      <rect x="32" y="470.5" width="326" height="4" fill="url(#grad-4)"/>
       <text x="54.4" y="506.4" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">ui-pending</text>
       <rect x="141" y="494.4" width="57.3" height="17.3" rx="8.7" fill="rgb(253, 243, 227)"/>
       <rect x="141.5" y="494.9" width="56.3" height="16.3" rx="8.7" fill="none" stroke="rgb(242, 221, 184)" stroke-width="1"/>
       <text x="152.4" y="506.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(163, 92, 20)" xml:space="preserve">待開通</text>
       <text x="54.4" y="548.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">申請於 2026-12-08 15:28</text>
       <g id="form-5" data-name="form">
-        <rect x="252" y="524.3" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="252" y="524.3" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="252" y="523.3" width="76.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="274.4" y="550.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">開通</text>
       </g>
     </g>
     <g id="ul-6" data-name="ul.project-list">
-      <rect x="32" y="636.1" width="326" height="192.4" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-1)" data-role="shadow"/>
-      <rect x="32" y="637.1" width="326" height="192.4" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="636.1" width="326" height="192.4" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="637.1" width="326" height="192.4" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-3)" data-role="shadow"/>
       <rect x="32" y="635.1" width="326" height="192.4" rx="12" fill="rgb(255, 255, 255)"/>
-      <rect x="32" y="635.1" width="326" height="4" fill="url(#grad-1)"/>
+      <rect x="32" y="635.1" width="326" height="4" fill="url(#grad-4)"/>
       <text x="54.4" y="676" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">ui-admin</text>
       <rect x="125.6" y="665" width="55.1" height="15.3" rx="7.7" fill="rgb(240, 242, 248)"/>
       <text x="136" y="676" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">active</text>
@@ -66,93 +69,93 @@
       <text x="200.8" y="676" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">管理員</text>
       <text x="255.3" y="675.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">從未登入</text>
       <text x="54.4" y="713.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">(你自己)</text>
-      <rect x="32" y="846" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-1)" data-role="shadow"/>
-      <rect x="32" y="847" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="846" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="847" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-3)" data-role="shadow"/>
       <rect x="32" y="845" width="326" height="206.7" rx="12" fill="rgb(255, 255, 255)"/>
-      <rect x="32" y="845" width="326" height="4" fill="url(#grad-1)"/>
+      <rect x="32" y="845" width="326" height="4" fill="url(#grad-4)"/>
       <text x="54.4" y="885.9" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">ui-viewer</text>
       <rect x="133.3" y="874.9" width="55.1" height="15.3" rx="7.7" fill="rgb(240, 242, 248)"/>
       <text x="143.7" y="886" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">active</text>
       <text x="198.1" y="885.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">從未登入</text>
-      <rect x="32" y="1070.3" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-1)" data-role="shadow"/>
-      <rect x="32" y="1071.3" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="1070.3" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="1071.3" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-3)" data-role="shadow"/>
       <rect x="32" y="1069.3" width="326" height="206.7" rx="12" fill="rgb(255, 255, 255)"/>
-      <rect x="32" y="1069.3" width="326" height="4" fill="url(#grad-1)"/>
+      <rect x="32" y="1069.3" width="326" height="4" fill="url(#grad-4)"/>
       <text x="54.4" y="1109.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(36, 40, 47)" xml:space="preserve">黃志明</text>
       <text x="112" y="1110.2" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">ui-maint…</text>
       <rect x="190.9" y="1099.2" width="55.1" height="15.3" rx="7.7" fill="rgb(240, 242, 248)"/>
       <text x="201.3" y="1110.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">active</text>
       <text x="255.7" y="1109.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">從未登入</text>
-      <rect x="32" y="1294.7" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-1)" data-role="shadow"/>
-      <rect x="32" y="1295.7" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="1294.7" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-2)" data-role="shadow"/>
+      <rect x="32" y="1295.7" width="326" height="206.7" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-3)" data-role="shadow"/>
       <rect x="32" y="1293.7" width="326" height="206.7" rx="12" fill="rgb(255, 255, 255)"/>
-      <rect x="32" y="1293.7" width="326" height="4" fill="url(#grad-1)"/>
+      <rect x="32" y="1293.7" width="326" height="4" fill="url(#grad-4)"/>
       <text x="54.4" y="1334.6" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">ui-owner</text>
       <rect x="125.6" y="1323.6" width="55.1" height="15.3" rx="7.7" fill="rgb(240, 242, 248)"/>
       <text x="136" y="1334.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">active</text>
       <text x="190.4" y="1334.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">從未登入</text>
       <g id="form-7" data-name="form.limit-form">
         <text x="54.4" y="750.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">單檔上限</text>
-        <rect x="120" y="729.5" width="112" height="31.2" fill="rgb(255, 255, 255)"/>
-        <rect x="121" y="730.5" width="110" height="29.2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="2"/>
-        <text x="124" y="746.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" fill="#8a90a0">沿用全站</text>
+        <rect x="120" y="729.5" width="112" height="31.2" rx="2" fill="rgb(255, 255, 255)"/>
+        <rect x="120.5" y="730" width="111" height="30.2" rx="2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="1"/>
+        <g clip-path="url(#clip-6)"><text x="124" y="750.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(117, 117, 117)" xml:space="preserve">沿用全站</text></g>
         <text x="240" y="750.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">MB</text>
         <text x="76.8" y="793.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">儲存</text>
         <text x="136" y="793.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">目前:沿用全站 500 MB</text>
       </g>
       <g id="form-8" data-name="form">
-        <rect x="54.4" y="904.4" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="54.4" y="904.4" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="54.4" y="903.4" width="76.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="76.8" y="930.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">停用</text>
       </g>
       <g id="form-9" data-name="form">
-        <rect x="140.8" y="904.4" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="140.8" y="904.4" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="140.8" y="903.4" width="124.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="163.2" y="930.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">設為管理員</text>
       </g>
       <g id="form-10" data-name="form.limit-form">
         <text x="54.4" y="974.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">單檔上限</text>
-        <rect x="120" y="953.8" width="112" height="31.2" fill="rgb(255, 255, 255)"/>
-        <rect x="121" y="954.8" width="110" height="29.2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="2"/>
-        <text x="124" y="971.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" fill="#8a90a0">沿用全站</text>
+        <rect x="120" y="953.8" width="112" height="31.2" rx="2" fill="rgb(255, 255, 255)"/>
+        <rect x="120.5" y="954.3" width="111" height="30.2" rx="2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="1"/>
+        <g clip-path="url(#clip-7)"><text x="124" y="974.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(117, 117, 117)" xml:space="preserve">沿用全站</text></g>
         <text x="240" y="974.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">MB</text>
         <text x="76.8" y="1017.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">儲存</text>
         <text x="136" y="1017.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">目前:沿用全站 500 MB</text>
       </g>
       <g id="form-11" data-name="form">
-        <rect x="54.4" y="1128.7" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="54.4" y="1128.7" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="54.4" y="1127.7" width="76.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="76.8" y="1154.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">停用</text>
       </g>
       <g id="form-12" data-name="form">
-        <rect x="140.8" y="1128.7" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="140.8" y="1128.7" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="140.8" y="1127.7" width="124.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="163.2" y="1154.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">設為管理員</text>
       </g>
       <g id="form-13" data-name="form.limit-form">
         <text x="54.4" y="1198.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">單檔上限</text>
-        <rect x="120" y="1178.1" width="112" height="31.2" fill="rgb(255, 255, 255)"/>
-        <rect x="121" y="1179.1" width="110" height="29.2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="2"/>
-        <text x="124" y="1195.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" fill="#8a90a0">沿用全站</text>
+        <rect x="120" y="1178.1" width="112" height="31.2" rx="2" fill="rgb(255, 255, 255)"/>
+        <rect x="120.5" y="1178.6" width="111" height="30.2" rx="2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="1"/>
+        <g clip-path="url(#clip-8)"><text x="124" y="1198.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(117, 117, 117)" xml:space="preserve">沿用全站</text></g>
         <text x="240" y="1198.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">MB</text>
         <text x="76.8" y="1242.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">儲存</text>
         <text x="136" y="1242.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">目前:沿用全站 500 MB</text>
       </g>
       <g id="form-14" data-name="form">
-        <rect x="54.4" y="1353.1" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="54.4" y="1353.1" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="54.4" y="1352.1" width="76.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="76.8" y="1379" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">停用</text>
       </g>
       <g id="form-15" data-name="form">
-        <rect x="140.8" y="1353.1" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="140.8" y="1353.1" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
         <rect x="140.8" y="1352.1" width="124.8" height="42.4" rx="21.2" fill="rgb(27, 42, 107)"/>
         <text x="163.2" y="1379" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">設為管理員</text>
       </g>
       <g id="form-16" data-name="form.limit-form">
         <text x="54.4" y="1423.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">單檔上限</text>
-        <rect x="120" y="1402.4" width="112" height="31.2" fill="rgb(255, 255, 255)"/>
-        <rect x="121" y="1403.4" width="110" height="29.2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="2"/>
-        <text x="124" y="1419.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" fill="#8a90a0">沿用全站</text>
+        <rect x="120" y="1402.4" width="112" height="31.2" rx="2" fill="rgb(255, 255, 255)"/>
+        <rect x="120.5" y="1402.9" width="111" height="30.2" rx="2" fill="none" stroke="rgb(118, 118, 118)" stroke-width="1"/>
+        <g clip-path="url(#clip-9)"><text x="124" y="1423.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(117, 117, 117)" xml:space="preserve">沿用全站</text></g>
         <text x="240" y="1423.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">MB</text>
         <text x="76.8" y="1466.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">儲存</text>
         <text x="136" y="1466.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">目前:沿用全站 500 MB</text>

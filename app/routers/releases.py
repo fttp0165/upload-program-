@@ -232,6 +232,20 @@ async def publish_release(
             f"各至少一個;目前缺:{'、'.join(missing)}。",
         )
 
+    await submit_for_review(session, release, identity.user.id)
+    return ReleaseOut.model_validate(release)
+
+
+async def submit_for_review(session, release: Release, actor_id) -> None:
+    """把一個已驗證過(有檔、三類齊備)的草稿送審:狀態轉 `pending_review` 並留稽核。
+
+    參數:session、release(呼叫端已驗證可送審)、actor_id 送審者的 user id。
+    副作用:改寫 `status`、清空 `review_note`、寫一筆 `release.publish` 稽核、commit。
+
+    🔴 **API 與網頁表單共用這一份**(T148)。T123 只改了 API 那條路徑,網頁的
+    `publish_release_form` 仍直接把版本設成 `published` —— 一般使用者從網頁按發布
+    就繞過了管理員審核,也不留稽核。狀態轉移只存在一份,第二條路徑才不會再漏改。
+    """
     # T123:作者按「發布」= **送審**,不是直接上架。
     # 🔴 `published_at` 刻意留到核准當下才寫——它是「何時變成可下載」,
     # `latest_published_release()` 依它排序,語意不能因為多了一道審核而漂移。
@@ -240,15 +254,16 @@ async def publish_release(
     record(
         session,
         action=AuditAction.release_publish,
-        actor_id=identity.user.id,
+        actor_id=actor_id,
         target_type="release",
         target_id=release.id,
         target_label=f"{release.project.slug}:{release.version}",
     )
+    # 筆數在 commit 前算:commit 之後物件屬性會過期,async 下再讀關聯會觸發延遲載入。
+    ready = sum(1 for a in release.artifacts if a.upload_status is UploadStatus.ready)
     await session.commit()
     await session.refresh(release)
-    log.info("送出審核", extra={"release_id": str(release.id), "artifacts": len(ready)})
-    return ReleaseOut.model_validate(release)
+    log.info("送出審核", extra={"release_id": str(release.id), "artifacts": ready})
 
 
 @router.post("/releases/{release_id}/approve", response_model=ReleaseOut, summary="核准版本")

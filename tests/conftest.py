@@ -120,6 +120,9 @@ class FakeStorage:
         self.objects.pop(key, None)
 
     async def delete_prefix(self, prefix: str) -> None:
+        # 與 ObjectStorage 同一條防呆(T147):呼叫端若傳出不以 / 結尾的前綴,路由測試也要紅。
+        if not prefix or not prefix.endswith("/"):
+            raise ValueError(f"delete_prefix 的前綴必須非空且以 / 結尾:{prefix!r}")
         for key in [k for k in self.objects if k.startswith(prefix)]:
             del self.objects[key]
 
@@ -274,14 +277,25 @@ async def publish_and_approve(client, token, release_id):
     參數:client(需為本檔 `client` fixture,帶有 `.app`)、token 作者的 token、release_id。
     回傳:核准後的 ReleaseOut JSON。副作用:建立(或沿用)一個管理員帳號。
     """
+    sent = await client.post(f"/v1/releases/{release_id}/publish", headers=auth(token))
+    assert sent.status_code == 200, sent.text
+    assert sent.json()["status"] == "pending_review"
+    return await approve_as_admin(client, release_id)
+
+
+async def approve_as_admin(client, release_id):
+    """以平台管理員身分核准一個**已在待審中**的版本(T123 / T148)。
+
+    從 `publish_and_approve` 拆出來:T148 起網頁表單也會送審,
+    網頁送審後的測試要接「核准」這一半,而核准的寫法只該有一份。
+
+    參數:client(本檔 `client` fixture)、release_id。
+    回傳:核准後的 ReleaseOut JSON。副作用:建立(或沿用)一個管理員帳號。
+    """
     from app.models import User
 
     app = client.app
     oidc = app.state.oidc
-
-    sent = await client.post(f"/v1/releases/{release_id}/publish", headers=auth(token))
-    assert sent.status_code == 200, sent.text
-    assert sent.json()["status"] == "pending_review"
 
     # 核准要平台管理員。沿用同一個固定 sub,重複呼叫時不會一直長出新帳號。
     sub = "sub-review-admin"

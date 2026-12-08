@@ -82,6 +82,7 @@ from .releases import (
     load_release,
     missing_required_kinds,
     reject_release,
+    submit_for_review,
 )
 
 router = APIRouter(include_in_schema=False, tags=["web"])
@@ -1186,28 +1187,37 @@ async def upload_page(
     )
 
 
-@router.post("/releases/{release_id}/publish", summary="發布版本(送出)")
+@router.post("/releases/{release_id}/publish", summary="送審版本(表單)")
 async def publish_release_form(
     release_id: str, request: Request, session: DbSession, identity: OptionalUser
 ) -> Response:
-    """發布。純表單 POST,不需要 JS。"""
+    """送審。純表單 POST,不需要 JS。
+
+    副作用:草稿驗證通過時轉 `pending_review` 並留稽核(與 API 共用 `submit_for_review`)。
+    回傳:303 回上傳頁(頁面會顯示「審核中」);驗證失敗帶 `?error=` 回上傳頁。
+
+    🐛 根本原因(T148):T123 把 API 的發布改成送審,這條網頁路徑卻仍直接把狀態設成
+    `published` —— 一般使用者從網頁按「發布」就繞過管理員審核、立刻可下載,也不留稽核。
+    🔴 **不要在這裡寫 `release.status = ReleaseStatus.published`**:發布狀態只能由管理員
+    核准(`releases.approve_release`)寫入。`tests/test_web_publish_review.py` 有原始碼守門。
+    """
     if identity is None:
         return _login_redirect(request, f"/releases/{release_id}/upload")
     release = await load_release(session, release_id)
     await require_project_role(session, release.project, identity, ProjectRole.maintainer)
 
-    if release.status is not ReleaseStatus.published:
+    # 只有草稿能送審。待審中重按 / 已發布的舊表單重送 → 什麼都不做,回上傳頁看現況
+    # (與 API 的冪等精神一致;不回錯誤頁,因為使用者並沒有做錯事)。
+    if release.status is ReleaseStatus.draft:
         if not any(a.upload_status is UploadStatus.ready for a in release.artifacts):
-            # 與 API 同一條規則:空版本不可發布。
+            # 與 API 同一條規則:空版本不可送審。
             return _redirect(request, f"/releases/{release.id}/upload?error=empty")
         if missing_required_kinds(release):
             # T65:三類齊備(規則本體在 releases.missing_required_kinds,只存在一份)
             return _redirect(request, f"/releases/{release.id}/upload?error=missing-kinds")
-        release.status = ReleaseStatus.published
-        release.published_at = datetime.now(UTC)
-        await session.commit()
+        await submit_for_review(session, release, identity.user.id)
 
-    return _redirect(request, f"/projects/{release.project.slug}")
+    return _redirect(request, f"/releases/{release.id}/upload")
 
 
 # --- T66 使用教學頁 ----------------------------------------------------------

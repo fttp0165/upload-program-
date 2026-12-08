@@ -190,9 +190,27 @@ class ObjectStorage:
             await s3.delete_object(Bucket=self._bucket, Key=key)
 
     async def delete_prefix(self, prefix: str) -> None:
+        """刪除某個「資料夾」前綴底下的所有物件(刪專案、刪版本、清回報附件用)。
+
+        參數:
+            prefix: 必須非空且以 `/` 結尾,例如 `projects/<id>/`。
+        副作用:刪除物件儲存中符合前綴的物件;前綴下沒有物件時什麼都不做。
+        例外:前綴不合規時拋 `ValueError`,**一個物件都不刪**。
+
+        🐛 根本原因(T147,2026-12-08 正式環境後台刪除專案 500):
+        原本用批次刪除 `delete_objects`。botocore ≥ 1.36 對 DeleteObjects 改送 CRC32
+        檢查碼、不再附 `Content-MD5`,而正式環境 MinIO(RELEASE.2024-09-13)只認
+        `Content-MD5`,回 `MissingContentMD5` 整批拒絕。
+        🔴 **不要改回 `delete_objects`**:單一物件刪除 `delete_object` 不需要檢查碼標頭,
+        新舊版本組合都能用;一個專案的物件數很少,逐一刪除的效能差異可以忽略。
+        回歸測試:`tests/test_storage_delete_prefix.py`。
+        """
+        # 防呆:「projects/p1」會連 projects/p10/ 一起刪;空字串會清空整個 bucket。
+        if not prefix or not prefix.endswith("/"):
+            raise ValueError(f"delete_prefix 的前綴必須非空且以 / 結尾:{prefix!r}")
         async with self._client() as s3:
+            # list_objects_v2 一頁最多 1000 筆;paginator 會自動跟 continuation token 翻頁。
             paginator = s3.get_paginator("list_objects_v2")
             async for page in paginator.paginate(Bucket=self._bucket, Prefix=prefix):
-                keys = [{"Key": obj["Key"]} for obj in page.get("Contents", [])]
-                if keys:
-                    await s3.delete_objects(Bucket=self._bucket, Delete={"Objects": keys})
+                for obj in page.get("Contents", []):
+                    await s3.delete_object(Bucket=self._bucket, Key=obj["Key"])

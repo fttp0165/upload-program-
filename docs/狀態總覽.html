@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-09-09 14:30
-<strong>版本:</strong> v2.6</p>
+<strong>最後更新:</strong> 2026-12-08 13:50
+<strong>版本:</strong> v2.7</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -64,10 +64,9 @@ summary { cursor:pointer; color:#12228f; }
 </blockquote>
 <hr />
 <h2>1. 一句話</h2>
-<p><strong><code>v0.4.1</code> 已發布(2026-09-08 10:26);<code>v0.4.2</code>(T144 前端可讀性七項)已測完待發。
-🔴 gateway 的 <code>640m</code> 已於 09-09 13:48 套用完成(8 條路由全通)。
-⚠ </strong>VM 現在實際跑哪一版,我方沒有 09-08 之後的實測紀錄<strong> —— 換版前必須先量,
-因為它決定要不要跑 <code>alembic upgrade head</code>(見 §2)。</strong></p>
+<p><strong><code>v0.4.3</code>(T146 台北時間、T147 刪除修正、🔴 T148 網頁送審)準備發布。
+VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>v0.4.2</code> 發了 Release 但沒有換上去,
+所以這次換版使用者會一次看到 v0.4.2 + v0.4.3 兩版的內容。🟢 中間沒有 migration。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -84,15 +83,15 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>最後發布的 tag</td>
-<td><strong>v0.4.1</strong>(2026-09-08 10:26;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 §3 與 T143)</td>
+<td><strong>v0.4.2</strong>(2026-09-09 16:08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
 </tr>
 <tr>
 <td>VM 實測</td>
-<td>⚠ <strong>未知</strong> —— 最後一次實測是 <strong>0.3.1</strong>(2026-09-07 22:51),而其後 <code>v0.3.2</code> / <code>v0.4.0</code> / <code>v0.4.1</code> 三個 tag 陸續發布,<strong>我方沒有 09-08 之後的 VM 實測紀錄</strong>。🔴 換版前必先量,見下方</td>
+<td><strong>v0.4.1</strong>(2026-12-08 11:22,Benny 貼的 <code>docker compose ps</code> image tag)。⚠ <code>v0.4.2</code> 已發 Release 但<strong>沒有換上 VM</strong></td>
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.2</strong>(T144 前端可讀性七項 + 契約版號引用更正;🟢 本版無 migration)</td>
+<td><strong>v0.4.3</strong>(T146–T148;🟢 自 v0.4.1 起無 migration、無新 <code>.env</code> 變數)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -122,12 +121,12 @@ summary { cursor:pointer; color:#12228f; }
 <thead>
 <tr>
 <th>量到的值</th>
-<th>升到 <code>v0.4.2</code> 需要</th>
+<th>升到 <code>v0.4.3</code> 需要</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>0.4.1</strong></td>
+<td><strong>0.4.1 或 0.4.2</strong></td>
 <td>🟢 只要 pull + up + reload,<strong>不必跑 alembic</strong></td>
 </tr>
 <tr>
@@ -144,7 +143,37 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.2:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.3:這一版有什麼(<strong>待發</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>內容</th>
+<th>資料影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T146</strong></td>
+<td>時間戳顯示改成<strong>台北時間</strong>(原本直接印 UTC,看起來差 8 小時);原始 UTC 值留在 hover</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T147</strong></td>
+<td>🐛 <strong>後台刪除專案 / 刪除版本 500</strong> 修正:新版 botocore 的批次刪除不附 <code>Content-MD5</code>,MinIO 2024-09 拒收 → 改逐一刪除</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T148</strong></td>
+<td>🔴 <strong>網頁「發布」改為送審</strong>:原本網頁按發布會繞過管理員審核直接上架、不留稽核。按鈕改「送審」;待審中鎖定檔案;上傳頁顯示退回理由</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ <strong>T148 會改變使用者看到的行為</strong>:換版後網頁按「送審」不再立刻上架,要等管理員核准
+(管理總覽「待審核的版本」)。這是 v0.3.0 起就該有的行為。
+過去經網頁繞過審核上架的 10 個版本已列清單交 Benny 逐一檢視(2026-12-08,T148 日誌)。</p>
+<h2>3a. v0.4.2:上一版有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -174,7 +203,7 @@ summary { cursor:pointer; color:#12228f; }
 <strong>早於它</strong>,所以線上到現在看到的仍然是 <code>195245216 bytes</code> 和 <code>source</code>。
 七項全部是使用者看得到的東西,而它們在 repo 裡躺了一天。</p>
 <hr />
-<h2>3a. v0.4.1:上一版有什麼(<strong>已發布 2026-09-08 10:26</strong>)</h2>
+<h2>3b. v0.4.1:線上這一版有什麼(<strong>已發布 2026-09-08 10:26,VM 現行</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -213,7 +242,7 @@ summary { cursor:pointer; color:#12228f; }
 管理員的決定,退版前先跑 migration 檔頭寫的 SELECT)。</p>
 <p>⚠ VM 的 <code>.env</code> 目前是 <code>MAX_ARTIFACT_BYTES=524288000</code>(500 MB),與程式預設一致。</p>
 <hr />
-<h2>3b. 已上線的 v0.3.1 有什麼</h2>
+<h2>3c. v0.3.1 有什麼</h2>
 <table>
 <thead>
 <tr>
@@ -475,6 +504,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.7</td>
+<td>2026-12-08 13:50</td>
+<td>Claude(T153 發版 v0.4.3)</td>
+<td>§1 / §2 / §3 回寫:下一版 <strong>v0.4.3</strong>(T146 台北時間、T147 刪除 500 修正、🔴 T148 網頁送審)。<strong>VM 實測改為 v0.4.1</strong>(12-08 <code>docker compose ps</code> 的 image tag)—— 取代先前的「未知」;並記下 <strong>v0.4.2 發了 Release 卻沒換上 VM</strong>。升級判斷表改成「0.4.1 或 0.4.2 → 不必跑 alembic」。原 §3 / §3a / §3b 依序降為 §3a / §3b / §3c</td>
+</tr>
 <tr>
 <td>v2.6</td>
 <td>2026-09-09 14:30</td>

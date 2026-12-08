@@ -96,7 +96,7 @@
         <text x="306.6" y="559.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">擁有者</text>
         <text x="365.1" y="559.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">ui-owner…</text>
         <text x="306.6" y="588.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">建立</text>
-        <text x="365.1" y="588.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">2026-12-08 15:28</text>
+        <text x="365.1" y="588.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">2026-12-08 15:48</text>
         <text x="306.6" y="617.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">版本</text>
         <text x="365.1" y="617.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">1（已發布 1）</text>
         <text x="306.6" y="646.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">檔案</text>
@@ -105,7 +105,7 @@
         <text x="365.1" y="675.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">7.0 KB</text>
       </g>
       <g id="form-9" data-name="form.admin-proj-del">
-        <rect x="306.6" y="760.4" width="1066.8" height="1" fill="rgb(227, 231, 240)"/>
+        <line x1="306.6" y1="760.9" x2="1373.4" y2="760.9" stroke="rgb(227, 231, 240)" stroke-width="1" stroke-dasharray="4 3"/>
         <text x="306.6" y="790.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.1" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">輸入短名</text>
         <text x="366.9" y="792.6" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="12.3" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">report-gen</text>
         <text x="440.8" y="790.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.1" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve"> 以確認刪除</text>
@@ -120,7 +120,7 @@
         <text x="306.6" y="953.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">擁有者</text>
         <text x="365.1" y="953.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">ui-owner…</text>
         <text x="306.6" y="982.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">建立</text>
-        <text x="365.1" y="982.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">2026-12-08 15:28</text>
+        <text x="365.1" y="982.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">2026-12-08 15:48</text>
         <text x="306.6" y="1011.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">版本</text>
         <text x="365.1" y="1011.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">3（已發布 1）</text>
         <text x="306.6" y="1040.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="700" fill="rgb(107, 114, 128)" xml:space="preserve">檔案</text>
@@ -129,7 +129,7 @@
         <text x="365.1" y="1069.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="400" fill="rgb(36, 40, 47)" xml:space="preserve">19.1 KB</text>
       </g>
       <g id="form-11" data-name="form.admin-proj-del">
-        <rect x="306.6" y="1154.7" width="1066.8" height="1" fill="rgb(227, 231, 240)"/>
+        <line x1="306.6" y1="1155.2" x2="1373.4" y2="1155.2" stroke="rgb(227, 231, 240)" stroke-width="1" stroke-dasharray="4 3"/>
         <text x="306.6" y="1185.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.1" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">輸入短名</text>
         <text x="366.9" y="1187" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="12.3" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">image-toolkit</text>
         <text x="462.9" y="1185.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.1" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve"> 以確認刪除</text>

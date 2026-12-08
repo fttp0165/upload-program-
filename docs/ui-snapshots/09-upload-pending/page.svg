@@ -104,7 +104,7 @@
       </g>
     </g>
     <g id="form-13" data-name="form.release-delete">
-      <rect x="288" y="869.9" width="1104" height="1" fill="rgb(227, 231, 240)"/>
+      <line x1="288" y1="870.4" x2="1392" y2="870.4" stroke="rgb(227, 231, 240)" stroke-width="1" stroke-dasharray="4 3"/>
       <rect x="288" y="883.9" width="140.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-5)" data-role="shadow"/>
       <rect x="288" y="882.9" width="140.8" height="42.4" rx="21.2" fill="rgb(169, 50, 38)"/>
       <text x="310.4" y="909.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">刪除這個版本</text>

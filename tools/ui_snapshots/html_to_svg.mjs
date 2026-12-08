@@ -201,8 +201,15 @@ function extractSvg() {
     let rx = Math.min(num(cs.borderTopLeftRadius), num(Math.min(w, h) / 2));
     if (field && !rx) rx = 2;
     const rxa = rx ? ` rx="${rx}"` : '';
+    // CSS 的 box-shadow 只畫在元素**外圍**,底下不填色。元素有底色時整塊畫(會被底色蓋住);
+    // 透明底(例如停用的「送審」鈕)只畫一圈模糊的外框,否則陰影色會整塊露出來。
+    const solidBg = !transparent(cs.backgroundColor) || (cs.backgroundImage && cs.backgroundImage !== 'none');
     for (const sh of shadows(cs)) {
-      push(target, `<rect x="${num(x + sh.ox - sh.spread)}" y="${num(y + sh.oy - sh.spread)}" width="${num(w + sh.spread * 2)}" height="${num(h + sh.spread * 2)}"${rxa} fill="${sh.color}"${sh.blur ? ` filter="url(#${blurFilter(sh.blur)})"` : ''} data-role="shadow"/>`);
+      const geo = `x="${num(x + sh.ox - sh.spread)}" y="${num(y + sh.oy - sh.spread)}" width="${num(w + sh.spread * 2)}" height="${num(h + sh.spread * 2)}"${rxa}`;
+      const blur = sh.blur ? ` filter="url(#${blurFilter(sh.blur)})"` : '';
+      push(target, solidBg
+        ? `<rect ${geo} fill="${sh.color}"${blur} data-role="shadow"/>`
+        : `<rect ${geo} fill="none" stroke="${sh.color}" stroke-width="${num(Math.max(1, sh.blur / 2))}"${blur} data-role="shadow"/>`);
     }
     const clipText = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
     const grad = cs.backgroundImage && cs.backgroundImage !== 'none' ? gradientFill(cs.backgroundImage, w, h) : null;
@@ -227,6 +234,15 @@ function extractSvg() {
     } else if (drawn.length) {
       // L:各邊不同(例如警示框的左側粗邊):每邊畫成填色矩形,有圓角時整組裁進圓角外框。
       const parts = drawn.map((b) => {
+        if (b.st === 'dashed' || b.st === 'dotted') {
+          // 虛線 / 點線用線段 + dasharray(填色矩形畫不出虛線)
+          const o = b.w / 2;
+          const [x1, y1, x2, y2] = {
+            Top: [x, y + o, x + w, y + o], Bottom: [x, y + h - o, x + w, y + h - o],
+            Left: [x + o, y, x + o, y + h], Right: [x + w - o, y, x + w - o, y + h],
+          }[b.s];
+          return `<line x1="${num(x1)}" y1="${num(y1)}" x2="${num(x2)}" y2="${num(y2)}" stroke="${b.c}" stroke-width="${b.w}"${dash(b)}/>`;
+        }
         const [bx, by, bw2, bh] = {
           Top: [x, y, w, b.w], Bottom: [x, y + h - b.w, w, b.w], Left: [x, y, b.w, h], Right: [x + w - b.w, y, b.w, h],
         }[b.s];
@@ -320,11 +336,14 @@ function extractSvg() {
     ctx.font = `${bcs.fontWeight} ${bcs.fontSize} ${bcs.fontFamily}`;
     const tw = ctx.measureText(label).width;
     const bw = tw + px(bcs.paddingLeft) + px(bcs.paddingRight) + px(bcs.borderLeftWidth) + px(bcs.borderRightWidth);
-    const bh = px(bcs.fontSize) * 1.15 + px(bcs.paddingTop) + px(bcs.paddingBottom) + px(bcs.borderTopWidth) + px(bcs.borderBottomWidth);
+    // 按鈕高度:Chromium 讓原生按鈕撐滿欄位內框(扣掉上下各約 2px),推算值會偏扁
+    const inner = r.height - px(cs.borderTopWidth) - px(cs.borderBottomWidth) - px(cs.paddingTop) - px(cs.paddingBottom);
+    const bh = Math.max(px(bcs.fontSize) * 1.15 + px(bcs.paddingTop) + px(bcs.paddingBottom) + 2, inner - 4);
     const x0 = r.left + sx() + px(cs.borderLeftWidth) + px(cs.paddingLeft);
     const y0 = r.top + sy() + (r.height - bh) / 2;
     const bg = transparent(bcs.backgroundColor) ? '#efefef' : bcs.backgroundColor;
-    const stroke = transparent(bcs.borderTopColor) ? '#767676' : bcs.borderTopColor;
+    // ::file-selector-button 的 computed 框色常是 rgb(0,0,0),Chromium 實際畫的是灰色原生框
+    const stroke = transparent(bcs.borderTopColor) || bcs.borderTopColor === 'rgb(0, 0, 0)' ? '#767676' : bcs.borderTopColor;
     push(target, `<rect x="${num(x0)}" y="${num(y0)}" width="${num(bw)}" height="${num(bh)}" rx="${num(px(bcs.borderTopLeftRadius) || 2)}" fill="${bg}" stroke="${stroke}" stroke-width="1" data-role="file-button"/>`);
     const base = y0 + bh / 2 + px(bcs.fontSize) * 0.36;
     push(target, `<text x="${num(x0 + px(bcs.paddingLeft) + px(bcs.borderLeftWidth))}" y="${num(base)}" font-family="${esc(bcs.fontFamily)}" font-size="${num(bcs.fontSize)}" fill="${bcs.color}">${esc(label)}</text>`);
@@ -420,7 +439,7 @@ function extractSvg() {
       if (opt && r.width > 0) {
         // C:原生下拉的箭頭不在 computed style 裡,補一個 V 形;文字裁在箭頭左邊。
         const native = cs.appearance !== 'none';
-        fieldText(el, cs, r, target, opt.textContent.trim(), cs.color, native ? 4 : 0, 20);
+        fieldText(el, cs, r, target, opt.textContent.trim(), cs.color, native ? 4 : 0, Math.max(28, px(cs.paddingRight) + 8));
         const ax = r.left + sx() + r.width - px(cs.borderRightWidth) - 12, ay = r.top + sy() + r.height / 2;
         push(target, `<path d="M ${num(ax - 4)} ${num(ay - 2)} L ${num(ax)} ${num(ay + 2)} L ${num(ax + 4)} ${num(ay - 2)}" fill="none" stroke="${cs.color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-role="select-arrow"/>`);
       }

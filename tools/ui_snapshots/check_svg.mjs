@@ -41,6 +41,9 @@ const checks = [
     texts(svg('03-project-viewer')).some((t) => t.startsWith(' · ') && t.includes('次下載'))],
   ['K 透明度要整組套用,不是每個圖形各自套(08 停用的送審鈕)', () =>
     /<g opacity="0\.45"/.test(svg('08-upload'))],
+  ['K 透明底元素的陰影只畫外圈,不整塊填色(08 停用的送審鈕)', () =>
+    /<g opacity="0\.45"><rect [^>]*fill="none"[^>]*data-role="shadow"/.test(svg('08-upload'))],
+  ['L 單邊虛線要畫成虛線(06 刪除區上方的分隔線)', () => /stroke-dasharray/.test(svg('06-releases'))],
 ];
 
 let failed = 0;

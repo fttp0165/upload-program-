@@ -52,9 +52,9 @@
       <text x="310.4" y="254.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">批次轉檔、裁切與浮水印的小工具。支援 PNG /</text>
       <text x="310.4" y="279.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(107, 114, 128)" xml:space="preserve">JPG / TIFF,可用命令列或拖放執行。</text>
       <rect x="310.4" y="298.1" width="47.3" height="27.6" rx="13.8" fill="rgb(234, 246, 239)"/>
-      <text x="321.6" y="315.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(47, 158, 91)" xml:space="preserve">批次</text>
+      <text x="321.6" y="315.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(47, 158, 91)" xml:space="preserve">影像</text>
       <rect x="364.1" y="298.1" width="47.3" height="27.6" rx="13.8" fill="rgb(234, 246, 239)"/>
-      <text x="375.3" y="315.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(47, 158, 91)" xml:space="preserve">影像</text>
+      <text x="375.3" y="315.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(47, 158, 91)" xml:space="preserve">批次</text>
       <rect x="661.9" y="180.1" width="356.3" height="165.8" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-3)" data-role="shadow"/>
       <rect x="661.9" y="181.1" width="356.3" height="165.8" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-4)" data-role="shadow"/>
       <rect x="661.9" y="179.1" width="356.3" height="165.8" rx="12" fill="rgb(255, 255, 255)"/>

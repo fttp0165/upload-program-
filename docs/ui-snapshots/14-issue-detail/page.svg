@@ -44,11 +44,11 @@
     <rect x="288" y="204" width="55.3" height="15.3" rx="7.7" fill="rgb(253, 240, 213)"/>
     <text x="298.4" y="215" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(138, 90, 0)" xml:space="preserve">待處理</text>
     <text x="343.3" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> · 回報於</text>
-    <text x="409.4" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">2026-12-08 15:28</text>
-    <text x="545" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> · 服務版本</text>
-    <text x="627.1" y="215.9" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="14" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">v0.4.4</text>
-    <text x="677.5" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> · 發生頁面</text>
-    <text x="759.6" y="215.9" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="14" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">/upload/releases/0782cada-fdf9-4c8e-8bea-570724a90729/upload</text>
+    <text x="409.4" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">2026-12-08 15:48</text>
+    <text x="545.5" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> · 服務版本</text>
+    <text x="627.6" y="215.9" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="14" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">v0.4.4</text>
+    <text x="678.1" y="214.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> · 發生頁面</text>
+    <text x="760.2" y="215.9" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="14" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">/upload/releases/b952381b-b93c-4b67-881a-5006a563ca1f/upload</text>
     <rect x="288" y="240.4" width="1104" height="176" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-3)" data-role="shadow"/>
     <rect x="288" y="241.4" width="1104" height="176" rx="12" fill="rgba(27, 42, 107, 0.07)" filter="url(#blur-4)" data-role="shadow"/>
     <rect x="288" y="239.4" width="1104" height="176" rx="12" fill="rgb(255, 255, 255)"/>
@@ -85,7 +85,7 @@
         <text x="345.6" y="561.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="600" fill="rgb(61, 67, 79)" xml:space="preserve">圖片(PNG / JPEG / GIF,單張 5 MB 以內)</text>
         <rect x="345.6" y="575.3" width="544" height="57.2" rx="14" fill="rgb(250, 251, 254)"/>
         <rect x="346.6" y="576.3" width="542" height="55.2" rx="14" fill="none" stroke="rgb(205, 213, 230)" stroke-width="2" stroke-dasharray="4 3"/>
-        <rect x="363.6" y="591.7" width="80" height="24.4" rx="2" fill="rgb(239, 239, 239)" stroke="rgb(0, 0, 0)" stroke-width="1" data-role="file-button"/>
+        <rect x="363.6" y="588.9" width="80" height="30" rx="2" fill="rgb(239, 239, 239)" stroke="#767676" stroke-width="1" data-role="file-button"/>
         <text x="371.6" y="609.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(0, 0, 0)">選擇檔案</text>
         <g clip-path="url(#clip-6)"><text x="447.6" y="609.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(107, 114, 128)">未選擇任何檔案</text></g>
         <rect x="345.6" y="654.3" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-7)" data-role="shadow"/>
@@ -102,7 +102,7 @@
       <rect x="292" y="860.3" width="1100" height="4" fill="url(#grad-5)"/>
       <text x="312.8" y="904" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(138, 144, 160)" xml:space="preserve">平台回覆</text>
       <text x="376.8" y="904" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve"> ·</text>
-      <text x="390.4" y="904" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">2026-12-08 15:28</text>
+      <text x="390.4" y="904" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">2026-12-08 15:48</text>
       <text x="312.8" y="944.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">收到,伺服器端在計算 SHA-256,大檔需要一點時間,下一版會加上「處理中」提示。</text>
       <g id="form-12" data-name="form.stack-form">
         <rect x="288" y="1000.4" width="608" height="312.7" rx="12" fill="rgba(27, 42, 107, 0.06)" filter="url(#blur-3)" data-role="shadow"/>

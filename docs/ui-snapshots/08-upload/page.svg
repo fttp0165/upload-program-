@@ -74,7 +74,7 @@
       <text x="337.6" y="404.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">使用說明、更新內容(PDF / Markdown / 文字檔</text>
       <text x="337.6" y="428.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">/ zip · 7z)</text>
       <text x="337.6" y="463.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(36, 40, 47)" xml:space="preserve">✓ 使用說明.pdf</text>
-      <rect x="337.6" y="487.1" width="80" height="24.4" rx="2" fill="rgb(239, 239, 239)" stroke="rgb(0, 0, 0)" stroke-width="1" data-role="file-button"/>
+      <rect x="337.6" y="484.3" width="80" height="30" rx="2" fill="rgb(239, 239, 239)" stroke="#767676" stroke-width="1" data-role="file-button"/>
       <text x="345.6" y="505" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(0, 0, 0)">選擇檔案</text>
       <g clip-path="url(#clip-5)"><text x="421.6" y="505" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(36, 40, 47)">未選擇任何檔案</text></g>
       <rect x="337.6" y="528.5" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-6)" data-role="shadow"/>
@@ -89,7 +89,7 @@
       <text x="692.3" y="379.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16.8" font-weight="500" fill="rgb(36, 40, 47)" xml:space="preserve">程式碼</text>
       <text x="692.3" y="404.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">原始碼壓縮檔(zip / tar.gz)</text>
       <text x="692.3" y="439.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">尚缺</text>
-      <rect x="692.3" y="463.3" width="80" height="24.4" rx="2" fill="rgb(239, 239, 239)" stroke="rgb(0, 0, 0)" stroke-width="1" data-role="file-button"/>
+      <rect x="692.3" y="460.5" width="80" height="30" rx="2" fill="rgb(239, 239, 239)" stroke="#767676" stroke-width="1" data-role="file-button"/>
       <text x="700.3" y="481.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(0, 0, 0)">選擇檔案</text>
       <g clip-path="url(#clip-8)"><text x="776.3" y="481.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(36, 40, 47)">未選擇任何檔案</text></g>
       <rect x="692.3" y="504.7" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-6)" data-role="shadow"/>
@@ -104,7 +104,7 @@
       <text x="1046.9" y="379.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16.8" font-weight="500" fill="rgb(36, 40, 47)" xml:space="preserve">執行檔</text>
       <text x="1046.9" y="404.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">可以直接跑的檔案或安裝包</text>
       <text x="1046.9" y="439.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(36, 40, 47)" xml:space="preserve">✓ image-toolkit.exe</text>
-      <rect x="1046.9" y="463.3" width="80" height="24.4" rx="2" fill="rgb(239, 239, 239)" stroke="rgb(0, 0, 0)" stroke-width="1" data-role="file-button"/>
+      <rect x="1046.9" y="460.5" width="80" height="30" rx="2" fill="rgb(239, 239, 239)" stroke="#767676" stroke-width="1" data-role="file-button"/>
       <text x="1054.9" y="481.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(0, 0, 0)">選擇檔案</text>
       <g clip-path="url(#clip-9)"><text x="1130.9" y="481.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" fill="rgb(36, 40, 47)">未選擇任何檔案</text></g>
       <rect x="1046.9" y="504.7" width="124.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-6)" data-role="shadow"/>
@@ -144,11 +144,11 @@
       </g>
     </g>
     <g id="form-15" data-name="form.publish-form">
-      <g opacity="0.45"><rect x="288" y="1070.7" width="76.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-6)" data-role="shadow"/><text x="310.4" y="1096.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(36, 40, 47)" xml:space="preserve">送審</text></g>
+      <g opacity="0.45"><rect x="288" y="1070.7" width="76.8" height="42.4" rx="21.2" fill="none" stroke="rgba(27, 42, 107, 0.28)" stroke-width="1.5" filter="url(#blur-6)" data-role="shadow"/><text x="310.4" y="1096.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(36, 40, 47)" xml:space="preserve">送審</text></g>
       <text x="380.8" y="1096.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(138, 144, 160)" xml:space="preserve">管理員核准後才可下載;送審後不可再變更檔案。</text>
     </g>
     <g id="form-16" data-name="form.release-delete">
-      <rect x="288" y="1128" width="1104" height="1" fill="rgb(227, 231, 240)"/>
+      <line x1="288" y1="1128.5" x2="1392" y2="1128.5" stroke="rgb(227, 231, 240)" stroke-width="1" stroke-dasharray="4 3"/>
       <rect x="288" y="1142" width="140.8" height="42.4" rx="21.2" fill="rgba(27, 42, 107, 0.28)" filter="url(#blur-6)" data-role="shadow"/>
       <rect x="288" y="1141" width="140.8" height="42.4" rx="21.2" fill="rgb(169, 50, 38)"/>
       <text x="310.4" y="1168" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">刪除這個版本</text>

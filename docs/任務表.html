@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-09-09 14:30
-<strong>版本:</strong> v2.07</p>
+<strong>最後更新:</strong> 2026-12-08 03:20
+<strong>版本:</strong> v2.08</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -988,6 +988,41 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>📌 <strong>合併不是交付</strong> —— T144 於 09-08 11:14 併進 main,而 <code>v0.4.1</code> 是 <strong>10:26</strong> 發的、<strong>早於它</strong>,所以線上到現在看到的仍是 <code>195245216 bytes</code> 和 <code>source</code>,七項全是使用者看得到的東西卻在 repo 裡躺了一天。<code>APP_VERSION</code> → <code>0.4.2</code>(🔴 第八條 4:打 tag 之前);升 patch 而非次版號,因為七項<strong>全是呈現層</strong>、API/schema/權限/三道紅線一字未動(對照 v0.3.0 升次版號是 <code>publish</code> 從「發布」變成「送審」——<strong>那才是會讓看 Release 頁的人誤判的改動</strong>)。同批把 <code>CLAUDE.md</code>(v2.9)與狀態總覽(v2.6)引用的契約版號 v3.4 → <strong>v3.7</strong> 帶進發版。🔴 <strong>狀態總覽 §1/§2/§3 原本是過期的</strong>(寫「線上 v0.3.1、v0.4.1 待發」而 v0.4.1 早已發布),一併改正,並把「VM 實測」誠實標為<strong>未知</strong>——最後實測是 09-07 的 0.3.1,其後三個 tag 陸續發布而我方沒有紀錄。⚠ <strong>「本版沒有 migration」不等於「換版不用跑 migration」</strong>:VM 若還在 0.3.x,中間隔著 0011/0012/0013 三個 migration,故部署指令改為「先量再決定」。測試 <strong>700 passed</strong>、ruff 乾淨、<code>render_docs --check</code> 綠</td>
 </tr>
 <tr>
+<td>T146</td>
+<td>🔴 網頁發布改為送審(修 T123 審核繞過)</td>
+<td>⬜</td>
+<td>🟢</td>
+<td>依<a href="plans/施工計畫書_上傳與版本說明_T146-T150.md">施工計畫書_上傳與版本說明</a> v1.0。2026-12-08 實測:一般帳號按網頁「發布這個版本」→ 狀態直接 <code>published</code>、不寫稽核,<strong>繞過 T123 審核</strong>;既有兩支網頁測試正是靠這個繞過才綠。驗收:網頁與 API 共用同一個送審函式、待審頁鎖檔案、退回頁顯示理由、反向守門(<code>web.py</code> 不得指派 <code>published</code>);既有被繞過的版本處置待 Q3 裁示</td>
+</tr>
+<tr>
+<td>T147</td>
+<td>上傳頁可刪除檔案</td>
+<td>⬜</td>
+<td>🟢</td>
+<td>依同計畫書。上傳頁沒有刪除鈕,「換一個檔案」同名重傳會 409 而無路可走;刪除與 API 共用同一函式(容量回扣、稽核),只在草稿出現,伺服器端 409/403 兜底</td>
+</tr>
+<tr>
+<td>T148</td>
+<td>上傳頁體驗:並行不互斷、事先顯示上限、中文化</td>
+<td>⬜</td>
+<td>🟢</td>
+<td>依同計畫書。任一卡片傳完就整頁 reload 會中斷其他卡片的上傳;上限與剩餘容量事先顯示;<code>accept</code> 由 <code>REQUIRED_KINDS</code> 帶出;補 T144 漏掉的裸 enum</td>
+</tr>
+<tr>
+<td>T149</td>
+<td>版本說明可在網頁修改 + API 補狀態閘與稽核</td>
+<td>⬜</td>
+<td>🟢</td>
+<td>依同計畫書,<strong>待 Q1 裁示</strong>。網頁無修改入口;PATCH 在待審中仍可改且不寫稽核;順修專案簡介驗證失敗時版本消失的重繪;API 行為改變 → 該版升 minor</td>
+</tr>
+<tr>
+<td>T150</td>
+<td>版本說明以 Markdown 呈現 + 撰寫範本</td>
+<td>⬜</td>
+<td>🟢</td>
+<td>依同計畫書,<strong>待 Q2 裁示</strong>。沿用 <code>markdown_lite</code>(已有 XSS 測試),原文不變只改呈現</td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1315,6 +1350,12 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.08</td>
+<td>2026-12-08 03:20</td>
+<td>Claude(Benny:優化上傳檔案與編輯說明)</td>
+<td><strong>新增 T146–T150(⬜)</strong>,依 <a href="plans/施工計畫書_上傳與版本說明_T146-T150.md">施工計畫書_上傳與版本說明</a> v1.0。🔴 盤點時實測確認<strong>網頁發布鈕繞過 T123 審核</strong>(狀態直接 <code>published</code>、無稽核),列為 T146 優先處理;另有上傳頁無刪除鈕、並行上傳被 reload 中斷、版本說明網頁不可改且 API 待審中可改無稽核。三題待裁示(Q1 已發布說明可否改 / Q2 Markdown / Q3 已被繞過的版本處置)</td>
+</tr>
 <tr>
 <td>v2.07</td>
 <td>2026-09-09 14:30</td>

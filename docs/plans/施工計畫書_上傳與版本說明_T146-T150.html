@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施工計畫書:上傳檔案與版本說明優化(T146–T150)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background:#fff; color:#1a2540;
+       font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.75; max-width:980px; margin:0 auto; padding:32px 20px; }
+h1 { font-size:1.55rem; border-bottom:3px solid #12228f; padding-bottom:10px; }
+h2 { font-size:1.2rem; margin-top:32px; color:#12228f; border-left:5px solid #12228f; padding-left:10px; }
+h3 { font-size:1.02rem; color:#334; margin-top:22px; }
+code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:.88em;
+       font-family:Consolas,"Courier New",monospace; }
+pre { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px; padding:12px;
+      overflow-x:auto; font-size:.82rem; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.86rem; display:block; overflow-x:auto; }
+th,td { border:1px solid #dfe3ea; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#f7f8fb; color:#334; }
+blockquote { background:#f7f8fb; border-left:5px solid #12228f; border-radius:0 8px 8px 0;
+             padding:10px 18px; margin:16px 0; color:#334; }
+blockquote > :first-child { margin-top:0; }
+blockquote > :last-child { margin-bottom:0; }
+hr { border:none; border-top:1px solid #e6e9ef; margin:28px 0; }
+ul,ol { padding-left:22px; }
+li { margin:4px 0; }
+a { color:#12228f; }
+figure.diagram { margin:18px 0; overflow-x:auto; }
+figure.diagram svg { max-width:100%; height:auto; display:block; }
+details { margin:10px 0; font-size:.9rem; }
+summary { cursor:pointer; color:#12228f; }
+.banner { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px;
+          padding:10px 16px; font-size:.85rem; color:#6b7280; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<div class="banner">本頁由 <code>tools/render_docs.py</code> 自 <code>docs/施工計畫書_上傳與版本說明_T146-T150.md</code> 產生。
+權威版本為 Markdown,請勿直接編輯本 HTML。</div>
+<h1>施工計畫書:上傳檔案與版本說明優化(T146–T150)</h1>
+<p><strong>專案:</strong> upload-program
+<strong>建立日期:</strong> 2026-12-08 03:20
+<strong>最後更新:</strong> 2026-12-08 03:20
+<strong>版本:</strong> v1.0
+<strong>對應任務:</strong> T146–T150(<strong>尚未動工</strong>;第二條 3 要求先立計畫,經確認後才動工)</p>
+<hr />
+<h2>1. 需求</h2>
+<p>Benny:「查看並優化,尤其是上傳檔案與編輯說明,寫計劃書。」</p>
+<p>範圍解讀:</p>
+<ul>
+<li><strong>上傳檔案</strong> = 上傳頁 <code>/releases/{id}/upload</code>(<code>upload.html</code> + <code>static/upload.js</code>)
+  與它背後的發布鈕、上傳 / 刪除 API。</li>
+<li><strong>編輯說明</strong> = <strong>版本說明</strong>(<code>releases.notes</code>)的撰寫、修改與呈現;
+  順帶涵蓋同性質的<strong>專案簡介</strong>(<code>projects.summary</code>)編輯表單。</li>
+</ul>
+<h2>2. 盤點結果(2026-12-08 實讀程式碼 + 實測)</h2>
+<p>依嚴重度排列。「實測」欄 = 本次實際跑過,不是讀程式碼推測。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>嚴重度</th>
+<th>位置</th>
+<th>發現</th>
+<th>實測</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>🔴</td>
+<td><code>app/routers/web.py</code> <code>publish_release_form</code></td>
+<td><strong>網頁的「發布這個版本」直接把狀態設成 <code>published</code>,繞過 T123 審核</strong>。API <code>POST /v1/releases/{id}/publish</code> 已改成送審(<code>pending_review</code>),網頁表單這條路徑沒有跟著改;也<strong>不寫稽核</strong>(API 有寫 <code>release.publish</code>)。結果:一般使用者從網頁按發布 = 不經管理員核准、立刻可下載</td>
+<td>✅ 一般帳號(非管理員)走網頁發布後,<code>GET /v1/releases/{id}</code> 回 <code>status = published</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>🔴</td>
+<td>既有測試 <code>test_web_upload.py</code> 往返測試、<code>test_upload_cards.py</code></td>
+<td>這兩條測試<strong>正是靠那個繞過才綠的</strong>:網頁發布後立刻斷言專案頁看得到版本。測試釘住了錯的行為,所以 T123 合併時 548 條全綠也沒攔住</td>
+<td>讀碼確認</td>
+</tr>
+<tr>
+<td>3</td>
+<td>🔴</td>
+<td><code>upload.html</code></td>
+<td><strong>沒有刪除檔案的按鈕</strong>(API <code>DELETE /v1/releases/{id}/artifacts/{aid}</code> 已存在)。卡片上的「換一個檔案」是<strong>假的</strong>:同檔名重傳 → 409「已存在;請先刪除或換名」,而頁面上沒有刪除可按;換檔名重傳 → 舊檔留著,同一類變成兩個檔。上傳錯檔唯一的出路是請人用 curl</td>
+<td>讀碼確認(409 訊息與缺按鈕)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>🟡</td>
+<td><code>static/upload.js</code> <code>xhr.onload</code></td>
+<td><strong>任一卡片上傳完成就 <code>window.location.reload()</code></strong>,會把其他卡片正在傳的檔案直接中斷。檔頭註解寫「同時傳兩格也不會互相蓋掉」,前半句成立、後半句被 reload 推翻。500 MB 的執行檔傳到 80% 時,旁邊 2 MB 的說明文件先傳完 → 大檔前功盡棄</td>
+<td>讀碼確認</td>
+</tr>
+<tr>
+<td>5</td>
+<td>🟡</td>
+<td><code>app/routers/releases.py</code> <code>update_release</code>(PATCH)</td>
+<td><strong>版本說明在任何狀態都能改,且不寫稽核</strong>。T123 已立下「待審中不得改檔案,否則管理員核准的不是他看過的那一份」—— 說明是同一個道理,卻沒有擋;已發布的說明被改也查不到是誰改的</td>
+<td>讀碼確認</td>
+</tr>
+<tr>
+<td>6</td>
+<td>🟡</td>
+<td>網頁</td>
+<td><strong>網頁沒有任何修改版本說明的入口</strong>。建立草稿時打錯字,網頁上永遠改不了(只有 API 能改)</td>
+<td>讀碼確認(<code>web.py</code> 無對應路由)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>🟡</td>
+<td><code>upload.html</code></td>
+<td><strong>待審(<code>pending_review</code>)時仍顯示上傳卡片與發布鈕</strong>,但伺服器會回 409;<strong>被退回時看不到退回理由</strong>(只有歷史頁 <code>releases.html</code> 有顯示 <code>review_note</code>)</td>
+<td>讀碼確認</td>
+</tr>
+<tr>
+<td>8</td>
+<td>🟢</td>
+<td><code>upload.html</code></td>
+<td>T144 漏掉的頁:仍顯示英文 enum —— <code>狀態:draft</code>、檔案列的 <code>ready</code>、<code>掃毒狀態 not_scanned</code></td>
+<td>讀碼確認</td>
+</tr>
+<tr>
+<td>9</td>
+<td>🟢</td>
+<td><code>upload.html</code> / <code>upload.js</code></td>
+<td>上限與專案剩餘容量<strong>選了檔才知道</strong>;選檔後不顯示檔名大小、要再按「上傳」;<code>&lt;input type="file"&gt;</code> 沒有 <code>accept</code> 提示,選檔視窗不會先篩出該類常見副檔名</td>
+<td>讀碼確認</td>
+</tr>
+<tr>
+<td>10</td>
+<td>🟢</td>
+<td><code>web.py</code> <code>edit_project_form</code> 錯誤路徑</td>
+<td>專案簡介驗證失敗時以 <code>release=None</code> 重繪專案頁 → 畫面顯示「尚無已發布版本」,<strong>看起來像版本不見了</strong></td>
+<td>讀碼確認</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 任務拆分</h2>
+<p>依「先止血、再補功能、最後改呈現」排序。每個任務獨立可交付、可回滾(第一條 1)。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>任務</th>
+<th>對應發現</th>
+<th>資料</th>
+<th>預估(Claude 執行)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T146</strong></td>
+<td>🔴 網頁發布改為送審(修審核繞過)</td>
+<td>1、2、7</td>
+<td>🟢 程式不動資料;既有被繞過的版本見 Q3</td>
+<td>約 1 小時</td>
+</tr>
+<tr>
+<td><strong>T147</strong></td>
+<td>上傳頁可刪除檔案、「換一個檔案」名實相符</td>
+<td>3</td>
+<td>🟢</td>
+<td>約 1.5 小時</td>
+</tr>
+<tr>
+<td><strong>T148</strong></td>
+<td>上傳頁體驗:並行上傳不互斷 + 事先顯示上限 + 中文化</td>
+<td>4、8、9</td>
+<td>🟢</td>
+<td>約 2 小時</td>
+</tr>
+<tr>
+<td><strong>T149</strong></td>
+<td>版本說明可在網頁修改 + API 補狀態閘與稽核</td>
+<td>5、6、10</td>
+<td>🟢(選 Q1-B 則 🟡)</td>
+<td>約 2 小時</td>
+</tr>
+<tr>
+<td><strong>T150</strong></td>
+<td>版本說明以 Markdown 呈現 + 撰寫範本</td>
+<td>—</td>
+<td>🟢</td>
+<td>約 1.5 小時</td>
+</tr>
+</tbody>
+</table>
+<h3>T146 🔴 網頁發布改為送審</h3>
+<ul>
+<li><strong>目標:</strong> 網頁「發布」與 API 走<strong>同一個函式</strong>(<code>releases.publish_release</code> 的本體抽出共用),
+  狀態變 <code>pending_review</code>、寫 <code>release.publish</code> 稽核、清掉上次退回理由。
+  按鈕文字改「<strong>送審</strong>」,下方說明「管理員核准後才可下載」。</li>
+<li><strong>上傳頁補狀態:</strong> <code>pending_review</code> → 隱藏卡片與送審鈕,顯示「審核中,檔案已鎖定」;
+  <code>draft</code> 且有 <code>review_note</code> → 頁首顯示「被退回:理由」。</li>
+<li><strong>影響範圍:</strong> <code>web.py</code>、<code>releases.py</code>(抽函式)、<code>upload.html</code>、兩支既有測試。</li>
+<li><strong>驗收(先紅):</strong>
+  1. 🔴 一般帳號網頁送審後 API 狀態為 <code>pending_review</code>,專案頁<strong>看不到</strong>該版本
+  2. 🔴 網頁送審有一筆 <code>release.publish</code> 稽核
+  3. 🔴 待審中的上傳頁沒有 <code>type="file"</code>;被退回的上傳頁顯示理由
+  4. 🔴 <strong>反向守門:</strong> 掃 <code>web.py</code> 原始碼不得出現 <code>ReleaseStatus.published</code> 的指派
+     (發布狀態只能由核准函式寫入 —— 這個洞的形狀就是「第二條路徑忘了改」)
+  5. 既有兩支測試改走 <code>conftest.publish_and_approve()</code>(T123 已有),<strong>屬需求變更的預期改寫,非放寬</strong></li>
+<li><strong>回滾:</strong> revert commit。🟢 無資料變更。</li>
+<li>⚠ <strong>行為會變:</strong> 習慣網頁發布即上架的人,升級後要等管理員核准 —— 這是 T123 原本就要的行為,上線前要講。</li>
+</ul>
+<h3>T147 上傳頁可刪除檔案</h3>
+<ul>
+<li><strong>目標:</strong> 「已上傳的檔案」每列加「刪除」(純 HTML POST 表單,零 JS),只在 <code>draft</code> 出現;
+  後端與 API <code>delete_artifact</code> <strong>共用同一函式</strong>(容量回扣、物件刪除、稽核只有一份)。
+  卡片「換一個檔案」改為:該類已有檔時,提示「先刪除舊檔」並附該列的刪除鈕。</li>
+<li><strong>影響範圍:</strong> <code>web.py</code>(新路由 <code>POST /releases/{id}/artifacts/{aid}/delete</code>)、<code>artifacts.py</code>(抽函式)、<code>upload.html</code>。</li>
+<li><strong>驗收(先紅):</strong>
+  1. 🔴 草稿上傳頁每個檔案有刪除表單;刪除後檔案消失、<code>projects.total_bytes</code> 回扣、有 <code>artifact.delete</code> 稽核
+  2. 🔴 待審 / 已發布版本<strong>沒有</strong>刪除鈕,且直接 POST 回 409(表單可偽造,伺服器才是防線)
+  3. 🔴 viewer 直接 POST → 403</li>
+<li><strong>回滾:</strong> revert commit。🟢 刪除是使用者動作,本任務不主動動任何既有資料。</li>
+</ul>
+<h3>T148 上傳頁體驗</h3>
+<ul>
+<li><strong>目標:</strong>
+  1. <strong>完成後不整頁重載</strong>:有其他卡片在傳時,只更新該卡片狀態為「✓ 已上傳,其他檔案傳完後自動重新整理」;
+     全部閒置才 reload。離開頁面時若仍有上傳中,<code>beforeunload</code> 提示。
+  2. <strong>事先顯示上限</strong>:卡片區上方一行「單檔上限 500 MB · 專案剩餘 1.8 GB」(伺服器算好放 <code>data-*</code>,沿用 T141 的 <code>effective_artifact_limit</code>)。
+  3. <strong>選檔即顯示</strong>檔名與大小,超限當場提示(不必等按上傳)。
+  4. <code>accept</code> 提示:由 <code>REQUIRED_KINDS</code> 帶出(單一真相,不在模板另寫);🔴 只是選檔視窗的預設篩選,<strong>伺服器 magic bytes 一步不減</strong>。
+  5. 中文化:狀態 <code>draft/pending_review/published</code> → 草稿 / 審核中 / 已發布;<code>ready</code> → 完成;掃毒沿用 T144 的徽章。
+  6. <code>humanBytes</code> 補 GB 級(新增的「專案剩餘容量」是 GB 量級,現在會顯示成 <code>1843.2 MB</code>)。</li>
+<li><strong>影響範圍:</strong> <code>upload.html</code>、<code>upload.js</code>、<code>web.py</code>(多傳兩個值)、<code>app.css</code>。</li>
+<li><strong>驗收(先紅):</strong>
+  1. 🔴 上傳頁不出現 <code>狀態:draft</code>、<code>not_scanned</code> 等裸 enum(沿用 T144 剝標籤只掃文字節點的斷言)
+  2. 🔴 <code>#uploader</code> 帶 <code>data-remaining-bytes</code>,值 = 專案上限 − 已用
+  3. 🔴 每張卡片的 <code>accept</code> 與 <code>REQUIRED_KINDS</code> 一致
+  4. 🔴 <code>upload.js</code> 靜態檢查:<code>location.reload</code> 只出現在「全部閒置」分支(字串掃描,比照 <code>test_sso_contract.py</code> 對 JS 的守門方式)
+  5. 既有 <code>test_上傳逾時必須夠傳完單檔上限</code>、無 inline script 等紅線全綠</li>
+<li><strong>回滾:</strong> revert commit。🟢</li>
+</ul>
+<h3>T149 版本說明可在網頁修改</h3>
+<ul>
+<li><strong>目標:</strong>
+  1. 上傳頁加「編輯版本說明」表單(<code>POST /releases/{id}/notes</code>),驗證沿用 <code>ReleaseUpdate</code> schema。
+  2. <strong>API PATCH 補狀態閘</strong>:<code>pending_review</code> → 409(理由同 T123 鎖檔案);其餘依 <strong>Q1</strong> 裁示。
+  3. <strong>補稽核</strong> <code>release.update_notes</code>(新 action 不需 migration,T38 的設計)。
+  4. 順修發現 10:專案簡介驗證失敗時<strong>帶回原本的最新版本資料</strong>重繪,而不是 <code>release=None</code>;並保留使用者剛打的內容(不要讓他重打)。</li>
+<li><strong>影響範圍:</strong> <code>web.py</code>、<code>releases.py</code>、<code>audit.py</code>、<code>upload.html</code>、<code>project.html</code>。</li>
+<li><strong>驗收(先紅):</strong>
+  1. 🔴 草稿上傳頁有說明編輯表單,送出後內容更新、有稽核
+  2. 🔴 待審中 PATCH 回 409、網頁不顯示表單
+  3. 🔴 簡介驗證失敗時專案頁仍顯示最新版本、textarea 保留剛輸入的字</li>
+<li><strong>回滾:</strong> revert commit。🟢(Q1 選 B 需加 <code>notes_edited_at</code> 欄位 → 🟡,migration backward = drop column)。</li>
+<li>⚠ <strong>API 行為會變</strong>(待審 PATCH 由 200 變 409)→ 依 T126 的先例,含本任務的版本升 <strong>minor(0.5.0)</strong>,不是 patch。</li>
+</ul>
+<h3>T150 版本說明以 Markdown 呈現</h3>
+<ul>
+<li><strong>目標:</strong>
+  1. 版本說明顯示改走既有 <code>render()</code>(<code>markdown_lite</code>,已有五條 XSS 測試)—— 專案頁、歷史頁、上傳頁、審核頁四處。
+  2. 建立版本表單的 textarea 給<strong>撰寫範本</strong>(placeholder:本版變更 / 已知問題 / 相容性與升級注意),
+     並註明「支援 Markdown:清單、粗體、程式碼」。
+  3. 不做即時預覽(要 JS;CSP 下每段 JS 都是成本)。</li>
+<li><strong>影響範圍:</strong> 4 支模板、<code>release_new.html</code>、<code>app.css</code>(沿用 <code>.issue-body</code> 樣式)。</li>
+<li><strong>驗收(先紅):</strong>
+  1. 🔴 說明含 <code>- 項目</code> 時專案頁輸出 <code>&lt;li&gt;</code>
+  2. 🔴 說明含 <code>&lt;script&gt;</code> 時原樣逸出(沿用 markdown_lite 的 XSS 測試形狀,針對版本說明再寫一條)
+  3. 🔴 模板不得對 notes 使用 <code>|safe</code>(字串掃描)</li>
+<li><strong>回滾:</strong> 還原模板。🟢 資料不動(存的仍是原文,只改呈現)。</li>
+<li>⚠ 既有說明裡若有 <code>*</code>、<code>#</code> 開頭的行,呈現會改變 —— 純呈現層,原文不變。</li>
+</ul>
+<h2>4. 需要 Benny 裁示(三題)</h2>
+<table>
+<thead>
+<tr>
+<th>題</th>
+<th>選項(建議在前)</th>
+<th>取捨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q1</strong> 已發布版本的說明可否修改?</td>
+<td><strong>A. 只有草稿可改</strong>(建議)</td>
+<td>與「已發布不可變更檔案」一致,管理員核准的就是使用者看到的;打錯字要靠發新版</td>
+</tr>
+<tr>
+<td></td>
+<td>B. 草稿 + 已發布可改,畫面標「已編輯於 …」</td>
+<td>補錯字方便;需 🟡 加欄位;已發布說明可被改成與核准時不同的內容(例:事後寫「已修正 X」)</td>
+</tr>
+<tr>
+<td><strong>Q2</strong> 版本說明是否改用 Markdown 呈現(T150)?</td>
+<td><strong>A. 是</strong>(建議)</td>
+<td>版本說明天生是條列;轉譯器已存在且有 XSS 測試;既有說明的少數行呈現會變</td>
+</tr>
+<tr>
+<td></td>
+<td>B. 維持純文字</td>
+<td>零風險;T150 取消</td>
+</tr>
+<tr>
+<td><strong>Q3</strong> T123 上線(v0.3.0)之後經網頁發布、<strong>沒有經過核准</strong>的版本怎麼處理?</td>
+<td><strong>A. 先列清單給你看,再個別決定</strong>(建議)</td>
+<td>以「<code>published</code> 且稽核裡沒有 <code>release.approve</code>」查出;🟢 唯讀查詢,不動資料</td>
+</tr>
+<tr>
+<td></td>
+<td>B. 全部退回草稿</td>
+<td>🔴 UPDATE;使用者手上的下載連結會失效;需先備份並在 staging 演練(專案概述紅線)</td>
+</tr>
+<tr>
+<td></td>
+<td>C. 不處理,只修未來</td>
+<td>已上架未審的版本繼續可下載</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 對現有資料的影響(第二條 4)</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>分級</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T146</td>
+<td>🟢</td>
+<td>只改程式路徑;既有被繞過的版本處置依 Q3,<strong>本任務不動</strong></td>
+</tr>
+<tr>
+<td>T147</td>
+<td>🟢</td>
+<td>新增刪除入口;刪除是使用者主動動作,沿用既有 API 的回扣與稽核</td>
+</tr>
+<tr>
+<td>T148</td>
+<td>🟢</td>
+<td>純前端</td>
+</tr>
+<tr>
+<td>T149</td>
+<td>🟢 / 🟡</td>
+<td>Q1-A 無 migration;Q1-B 加 nullable 欄位 <code>notes_edited_at</code></td>
+</tr>
+<tr>
+<td>T150</td>
+<td>🟢</td>
+<td>只改呈現,原文不變</td>
+</tr>
+</tbody>
+</table>
+<h2>6. 刻意不做</h2>
+<ul>
+<li><strong>瀏覽器端算 SHA-256</strong>(帶 <code>X-Content-SHA256</code>):SubtleCrypto 要整檔進記憶體,500 MB 的檔會讓分頁卡死;伺服器已算並保存 SHA-256。</li>
+<li><strong>拖放上傳、多檔同卡</strong>:三格卡片「一格一類」是 T86 刻意的設計,本次不推翻。</li>
+<li><strong>說明即時預覽</strong>:要 JS,見 T150。</li>
+<li><strong>放寬三類齊備規則</strong>:不在本次需求內。</li>
+</ul>
+<h2>7. 執行順序與發版</h2>
+<ol>
+<li><strong>T146 先做、單獨可發</strong>(🔴 審核繞過,修完即可發 patch 版 <code>v0.4.3</code>)</li>
+<li>T147 → T148(同一頁,依序做避免衝突)</li>
+<li>等 Q1、Q2 裁示後做 T149 → T150,與 T147/T148 合併發 <strong><code>v0.5.0</code></strong>(T149 改了 API 行為)</li>
+</ol>
+<hr />
+<h2>版本歷史</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改人</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-08 03:20</td>
+<td>Claude(Benny 需求)</td>
+<td>初版:盤點上傳頁與版本說明 10 項問題(🔴 3 / 🟡 4 / 🟢 3),其中 <strong>網頁發布繞過 T123 審核</strong>已實測確認;拆成 T146–T150,附三題待裁示</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

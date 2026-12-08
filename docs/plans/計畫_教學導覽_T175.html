@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施工計畫書:畫面上的逐步教學導覽(T175)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background:#fff; color:#1a2540;
+       font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.75; max-width:980px; margin:0 auto; padding:32px 20px; }
+h1 { font-size:1.55rem; border-bottom:3px solid #12228f; padding-bottom:10px; }
+h2 { font-size:1.2rem; margin-top:32px; color:#12228f; border-left:5px solid #12228f; padding-left:10px; }
+h3 { font-size:1.02rem; color:#334; margin-top:22px; }
+code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:.88em;
+       font-family:Consolas,"Courier New",monospace; }
+pre { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px; padding:12px;
+      overflow-x:auto; font-size:.82rem; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.86rem; display:block; overflow-x:auto; }
+th,td { border:1px solid #dfe3ea; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#f7f8fb; color:#334; }
+blockquote { background:#f7f8fb; border-left:5px solid #12228f; border-radius:0 8px 8px 0;
+             padding:10px 18px; margin:16px 0; color:#334; }
+blockquote > :first-child { margin-top:0; }
+blockquote > :last-child { margin-bottom:0; }
+hr { border:none; border-top:1px solid #e6e9ef; margin:28px 0; }
+ul,ol { padding-left:22px; }
+li { margin:4px 0; }
+a { color:#12228f; }
+figure.diagram { margin:18px 0; overflow-x:auto; }
+figure.diagram svg { max-width:100%; height:auto; display:block; }
+details { margin:10px 0; font-size:.9rem; }
+summary { cursor:pointer; color:#12228f; }
+.banner { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px;
+          padding:10px 16px; font-size:.85rem; color:#6b7280; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<div class="banner">本頁由 <code>tools/render_docs.py</code> 自 <code>docs/計畫_教學導覽_T175.md</code> 產生。
+權威版本為 Markdown,請勿直接編輯本 HTML。</div>
+<h1>施工計畫書:畫面上的逐步教學導覽(T175)</h1>
+<p><strong>專案:</strong> upload-program
+<strong>建立日期:</strong> 2026-12-08 17:41
+<strong>最後更新:</strong> 2026-12-08 17:50
+<strong>版本:</strong> v1.1
+<strong>對應任務:</strong> T175</p>
+<hr />
+<h2>1. 需求與裁示</h2>
+<p>Benny:「做教學導覽」。12-08 裁示:</p>
+<table>
+<thead>
+<tr>
+<th>題</th>
+<th>裁示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式</td>
+<td><strong>畫面上的逐步導覽</strong>:在實際頁面上依序框出要按的地方,搭配說明;可略過、可重看</td>
+</tr>
+<tr>
+<td>路線</td>
+<td><strong>找專案與下載</strong>、<strong>發布自己的程式</strong>(不含管理員後台)</td>
+</tr>
+<tr>
+<td>發版</td>
+<td>先發 v0.4.5,導覽放下一版</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 設計</h2>
+<blockquote>
+<p>⚠ <strong>v1.1 改版(Benny 17:50 裁示):不用任何瀏覽器儲存,改為「每頁各自導覽」。</strong>
+v1.0 的跨頁接續要把進度存在 <code>sessionStorage</code>,實作後被 <code>test_同源義務_不得把token存進localStorage</code>
+擋下 —— SSO 契約 §4.10 的守門測試禁止前端使用任何瀏覽器儲存空間(同源之下全平台可讀)。
+放寬平台安全守門不是我方能自行決定的事;Benny 選擇不放寬,導覽改為每頁獨立。
+下面 v1.0 的內容保留作紀錄,以 §2.0 為準。</p>
+</blockquote>
+<h3>2.0 v1.1 實際做法(以此為準)</h3>
+<ul>
+<li>有導覽的頁面右下角出現「這頁怎麼用」(預設 <code>hidden</code>,JS 確認這頁有可框的目標才顯示);
+  首頁橫幅的「第一次使用?開始導覽」啟動首頁的導覽。</li>
+<li>每頁的導覽只框<strong>這一頁</strong>的重點,最後一步附「接下來到哪一頁、按哪裡」,把兩條流程串起來;
+  <strong>不自動跨頁接續、不存任何進度</strong>。</li>
+<li>頁面以 <code>data-tour-page="…"</code> 標記辨識;目標仍用 <code>data-tour="…"</code>。</li>
+<li>教學頁不放「開始導覽」按鈕(沒有東西可框),改為說明每頁右下角的入口。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>頁面</th>
+<th>框出的重點</th>
+<th>最後提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首頁</td>
+<td>搜尋框 → 專案清單 → 標籤 → 建立專案</td>
+<td>點專案名稱看詳情與下載;要發布自己的程式按「建立專案」</td>
+</tr>
+<tr>
+<td>專案頁</td>
+<td>最新版本 → 下載 → SHA-256 → 程式碼下載申請 → 版本歷史 → 建立新版本</td>
+<td>有編輯權限時從「建立新版本」發布</td>
+</tr>
+<tr>
+<td>建立專案頁</td>
+<td>表單</td>
+<td>建立後到專案頁按「建立新版本」</td>
+</tr>
+<tr>
+<td>建立版本頁</td>
+<td>表單</td>
+<td>建立後進到上傳頁</td>
+</tr>
+<tr>
+<td>上傳頁</td>
+<td>三類上傳卡片 → 送審</td>
+<td>管理員核准後才發布;被退回時這頁會顯示理由</td>
+</tr>
+</tbody>
+</table>
+<h3>2.1 路線與步驟</h3>
+<table>
+<thead>
+<tr>
+<th>路線</th>
+<th>步驟(頁面 → 框出的地方)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找專案與下載</td>
+<td>首頁:搜尋框 → 專案清單 → 標籤 → 專案頁:最新版本 → 下載按鈕 → SHA-256 → 程式碼下載申請 → 版本歷史</td>
+</tr>
+<tr>
+<td>發布自己的程式</td>
+<td>首頁:建立專案 → 建立專案頁:表單 → 專案頁:建立新版本 → 建立版本頁:表單 → 上傳頁:三類上傳卡片 → 送審</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 做法</h3>
+<ul>
+<li><strong>自家 JS <code>static/tour.js</code></strong>,由 <code>base.html</code> 以外部檔載入(CSP <code>default-src 'self'</code>,不加 inline script)。</li>
+<li><strong>目標元素用 <code>data-tour="…"</code> 標記</strong>,不靠 CSS class 找元素 —— 改樣式不會讓導覽靜默失效;
+  守門測試檢查 <code>tour.js</code> 用到的每個標記都存在於模板。</li>
+<li><strong>跨頁:</strong> 進度(哪條路線、第幾步)存在 <code>sessionStorage</code>(只在這個分頁、只存兩個值、不含任何帳號資料)。
+  下一步若在別的頁面,顯示提示「請到 X,導覽會在那裡繼續」;使用者自己點連結或送出表單後自動接續。
+  🔴 導覽<strong>不替使用者按任何按鈕、不送出任何表單</strong>。</li>
+<li><strong>找不到的步驟自動略過</strong>(例如沒有權限所以沒有「建立新版本」鈕、專案沒有程式碼申請區)。</li>
+<li>泡泡以 CSSOM(<code>element.style.top = …</code>)定位 —— CSP 擋的是 HTML 的 inline style 屬性,不擋 CSSOM。</li>
+<li>無障礙:泡泡 <code>role="dialog"</code>、標題與內容以 <code>aria-labelledby/describedby</code> 連結、Esc 結束、
+  焦點移到泡泡、結束後回到原處;文字一律 <code>textContent</code>(不用 innerHTML)。</li>
+<li><strong>入口:</strong> 使用教學頁兩個「開始導覽」按鈕;首頁橫幅加一個「第一次使用?開始導覽」。
+  按鈕預設 <code>hidden</code>,JS 載入成功才顯示 —— 沒有 JS 時不會出現按了沒反應的按鈕。</li>
+</ul>
+<h2>3. 驗收(先紅)</h2>
+<ul>
+<li>pytest:<code>base.html</code> 以外部檔載入 <code>tour.js</code>;教學頁有兩個入口;<code>tour.js</code> 用到的每個 <code>data-tour</code> 標記都存在於模板;
+  <code>tour.js</code> 不用 <code>localStorage</code> / <code>innerHTML</code> / <code>eval</code>。</li>
+<li>瀏覽器實測(<code>tools/ui_snapshots/check_tour.mjs</code>,以 T172 快照 + <code>tour.js</code> 在 Chromium 實跑):
+  兩條路線逐步出現正確的泡泡與框;跨頁接續;找不到的步驟略過;Esc 結束並清除進度。</li>
+</ul>
+<h2>4. 對現有資料的影響</h2>
+<p>🟢 不動。純前端。</p>
+<h2>5. 回滾</h2>
+<p>revert 本次 commit(移除 <code>tour.js</code>、模板標記與入口)。</p>
+<hr />
+<h2>版本歷史</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改人</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.1</td>
+<td>2026-12-08 17:50</td>
+<td>Claude(Benny 裁示)</td>
+<td>🔴 跨頁接續被 SSO 契約 §4.10 守門測試擋下(禁止前端使用瀏覽器儲存);Benny 選擇不放寬 → 改為每頁各自導覽、不存任何進度</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-12-08 17:41</td>
+<td>Claude(Benny:「做教學導覽」+ 裁示)</td>
+<td>初版</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

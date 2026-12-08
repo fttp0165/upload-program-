@@ -26,7 +26,7 @@
 
   <div class="collapse navbar-collapse" id="topnav">
     <form class="nav-search" method="get" action="../01-home/index.html" role="search">
-      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案" data-tour="search">
     </form>
 
     <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
@@ -103,7 +103,7 @@
     </a>
 
     
-    <p class="muted side-version">upload-program v0.4.4</p>
+    <p class="muted side-version">upload-program v0.4.5</p>
   </aside>
 
 
@@ -112,12 +112,14 @@
 
 
   
-  <header class="overview-hero">
+  <header class="overview-hero" data-tour-page="home">
     <h1>專案總覽</h1>
     <p>瀏覽團隊分享的 AI 小程式,查看版本、說明與下載方式。</p>
     <div class="action-row">
-      <a class="btn hero-primary" href="../04-project-new/index.html"><span aria-hidden="true">＋</span> 建立專案</a>
+      <a class="btn hero-primary" href="../04-project-new/index.html" data-tour="new-project"><span aria-hidden="true">＋</span> 建立專案</a>
       <a class="btn hero-secondary" href="../10-help/index.html">使用教學 <span aria-hidden="true">↗</span></a>
+      
+      <button type="button" class="btn hero-secondary" data-tour-launch hidden>第一次使用?開始導覽</button>
     </div>
   </header>
 
@@ -131,7 +133,7 @@
       
 
       
-        <ul class="overview-project-list">
+        <ul class="overview-project-list" data-tour="project-list">
           
             <li class="overview-project-row">
               
@@ -145,11 +147,11 @@
                 <p class="project-summary">批次轉檔、裁切與浮水印的小工具。支援 PNG / JPG / TIFF,可用命令列或拖放執行。</p>
               </div>
               
-                <p class="project-tags">
-                  
-                    <a class="tag" href="../01-home/index.html">影像</a>
+                <p class="project-tags" data-tour="tags">
                   
                     <a class="tag" href="../01-home/index.html">批次</a>
+                  
+                    <a class="tag" href="../01-home/index.html">影像</a>
                   
                 </p>
               
@@ -195,6 +197,10 @@
 
 
 </div>
+
+
+
+<button type="button" class="tour-launch" data-tour-launch hidden>這頁怎麼用</button>
 
 
 

@@ -26,7 +26,7 @@
 
   <div class="collapse navbar-collapse" id="topnav">
     <form class="nav-search" method="get" action="../01-home/index.html" role="search">
-      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案" data-tour="search">
     </form>
 
     <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
@@ -103,7 +103,7 @@
     </a>
 
     
-    <p class="muted side-version">upload-program v0.4.4</p>
+    <p class="muted side-version">upload-program v0.4.5</p>
   </aside>
 
 
@@ -117,7 +117,7 @@
 
   
 
-  <form method="post" action="../07-release-new/index.html" class="stack-form">
+  <form method="post" action="../07-release-new/index.html" class="stack-form" data-tour="release-form" data-tour-page="release-new">
     <label>
       <span>版本號</span>
       <input type="text" name="version" value="" required
@@ -169,6 +169,10 @@
 
 
 </div>
+
+
+
+<button type="button" class="tour-launch" data-tour-launch hidden>這頁怎麼用</button>
 
 
 

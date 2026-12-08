@@ -48,6 +48,7 @@
 | `18-admin-projects` | 管理後台:專案 | 平台管理員 |
 | `19-admin-audit` | 管理後台:稽核紀錄 | 平台管理員 |
 | `20-error-404` | 錯誤頁(找不到) | 專案擁有者 |
+| `21-project-outsider` | 專案頁(有程式碼下載申請表單) | 非專案成員 |
 
 未登入的人打開首頁會直接被導向登入,所以沒有「未登入首頁」這一頁。
 `tests/test_ui_snapshots_manifest.py` 會檢查:網站新增頁面而這張清單沒跟上,測試就會失敗。
@@ -82,10 +83,10 @@
 > 🖥️ **在哪執行:** WSL · 工作目錄 `~/upload-program-`
 
 ```bash
-python tools/ui_snapshots/export_html.py && node tools/ui_snapshots/html_to_svg.mjs && node tools/ui_snapshots/check_svg.mjs
+python tools/ui_snapshots/export_html.py && node tools/ui_snapshots/html_to_svg.mjs && node tools/ui_snapshots/check_svg.mjs && node tools/ui_snapshots/check_tour.mjs
 ```
 
-三步依序是:產生各頁 HTML → 轉成 SVG 與截圖 → 跑回歸檢查(逐頁比對抓到過的每一類錯誤各有一條)。
+四步依序是:產生各頁 HTML → 轉成 SVG 與截圖 → 跑 SVG 回歸檢查(逐頁比對抓到過的每一類錯誤各有一條)→ 在 Chromium 實跑教學導覽(T175)。
 最後一步要看到全部 ✅。每次重產,假資料裡的版本 id 與時間會不同,所以 diff 會很大,這是正常的。
 
 ---

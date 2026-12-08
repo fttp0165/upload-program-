@@ -21,7 +21,7 @@ async def _home(client, token):
 async def test_首頁有橫幅_標題說明與兩個主要動作(client, active_user):
     _, token = active_user
     body = await _home(client, token)
-    hero = re.search(r'<header class="overview-hero">(.*?)</header>', body, re.DOTALL)
+    hero = re.search(r'<header class="overview-hero"[^>]*>(.*?)</header>', body, re.DOTALL)
     assert hero, "已開通者的首頁要有 overview-hero 橫幅"
     assert "專案總覽" in hero.group(1)
     assert f'href="{PREFIX}/projects/new"' in hero.group(1)

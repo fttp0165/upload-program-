@@ -19,7 +19,7 @@
 
   {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
 
-  <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/releases/new') }}" class="stack-form">
+  <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/releases/new') }}" class="stack-form" data-tour="release-form" data-tour-page="release-new">
     <label>
       <span>版本號</span>
       <input type="text" name="version" value="{{ form.version or '' }}" required

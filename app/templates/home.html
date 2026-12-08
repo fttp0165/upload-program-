@@ -36,12 +36,14 @@
        當頁,結果會誤導,所以不採用。標籤維持連結(有測試釘住 URL 編碼)。
     🔴 裝飾(格線、光圈)全在 app.css 的偽元素裡,這裡不放 inline style。
   #}
-  <header class="overview-hero">
+  <header class="overview-hero" data-tour-page="home">
     <h1>專案總覽</h1>
     <p>瀏覽團隊分享的 AI 小程式,查看版本、說明與下載方式。</p>
     <div class="action-row">
-      <a class="btn hero-primary" href="{{ url('/projects/new') }}"><span aria-hidden="true">＋</span> 建立專案</a>
+      <a class="btn hero-primary" href="{{ url('/projects/new') }}" data-tour="new-project"><span aria-hidden="true">＋</span> 建立專案</a>
       <a class="btn hero-secondary" href="{{ url('/help') }}">使用教學 <span aria-hidden="true">↗</span></a>
+      {# T175:預設 hidden,tour.js 載入後才顯示 —— 沒有 JS 時不出現按了沒反應的按鈕 #}
+      <button type="button" class="btn hero-secondary" data-tour-launch hidden>第一次使用?開始導覽</button>
     </div>
   </header>
 
@@ -61,7 +63,7 @@
       {% endif %}
 
       {% if projects %}
-        <ul class="overview-project-list">
+        <ul class="overview-project-list" data-tour="project-list">
           {% for project in projects %}
             <li class="overview-project-row">
               {# 字首標記:取專案名第一個字;兩種底色交替,只是讓相鄰兩列好分辨,不帶語意。 #}
@@ -77,7 +79,7 @@
                 {% if project.summary %}<p class="project-summary">{{ project.summary }}</p>{% endif %}
               </div>
               {% if project.tags %}
-                <p class="project-tags">
+                <p class="project-tags" data-tour="tags">
                   {% for item in project.tags %}
                     <a class="tag" href="{{ tag_url(item.tag) }}">{{ item.tag }}</a>
                   {% endfor %}

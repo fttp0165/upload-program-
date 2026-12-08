@@ -25,7 +25,7 @@
     </ol>
   </nav>
 
-  <h1>{{ release.version }}</h1>
+  <h1 data-tour-page="upload">{{ release.version }}</h1>
   <p class="muted">
     專案:<a href="{{ url('/projects/' ~ project.slug) }}">{{ project.name }}</a>
     {# T148:狀態用中文,與版本歷史頁(releases.html)同一套字眼 —— 兩處講同一件事,
@@ -68,7 +68,7 @@
          data-upload-base="{{ upload_base }}"
          data-max-bytes="{{ max_artifact_bytes }}">
       <h2>上傳檔案</h2>
-      <div class="upload-cards">
+      <div class="upload-cards" data-tour="upload-cards">
         {% for item, existing in upload_cards %}
           <section class="upload-card{% if existing %} upload-card-done{% endif %}" data-kind="{{ item.kind.value }}">
             <h3>{{ item.title }}</h3>
@@ -125,7 +125,7 @@
       <p class="notice">送審前每一版必須包含<strong>更新文件、執行檔、原始碼包</strong>各至少一個。
         目前還缺:<strong>{{ missing_kinds | join('、') }}</strong>。</p>
     {% endif %}
-    <form method="post" action="{{ url('/releases/' ~ release.id ~ '/publish') }}" class="publish-form">
+    <form method="post" action="{{ url('/releases/' ~ release.id ~ '/publish') }}" class="publish-form" data-tour="submit-review">
       {# T148:按鈕寫「送審」而不是「發布」——寫「發布」會讓人以為按下去就上架了。 #}
       <button type="submit" class="btn" {% if not artifacts or missing_kinds %}disabled{% endif %}>送審</button>
       <span class="muted">管理員核准後才可下載;送審後不可再變更檔案。</span>

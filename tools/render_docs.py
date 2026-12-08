@@ -55,6 +55,7 @@ TARGETS = [
     "plans/計畫_上傳檔案與版本說明優化_T148-T152.md",
     "plans/計畫_介面優化_依設計稿_T173.md",
     "plans/計畫_教學導覽_T175.md",
+    "plans/計畫_申請通知信與程式碼下載設定_T177-T179.md",
     "plans/故障通報_redirect_uri_給portal.md",
     "plans/跨專案文件索引.md",
     # 第九條格式:<發文專案>_致_<受文專案>_<類別>_<主題>_<YYYYMMDD-HHmm>

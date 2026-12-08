@@ -170,8 +170,9 @@ async def test_已發布_版本號打錯就不刪_並顯示錯誤(client, app, o
         assert "delete_error=confirm" in resp.headers["location"]
         assert await _exists(app, await _uuid(rid)), f"確認值 {wrong!r} 不該刪"
 
+    # 跟著實際的導回網址走(v1.1 起帶 target 與錨點,提示放在那一版旁邊)
     page = await client.get(
-        "/projects/del-pub-typo/releases?delete_error=confirm", headers={**BROWSER, **auth(t["owner"])}
+        resp.headers["location"].split("#")[0], headers={**BROWSER, **auth(t["owner"])}
     )
     assert "版本號不符" in page.text
 
@@ -246,3 +247,89 @@ async def test_API_maintainer可刪草稿_不能刪已發布(client, app, oidc):
     denied = await client.delete(f"/v1/releases/{published}", headers=auth(t["maintainer"]))
     assert denied.status_code == 403
     assert await _exists(app, await _uuid(published))
+
+
+# --- 審查補強(v1.1):API 也要確認版本號、物件刪到一半失敗、打錯後回得到原處 ----
+
+
+async def test_API_owner刪已發布_不帶或帶錯版本號就拒絕(client, app, oidc):
+    """🔴 規則是 API 與網頁同一套:已發布要輸入版本號。原本只有網頁有這一步,
+    owner 對 API 送一個空的 DELETE 就能把已發布版本一次刪掉(獨立審查抓到)。"""
+    t = await _team(client, app, oidc, "del-api-confirm")
+    rid = await _release(client, t["owner"], "del-api-confirm", "v1.0.0", state="published")
+
+    for params in ({}, {"confirm_version": "v1.0"}, {"confirm_version": ""}):
+        resp = await client.delete(f"/v1/releases/{rid}", params=params, headers=auth(t["owner"]))
+        assert resp.status_code == 422, (params, resp.text)
+        assert resp.json()["type"].endswith("/confirm-version-mismatch")
+        assert await _exists(app, await _uuid(rid))
+
+    ok = await client.delete(
+        f"/v1/releases/{rid}", params={"confirm_version": "v1.0.0"}, headers=auth(t["owner"])
+    )
+    assert ok.status_code == 204, ok.text
+    assert not await _exists(app, await _uuid(rid))
+
+
+async def test_API_刪草稿不需要版本號(client, app, oidc):
+    """草稿只影響作者自己,不加這一步(與網頁一致)。"""
+    t = await _team(client, app, oidc, "del-api-draft")
+    rid = await _release(client, t["owner"], "del-api-draft", "v0.1.0")
+    assert (await client.delete(f"/v1/releases/{rid}", headers=auth(t["owner"]))).status_code == 204
+
+
+async def test_物件刪到一半失敗_網頁不給500_資料列與容量不變_再按一次可刪完(
+    client, app, oidc, storage
+):
+    """物件是逐一刪除的(T147),刪到一半失敗時前面幾個已經不在了。
+    資料列與容量要維持原狀(沒有 commit),網頁導回並告訴使用者可以再按一次,而不是 500。"""
+    t = await _team(client, app, oidc, "del-partial")
+    rid = await _release(client, t["owner"], "del-partial", "v0.1.0")
+    async with app.state.sessionmaker() as session:
+        before = (await session.execute(select(Project).where(Project.slug == "del-partial"))).scalar_one().total_bytes
+    assert before > 0
+
+    real = storage.delete_prefix
+
+    async def flaky(prefix):
+        keys = [k for k in storage.objects if k.startswith(prefix)]
+        del storage.objects[keys[0]]  # 刪掉第一個……
+        raise RuntimeError("MinIO 暫時無法連線")  # ……第二個就失敗
+
+    storage.delete_prefix = flaky
+    resp = await _web_delete(client, t["maintainer"], rid)
+    assert resp.status_code in (302, 303), resp.text
+    assert "delete_error=storage" in resp.headers["location"]
+    assert await _exists(app, await _uuid(rid))
+    async with app.state.sessionmaker() as session:
+        after = (await session.execute(select(Project).where(Project.slug == "del-partial"))).scalar_one().total_bytes
+    assert after == before, "沒有 commit,容量不能先扣"
+
+    page = await client.get(resp.headers["location"], headers={**BROWSER, **auth(t["maintainer"])})
+    assert "請再按一次" in page.text
+
+    storage.delete_prefix = real
+    again = await _web_delete(client, t["maintainer"], rid)
+    assert "deleted=1" in again.headers["location"]
+    assert not await _exists(app, await _uuid(rid))
+
+
+async def test_版本號打錯_導回時那一版展開並在旁邊說明是哪一版(client, app, oidc):
+    """原本導回第一頁、該版收合、提示沒說是哪一版 —— 使用者得自己找。
+    🔴 提示裡的版本號由伺服器從資料庫取,不回顯使用者打的字。"""
+    t = await _team(client, app, oidc, "del-typo-ux")
+    await _release(client, t["owner"], "del-typo-ux", "v1.0.0", state="published")
+    rid = await _release(client, t["owner"], "del-typo-ux", "v2.0.0", state="published")
+
+    resp = await _web_delete(client, t["owner"], rid, confirm="<b>oops</b>")
+    loc = resp.headers["location"]
+    assert f"target={rid}" in loc
+    assert loc.endswith(f"#release-{rid}")
+
+    page = (await client.get(loc.split("#")[0], headers={**BROWSER, **auth(t["owner"])})).text
+    import re
+
+    target = re.search(rf'<details[^>]*id="release-{rid}"[^>]*>', page)
+    assert target is not None and "open" in target.group(0), "要刪的那一版要展開"
+    assert "v2.0.0" in page.split(f'id="release-{rid}"')[1].split("</details>")[0]
+    assert "oops" not in page, "不回顯使用者輸入"

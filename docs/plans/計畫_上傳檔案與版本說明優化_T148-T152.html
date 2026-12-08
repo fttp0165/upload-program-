@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>施工計畫書:上傳檔案與版本說明優化(T148–T152,v1.2 擴充至 T170)</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-12-08 03:20
-<strong>最後更新:</strong> 2026-12-08 14:25
-<strong>版本:</strong> v1.2
+<strong>最後更新:</strong> 2026-12-08 15:00
+<strong>版本:</strong> v1.3
 <strong>對應任務:</strong> T148–T152、T154–T170(T153 為 v0.4.3 發版前置,不在本計畫內)</p>
 <blockquote>
 <p>檔名保留 <code>T148-T152</code>:v1.1 起已被任務表、開發日誌與 <code>tools/render_docs.py</code> 引用,
@@ -127,9 +127,9 @@ summary { cursor:pointer; color:#12228f; }
 <td>只限 maintainer 以上與管理員</td>
 </tr>
 <tr>
-<td><strong>Q7</strong></td>
+<td>~~Q7~~</td>
 <td>各狀態的刪除規則</td>
-<td>草稿:maintainer;待審:先退回或管理員刪;已發布:只限管理員並附理由</td>
+<td>✅ <strong>已裁示(12-08)依狀態分級</strong>:草稿 maintainer 以上;待審 owner / 管理員;已發布 owner / 管理員且須輸入版本號 → T161 已完成</td>
 </tr>
 <tr>
 <td><strong>Q8</strong></td>
@@ -685,7 +685,9 @@ T164 整理上傳頁時順手讀參數即可。</p>
   沒有實際變更不寫稽核(#37);檔案稽核標籤含 <code>專案:版本/檔名</code>,區分「被拒」與「取消」(#36);
   依 Q15 新增 <code>release.submit</code>(舊列不改寫)。</li>
 </ul>
-<h3>T161 刪除版本的狀態規則與刪除順序(依 Q7)</h3>
+<h3>T161 網頁刪除版本與草稿 —— ✅ 完成(依 Q7 依狀態分級)</h3>
+<p>見 <a href="../dev-logs/2026-12-08_T161_網頁刪除版本與草稿.md">dev-logs/2026-12-08_T161_網頁刪除版本與草稿.md</a>。⚠ 刪除順序<strong>未改</strong>(先刪物件再刪列),理由見日誌;調整移到 T162 與清理工具一起做。</p>
+<p>原計畫內容:</p>
 <ul>
 <li>明定各狀態誰能刪;改為先在交易內刪列、扣用量、寫稽核並 commit,再盡力刪物件(失敗交給 T162)。</li>
 </ul>
@@ -846,9 +848,14 @@ T164 整理上傳頁時順手讀參數即可。</p>
 <td>簡化發版流程(沿用 + 單頁 + 更新)</td>
 </tr>
 <tr>
+<td>✅ 已完成(待發版)</td>
+<td>T161</td>
+<td>Benny 12-08 直接要求「新增刪除版本與草稿」</td>
+</tr>
+<tr>
 <td>之後</td>
-<td>T161、T162、T165</td>
-<td>依 Q7、Q12、Q14</td>
+<td>T162、T165</td>
+<td>依 Q12、Q14</td>
 </tr>
 </tbody>
 </table>
@@ -864,6 +871,12 @@ T164 整理上傳頁時順手讀參數即可。</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v1.3</td>
+<td>2026-12-08 15:00</td>
+<td>Claude(Benny 要求 + Q7 裁示)</td>
+<td>Q7 已裁示(依狀態分級);<strong>T161 提前完成</strong>(網頁刪除版本與草稿);刪除順序調整移入 T162</td>
+</tr>
 <tr>
 <td>v1.2</td>
 <td>2026-12-08 14:25</td>

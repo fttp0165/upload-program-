@@ -80,6 +80,7 @@ from .releases import (
     RELEASE_DELETE_MIN_ROLE,
     REQUIRED_KINDS,
     approve_release,
+    delete_confirmation_ok,
     delete_release_core,
     latest_published_release,
     load_release,
@@ -894,6 +895,7 @@ async def project_releases_page(
     offset: Annotated[int, Query(ge=0)] = 0,
     deleted: Annotated[int, Query(ge=0, le=1)] = 0,
     delete_error: Annotated[str, Query(max_length=32)] = "",
+    target: Annotated[str, Query(max_length=36)] = "",
 ) -> Response:
     """專案歷史:版本列表,**依發布時間倒序**,可展開看各版檔案並下載(F73)。
 
@@ -977,7 +979,9 @@ async def project_releases_page(
             can_delete=lambda release: may_delete_release(role, identity.user, release.status),
             delete_url=lambda release: web_url(settings, f"/releases/{release.id}/delete"),
             deleted=bool(deleted),
-            delete_error=delete_error == "confirm",
+            # 只認兩個固定值;其他值當作沒有。`target` 只拿來比對版本 id,不顯示。
+            delete_error=delete_error if delete_error in ("confirm", "storage") else "",
+            delete_target=target,
         )
     )
 
@@ -1241,7 +1245,8 @@ async def delete_release_form(
     request: Request,
     session: DbSession,
     identity: OptionalUser,
-    confirm_version: Annotated[str, Form()] = "",
+    confirm_version: Annotated[str, Form(max_length=64)] = "",
+    offset: Annotated[int, Form(ge=0)] = 0,
 ) -> Response:
     """刪除一個版本(T161)。純表單 POST,不需要 JS。
 
@@ -1250,8 +1255,9 @@ async def delete_release_form(
     不符就什麼都不做,導回版本歷史頁顯示「版本號不符」—— 別人可能已經下載或引用了連結,
     這一步要讓人停下來想一次。草稿與待審只影響作者自己與管理員,直接按即可。
 
-    參數:release_id、confirm_version(表單)。
-    回傳:303 回版本歷史頁(`?deleted=1` 或 `?delete_error=confirm`)。
+    參數:release_id、confirm_version(表單)、offset 表單所在的分頁位移(導回原處用)。
+    回傳:303 回版本歷史頁 —— 成功 `?deleted=1`;失敗 `?delete_error=confirm|storage&target=<版本 id>`,
+    並帶回 offset 與 `#release-<id>` 錨點,讓人回到剛才那一版(而不是第一頁、找不到要重試的是哪一版)。
     副作用:見 `releases.delete_release_core`(與 API 共用)。
     """
     if identity is None:
@@ -1266,10 +1272,18 @@ async def delete_release_form(
         session, release.project, identity, RELEASE_DELETE_MIN_ROLE[release.status]
     )
 
-    if release.status is ReleaseStatus.published and confirm_version.strip() != release.version:
-        return _redirect(request, f"/projects/{project_slug}/releases?delete_error=confirm")
+    back = f"/projects/{project_slug}/releases?offset={offset}&target={release.id}"
+    if not delete_confirmation_ok(release, confirm_version):
+        return _redirect(request, f"{back}&delete_error=confirm#release-{release.id}")
 
-    await delete_release_core(session, request.app.state.storage, release, identity.user.id)
+    try:
+        await delete_release_core(session, request.app.state.storage, release, identity.user.id)
+    except Exception:
+        # 物件逐一刪除,刪到一半失敗時資料列與容量都沒動(沒有 commit),再按一次會刪完。
+        # 給 500 的話使用者不知道可以重試;導回原處並說明。log 留完整例外供值班追查。
+        await session.rollback()
+        log.exception("刪除版本時物件儲存出錯", extra={"release_id": release_id})
+        return _redirect(request, f"{back}&delete_error=storage#release-{release_id}")
     return _redirect(request, f"/projects/{project_slug}/releases?deleted=1")
 
 

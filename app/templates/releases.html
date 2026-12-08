@@ -46,14 +46,17 @@
     <p class="notice" role="status">已刪除一個版本。</p>
   {% endif %}
   {% if delete_error %}
-    <p class="notice error" role="alert">版本號不符,沒有刪除任何東西。刪除已發布的版本時,請輸入與該版完全相同的版本號。</p>
+    {# 頁首只說「有事」;細節(哪一版、該怎麼做)放在那一版的刪除表單旁邊,那一版會自動展開。 #}
+    <p class="notice error" role="alert">刪除沒有完成,請看下方展開的那一版。</p>
   {% endif %}
 
   {% if releases %}
     <ul class="release-list">
       {% for release in releases %}
         <li>
-          <details class="release" {% if loop.first and offset == 0 %}open{% endif %}>
+          {# T161:id 供刪除失敗導回時的錨點;要重試的那一版自動展開。 #}
+          {% set is_target = delete_error and delete_target == release.id | string %}
+          <details class="release" id="release-{{ release.id }}" {% if (loop.first and offset == 0) or is_target %}open{% endif %}>
             <summary>
               <span class="release-version">{{ release.version }}</span>
               {% if release.status.value == 'draft' %}
@@ -128,8 +131,17 @@
               真正的把關在伺服器(表單可以偽造)。
               🔴 已發布版本要輸入版本號才刪:別人可能已經下載或引用了這一版的連結。
             #}
+            {% if is_target %}
+              {# 🔴 版本號取自資料庫,不回顯使用者剛才打的字。 #}
+              {% if delete_error == 'confirm' %}
+                <p class="notice error" role="alert">版本號不符,沒有刪除任何東西。請輸入 <code>{{ release.version }}</code>(大小寫要相同)。</p>
+              {% else %}
+                <p class="notice error" role="alert">刪除途中物件儲存出錯,部分檔案可能已經刪除,但這一版還在。請再按一次完成刪除;若一直失敗請聯絡管理員。</p>
+              {% endif %}
+            {% endif %}
             {% if can_delete(release) %}
               <form method="post" action="{{ delete_url(release) }}" class="release-delete">
+                <input type="hidden" name="offset" value="{{ offset }}">
                 {% if release.status.value == 'published' %}
                   <label for="confirm-{{ release.id }}">要刪除已發布的版本,請輸入版本號 <code>{{ release.version }}</code>:</label>
                   <input id="confirm-{{ release.id }}" name="confirm_version" autocomplete="off" required>

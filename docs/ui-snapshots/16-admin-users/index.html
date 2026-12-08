@@ -1,0 +1,372 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用者管理 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+            <li class="nav-item d-lg-none"><a class="nav-link" href="../16-admin-users/index.html">管理</a></li>
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-admin
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+      <div class="side-sect">管理</div>
+      
+      <a class="side-link" href="../15-admin/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 13.5V9"/><path d="M6.5 13.5V4"/><path d="M10.5 13.5V7"/><path d="M14 13.5V2.5"/></svg>
+        總覽
+      </a>
+      <a class="side-link active" href="../16-admin-users/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg>
+        使用者
+      </a>
+      
+      <a class="side-link" href="../12-issues/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M5.5 5.8h5"/><path d="M5.5 8.2h3"/></svg>
+        回報管理
+      </a>
+      <a class="side-link" href="../19-admin-audit/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M3 8h10M3 12.5h6"/></svg>
+        稽核紀錄
+      </a>
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.4</p>
+  </aside>
+
+
+<main class="page">
+
+
+<h1>使用者管理</h1>
+
+
+<nav class="admin-tabs">
+  <a href="../15-admin/index.html">總覽</a>
+
+  <span class="current">使用者</span>
+  
+
+  
+  
+  <a href="../18-admin-projects/index.html">專案</a>
+
+  <a href="../17-admin-reviews/index.html">待審核</a>
+
+  <a href="../19-admin-audit/index.html">稽核紀錄</a>
+</nav>
+
+
+
+<p class="muted">
+  本平台依帳號系統接入契約,業務資料庫<strong>只存 sub</strong>,個資一律不落地。
+  名字是<strong>登入當下的快取</strong>(契約 §4.2a L1,僅 <code>name</code> claim)——
+  IdP 沒有姓名、或那個人最後一次登入早於本功能上線,就會是空白。
+  空白時請他到「帳號待開通」頁把自己的識別碼複製給你,並對照下面的申請時間。
+</p>
+
+<h2>待開通(1)</h2>
+
+  <ul class="project-list admin-list">
+    
+      <li class="project">
+        <div class="project-head">
+          
+          
+            <code class="project-slug">ui-pending</code>
+          
+          <span class="badge badge-warn">待開通</span>
+          
+          
+          <span class="muted" title="2026-12-08T08:56:26">
+            申請於 2026-12-08 16:56</span>
+          <form method="post" action="#" data-href="/upload/admin/users/d623d6c1-8d9c-493f-9f2a-264b532f6730/activate">
+            <button class="btn" type="submit">開通</button>
+          </form>
+        </div>
+      </li>
+    
+  </ul>
+
+
+<h2>其他帳號(4)</h2>
+
+  <ul class="project-list admin-list">
+    
+      <li class="project">
+        <div class="project-head">
+          
+          
+            <code class="project-slug">ui-admin</code>
+          
+          <span class="badge">active</span>
+          <span class="badge">管理員</span>
+          
+          
+            <span class="muted">從未登入</span>
+          
+          
+            
+            <span class="muted">(你自己)</span>
+          
+        </div>
+        
+        <form class="limit-form" method="post"
+              action="#" data-href="/upload/admin/users/ee7429ca-0684-4eca-90f3-4d7db1c41fdb/upload-limit">
+          <label for="limit-ee7429ca-0684-4eca-90f3-4d7db1c41fdb">單檔上限</label>
+          <input id="limit-ee7429ca-0684-4eca-90f3-4d7db1c41fdb" name="limit_mb" type="number" min="1"
+                 step="1" inputmode="numeric" placeholder="沿用全站"
+                 value="">
+          <span class="muted">MB</span>
+          <button class="btn btn-quiet" type="submit">儲存</button>
+          <span class="muted">
+            
+              目前:沿用全站 500 MB
+            
+          </span>
+        </form>
+      </li>
+    
+      <li class="project">
+        <div class="project-head">
+          
+          
+            <code class="project-slug">ui-viewer</code>
+          
+          <span class="badge">active</span>
+          
+          
+          
+            <span class="muted">從未登入</span>
+          
+          
+            
+              <form method="post" action="#" data-href="/upload/admin/users/6db93378-74db-4e7c-b592-d27377203fdd/disable">
+                <button class="btn" type="submit">停用</button>
+              </form>
+            
+
+            
+            
+              <form method="post" action="#" data-href="/upload/admin/users/6db93378-74db-4e7c-b592-d27377203fdd/role">
+                <input type="hidden" name="role" value="admin">
+                <button class="btn" type="submit">設為管理員</button>
+              </form>
+            
+          
+        </div>
+        
+        <form class="limit-form" method="post"
+              action="#" data-href="/upload/admin/users/6db93378-74db-4e7c-b592-d27377203fdd/upload-limit">
+          <label for="limit-6db93378-74db-4e7c-b592-d27377203fdd">單檔上限</label>
+          <input id="limit-6db93378-74db-4e7c-b592-d27377203fdd" name="limit_mb" type="number" min="1"
+                 step="1" inputmode="numeric" placeholder="沿用全站"
+                 value="">
+          <span class="muted">MB</span>
+          <button class="btn btn-quiet" type="submit">儲存</button>
+          <span class="muted">
+            
+              目前:沿用全站 500 MB
+            
+          </span>
+        </form>
+      </li>
+    
+      <li class="project">
+        <div class="project-head">
+          
+          
+            <strong>黃志明</strong>
+            <code class="project-slug" title="ui-maintainer">ui-maint…</code>
+          
+          <span class="badge">active</span>
+          
+          
+          
+            <span class="muted">從未登入</span>
+          
+          
+            
+              <form method="post" action="#" data-href="/upload/admin/users/49e5411f-2c63-4118-8b77-48ae1a4ba8f8/disable">
+                <button class="btn" type="submit">停用</button>
+              </form>
+            
+
+            
+            
+              <form method="post" action="#" data-href="/upload/admin/users/49e5411f-2c63-4118-8b77-48ae1a4ba8f8/role">
+                <input type="hidden" name="role" value="admin">
+                <button class="btn" type="submit">設為管理員</button>
+              </form>
+            
+          
+        </div>
+        
+        <form class="limit-form" method="post"
+              action="#" data-href="/upload/admin/users/49e5411f-2c63-4118-8b77-48ae1a4ba8f8/upload-limit">
+          <label for="limit-49e5411f-2c63-4118-8b77-48ae1a4ba8f8">單檔上限</label>
+          <input id="limit-49e5411f-2c63-4118-8b77-48ae1a4ba8f8" name="limit_mb" type="number" min="1"
+                 step="1" inputmode="numeric" placeholder="沿用全站"
+                 value="">
+          <span class="muted">MB</span>
+          <button class="btn btn-quiet" type="submit">儲存</button>
+          <span class="muted">
+            
+              目前:沿用全站 500 MB
+            
+          </span>
+        </form>
+      </li>
+    
+      <li class="project">
+        <div class="project-head">
+          
+          
+            <code class="project-slug">ui-owner</code>
+          
+          <span class="badge">active</span>
+          
+          
+          
+            <span class="muted">從未登入</span>
+          
+          
+            
+              <form method="post" action="#" data-href="/upload/admin/users/a592b795-eff3-4946-b819-66c2ebed9e13/disable">
+                <button class="btn" type="submit">停用</button>
+              </form>
+            
+
+            
+            
+              <form method="post" action="#" data-href="/upload/admin/users/a592b795-eff3-4946-b819-66c2ebed9e13/role">
+                <input type="hidden" name="role" value="admin">
+                <button class="btn" type="submit">設為管理員</button>
+              </form>
+            
+          
+        </div>
+        
+        <form class="limit-form" method="post"
+              action="#" data-href="/upload/admin/users/a592b795-eff3-4946-b819-66c2ebed9e13/upload-limit">
+          <label for="limit-a592b795-eff3-4946-b819-66c2ebed9e13">單檔上限</label>
+          <input id="limit-a592b795-eff3-4946-b819-66c2ebed9e13" name="limit_mb" type="number" min="1"
+                 step="1" inputmode="numeric" placeholder="沿用全站"
+                 value="">
+          <span class="muted">MB</span>
+          <button class="btn btn-quiet" type="submit">儲存</button>
+          <span class="muted">
+            
+              目前:沿用全站 500 MB
+            
+          </span>
+        </form>
+      </li>
+    
+  </ul>
+
+
+
+</main>
+
+
+</div>
+
+
+
+</body>
+</html>

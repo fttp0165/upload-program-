@@ -30,52 +30,89 @@
   <p><a href="{{ url('/pending') }}">查看開通指引與你的識別碼 →</a></p>
 
 {% else %}
-  <h1>專案</h1>
+  {#
+    T173:依設計稿改版 —— 橫幅 + 專案清單 + 快速入口。
+    🔴 搜尋與標籤篩選仍走伺服器(?q= / ?tag=)與分頁;設計稿的前端即時篩選只看得到
+       當頁,結果會誤導,所以不採用。標籤維持連結(有測試釘住 URL 編碼)。
+    🔴 裝飾(格線、光圈)全在 app.css 的偽元素裡,這裡不放 inline style。
+  #}
+  <header class="overview-hero">
+    <h1>專案總覽</h1>
+    <p>瀏覽團隊分享的 AI 小程式,查看版本、說明與下載方式。</p>
+    <div class="action-row">
+      <a class="btn hero-primary" href="{{ url('/projects/new') }}"><span aria-hidden="true">＋</span> 建立專案</a>
+      <a class="btn hero-secondary" href="{{ url('/help') }}">使用教學 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-  {% if q or tag %}
-    <p class="muted filter-note">
-      {% if q %}關鍵字「{{ q }}」{% endif %}{% if tag %}標籤「{{ tag }}」{% endif %}
-      —— 共 {{ total }} 個專案
-      <a href="{{ url('/') }}">清除篩選</a>
-    </p>
-  {% endif %}
+  <div class="overview-content">
+    <section aria-labelledby="project-list-title">
+      <header class="overview-section-head">
+        <h2 id="project-list-title">{% if q or tag %}搜尋結果{% else %}所有專案{% endif %}</h2>
+        <p id="project-count">{{ total }} 個專案</p>
+      </header>
 
-  {% if projects %}
-    <ul class="project-list">
-      {% for project in projects %}
-        <li class="project">
-          <div class="project-head">
-            <a class="project-name" href="{{ url('/projects/' ~ project.slug) }}">{{ project.name }}</a>
-            <code class="project-slug">{{ project.slug }}</code>
-            {% if project.visibility.value == 'private' %}
-              <span class="badge">私有</span>
-            {% endif %}
-          </div>
-          {% if project.summary %}<p class="project-summary">{{ project.summary }}</p>{% endif %}
-          {% if project.tags %}
-            <p class="project-tags">
-              {% for item in project.tags %}
-                <a class="tag" href="{{ tag_url(item.tag) }}">{{ item.tag }}</a>
-              {% endfor %}
-            </p>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+      {% if q or tag %}
+        <p class="muted filter-note">
+          {% if q %}關鍵字「{{ q }}」{% endif %}{% if tag %}標籤「{{ tag }}」{% endif %}
+          —— 共 {{ total }} 個專案
+          <a href="{{ url('/') }}">清除篩選</a>
+        </p>
+      {% endif %}
 
-    {% if prev_url or next_url %}
-      <nav class="pager">
-        {% if prev_url %}<a href="{{ prev_url }}">← 上一頁</a>{% endif %}
-        <span class="muted">{{ offset + 1 }}–{{ offset + projects | length }} / 共 {{ total }}</span>
-        {% if next_url %}<a href="{{ next_url }}">下一頁 →</a>{% endif %}
-      </nav>
-    {% endif %}
+      {% if projects %}
+        <ul class="overview-project-list">
+          {% for project in projects %}
+            <li class="overview-project-row">
+              {# 字首標記:取專案名第一個字;兩種底色交替,只是讓相鄰兩列好分辨,不帶語意。 #}
+              <div class="project-marker{{ loop.cycle('', ' report') }}" aria-hidden="true">{{ project.name[:1] }}</div>
+              <div class="overview-project-info">
+                <div class="project-head">
+                  <a class="project-name" href="{{ url('/projects/' ~ project.slug) }}">{{ project.name }}</a>
+                  <code class="project-slug">{{ project.slug }}</code>
+                  {% if project.visibility.value == 'private' %}
+                    <span class="badge">私有</span>
+                  {% endif %}
+                </div>
+                {% if project.summary %}<p class="project-summary">{{ project.summary }}</p>{% endif %}
+              </div>
+              {% if project.tags %}
+                <p class="project-tags">
+                  {% for item in project.tags %}
+                    <a class="tag" href="{{ tag_url(item.tag) }}">{{ item.tag }}</a>
+                  {% endfor %}
+                </p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
 
-  {% else %}
-    <p class="notice">
-      {% if q or tag %}沒有符合條件的專案。{% else %}目前沒有你看得到的專案。{% endif %}
-    </p>
-  {% endif %}
+        {% if prev_url or next_url %}
+          <nav class="pager">
+            {% if prev_url %}<a href="{{ prev_url }}">← 上一頁</a>{% endif %}
+            <span class="muted">{{ offset + 1 }}–{{ offset + projects | length }} / 共 {{ total }}</span>
+            {% if next_url %}<a href="{{ next_url }}">下一頁 →</a>{% endif %}
+          </nav>
+        {% endif %}
+
+      {% else %}
+        <p class="notice overview-empty">
+          {% if q or tag %}沒有符合條件的專案。<a href="{{ url('/') }}">清除篩選</a>{% else %}目前沒有你看得到的專案。{% endif %}
+        </p>
+      {% endif %}
+    </section>
+
+    {# T173:快速入口只放全站通用頁(Benny 裁示)—— 設計稿的「版本歷史、上傳草稿」
+       在正式網站屬於某個專案 / 版本,沒有共用頁面可連。 #}
+    <aside class="overview-shortcuts card" aria-labelledby="shortcut-title">
+      <h2 id="shortcut-title">快速入口</h2>
+      <ul>
+        <li><a href="{{ url('/projects/new') }}"><span class="shortcut-marker" aria-hidden="true">＋</span> 建立專案 <span class="shortcut-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="{{ url('/help') }}"><span class="shortcut-marker" aria-hidden="true">?</span> 使用教學 <span class="shortcut-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="{{ url('/issues/new') }}"><span class="shortcut-marker" aria-hidden="true">!</span> 回報問題 <span class="shortcut-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </aside>
+  </div>
 {% endif %}
 
 {# T68 的版本號已於 T81 搬到 base.html 的版型底部(每一頁都看得到)。#}

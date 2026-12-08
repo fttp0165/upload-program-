@@ -1,0 +1,272 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理總覽 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+            <li class="nav-item d-lg-none"><a class="nav-link" href="../16-admin-users/index.html">管理</a></li>
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-admin
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+      <div class="side-sect">管理</div>
+      
+      <a class="side-link active" href="../15-admin/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 13.5V9"/><path d="M6.5 13.5V4"/><path d="M10.5 13.5V7"/><path d="M14 13.5V2.5"/></svg>
+        總覽
+      </a>
+      <a class="side-link" href="../16-admin-users/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg>
+        使用者
+      </a>
+      
+      <a class="side-link" href="../12-issues/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M5.5 5.8h5"/><path d="M5.5 8.2h3"/></svg>
+        回報管理
+      </a>
+      <a class="side-link" href="../19-admin-audit/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M3 8h10M3 12.5h6"/></svg>
+        稽核紀錄
+      </a>
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.4</p>
+  </aside>
+
+
+<main class="page">
+
+
+<h1>管理總覽</h1>
+
+
+<nav class="admin-tabs">
+  <span class="current">總覽</span>
+  
+
+  <a href="../16-admin-users/index.html">使用者</a>
+
+  
+  
+  <a href="../18-admin-projects/index.html">專案</a>
+
+  <a href="../17-admin-reviews/index.html">待審核</a>
+
+  <a href="../19-admin-audit/index.html">稽核紀錄</a>
+</nav>
+
+<p class="muted">
+  平台現況一覽。數字為**即時查詢**的結果(不做快取、不自動刷新,要新數字請重整)。
+  這一頁只看不改——開通、停用、調整級距請到對應的頁面。
+</p>
+
+
+<section class="kpi-grid">
+  <div class="kpi card">
+    <div class="kpi-label">帳號</div>
+    <div class="kpi-value" data-metric="users-total">5</div>
+    <div class="kpi-note">待開通 <strong data-metric="users-pending">1</strong></div>
+  </div>
+
+  <div class="kpi card">
+    <div class="kpi-label">專案</div>
+    <div class="kpi-value" data-metric="projects-total">2</div>
+    <div class="kpi-note">private <strong data-metric="projects-private">0</strong></div>
+  </div>
+
+  <div class="kpi card">
+    <div class="kpi-label">已發布版本</div>
+    <div class="kpi-value" data-metric="releases-published">2</div>
+    <div class="kpi-note">draft <strong data-metric="releases-draft">1</strong></div>
+  </div>
+
+  <div class="kpi card">
+    <div class="kpi-label">檔案</div>
+    <div class="kpi-value" data-metric="artifacts-total">11</div>
+    
+    <div class="kpi-note">未掃描 <strong data-metric="artifacts-not-scanned">11</strong></div>
+  </div>
+
+  <div class="kpi card">
+    <div class="kpi-label">儲存用量</div>
+    <div class="kpi-value" data-metric="storage-used">26.1 KB</div>
+    <div class="kpi-note">配額總和 4.0 GB</div>
+  </div>
+
+  <div class="kpi card">
+    <div class="kpi-label">累計下載</div>
+    <div class="kpi-value" data-metric="downloads-total">0</div>
+    
+    <div class="kpi-note">自平台啟用起累計</div>
+  </div>
+</section>
+
+
+<section class="admin-todos">
+  <h2>需要處理</h2>
+
+  
+
+    
+      <div class="todo card">
+        <h3>待開通帳號(1)</h3>
+        <p class="muted">在開通之前,這些同事什麼都不能做。</p>
+        <p><a href="../16-admin-users/index.html">前往開通 →</a></p>
+      </div>
+    
+
+    
+    
+      <div class="todo card">
+        <h3>待審核的版本(<span data-metric="reviews-pending">1</span>)</h3>
+        <p class="muted">作者已送審、等你核准才會讓其他人下載。核准前沒有任何人收得到通知。</p>
+        <p><a href="../17-admin-reviews/index.html">前往審核 →</a></p>
+      </div>
+    
+
+    
+      <div class="todo card">
+        <h3>未處理的回報(<span data-metric="issues-open">1</span>)</h3>
+        
+        <p class="muted">待處理或處理中的問題回報。平台不會寄信通知使用者,他們靠這裡的狀態得知進度。</p>
+        <p><a href="../12-issues/index.html">查看回報 →</a></p>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div class="todo card">
+        <h3>未掃描的檔案(11)</h3>
+        <p class="muted">
+          掃毒尚未接上,所有檔案一律標示 <code>not_scanned</code>——這是誠實揭露,
+          不是壞掉。下載頁與 API 都會如實回報這個狀態。
+        </p>
+        <p><a href="../10-help/index.html">使用教學的檔案安全規則 →</a></p>
+      </div>
+    
+
+  
+</section>
+
+
+<section class="admin-system">
+  <h2>系統</h2>
+  <dl class="artifact-meta">
+    <dt>服務版本</dt><dd>upload-program v0.4.4</dd>
+    <dt>環境</dt><dd>dev</dd>
+    <dt>稽核保留期</dt><dd>365 天(清除需由 <code>tools/purge_audit.py</code> 搭配 cron 執行)</dd>
+  </dl>
+</section>
+
+
+</main>
+
+
+</div>
+
+
+
+</body>
+</html>

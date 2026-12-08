@@ -1,0 +1,267 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上傳檔案 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-owner
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.4</p>
+  </aside>
+
+
+<main class="page">
+
+
+  
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../01-home/index.html">首頁</a></li>
+      <li class="breadcrumb-item"><a href="../02-project/index.html">影像處理工具組</a></li>
+      <li class="breadcrumb-item active" aria-current="page">v1.2.0</li>
+    </ol>
+  </nav>
+
+  <h1>v1.2.0</h1>
+  <p class="muted">
+    專案:<a href="../02-project/index.html">影像處理工具組</a>
+    
+    · 狀態:草稿
+  </p>
+
+  
+  
+
+  <p class="release-notes">草稿:正在整理批次模式。</p>
+
+  
+    
+    <div id="uploader"
+         data-upload-base="/upload/v1/releases/d69af337-1663-4624-9359-f15bb046b26e/artifacts"
+         data-max-bytes="524288000">
+      <h2>上傳檔案</h2>
+      <div class="upload-cards">
+        
+          <section class="upload-card upload-card-done" data-kind="doc">
+            <h3>說明</h3>
+            <p class="muted upload-card-hint">使用說明、更新內容(PDF / Markdown / 文字檔 / zip · 7z)</p>
+            
+              <p class="upload-card-state"><strong>✓ 使用說明.pdf</strong></p>
+            
+            
+            <input type="file" class="upload-file" aria-label="選擇說明檔案">
+            <div class="form-actions">
+              <button type="button" class="btn upload-start">
+                換一個檔案
+              </button>
+              
+              <button type="button" class="btn btn-quiet upload-cancel" hidden>取消</button>
+            </div>
+            <progress class="upload-progress" value="0" max="100" hidden>0%</progress>
+            <p class="muted upload-status" role="status" aria-live="polite"></p>
+          </section>
+        
+          <section class="upload-card" data-kind="source">
+            <h3>程式碼</h3>
+            <p class="muted upload-card-hint">原始碼壓縮檔(zip / tar.gz)</p>
+            
+              <p class="upload-card-state muted">尚缺</p>
+            
+            
+            <input type="file" class="upload-file" aria-label="選擇程式碼檔案">
+            <div class="form-actions">
+              <button type="button" class="btn upload-start">
+                上傳
+              </button>
+              
+              <button type="button" class="btn btn-quiet upload-cancel" hidden>取消</button>
+            </div>
+            <progress class="upload-progress" value="0" max="100" hidden>0%</progress>
+            <p class="muted upload-status" role="status" aria-live="polite"></p>
+          </section>
+        
+          <section class="upload-card upload-card-done" data-kind="binary">
+            <h3>執行檔</h3>
+            <p class="muted upload-card-hint">可以直接跑的檔案或安裝包</p>
+            
+              <p class="upload-card-state"><strong>✓ image-toolkit.exe</strong></p>
+            
+            
+            <input type="file" class="upload-file" aria-label="選擇執行檔檔案">
+            <div class="form-actions">
+              <button type="button" class="btn upload-start">
+                換一個檔案
+              </button>
+              
+              <button type="button" class="btn btn-quiet upload-cancel" hidden>取消</button>
+            </div>
+            <progress class="upload-progress" value="0" max="100" hidden>0%</progress>
+            <p class="muted upload-status" role="status" aria-live="polite"></p>
+          </section>
+        
+      </div>
+    </div>
+  
+
+  <section class="artifact-section">
+    <h2>已上傳的檔案</h2>
+    
+      <ul class="artifact-list">
+        
+          <li class="artifact">
+            <div class="artifact-head">
+              <strong>image-toolkit.exe</strong>
+              <span class="muted">執行檔 · <span title="4104 bytes">4.0 KB</span> · ready</span>
+            </div>
+            <dl class="artifact-meta">
+              <dt>SHA-256</dt><dd>61d365dd00ffd450e160a2418841351aa906d9d1c4f1923cc5d5e447066384f6</dd>
+              <dt>掃毒狀態</dt><dd>not_scanned</dd>
+            </dl>
+          </li>
+        
+          <li class="artifact">
+            <div class="artifact-head">
+              <strong>使用說明.pdf</strong>
+              <span class="muted">說明 · <span title="1033 bytes">1.0 KB</span> · ready</span>
+            </div>
+            <dl class="artifact-meta">
+              <dt>SHA-256</dt><dd>50a510bcbb8d4b0279a5e8048ea42c524c282dab041b93dec21736a67a1f2fde</dd>
+              <dt>掃毒狀態</dt><dd>not_scanned</dd>
+            </dl>
+          </li>
+        
+      </ul>
+    
+  </section>
+
+  
+    
+    
+      <p class="notice">送審前每一版必須包含<strong>更新文件、執行檔、原始碼包</strong>各至少一個。
+        目前還缺:<strong>原始碼包(source)</strong>。</p>
+    
+    <form method="post" action="#" data-href="/upload/releases/d69af337-1663-4624-9359-f15bb046b26e/publish" class="publish-form">
+      
+      <button type="submit" class="btn" disabled>送審</button>
+      <span class="muted">管理員核准後才可下載;送審後不可再變更檔案。</span>
+    </form>
+  
+
+  
+  
+    <form method="post" action="#" data-href="/upload/releases/d69af337-1663-4624-9359-f15bb046b26e/delete" class="release-delete">
+      <button type="submit" class="btn btn-danger">刪除這個版本</button>
+      <span class="muted">連同已上傳的檔案一起刪除,無法復原。</span>
+    </form>
+  
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+
+</body>
+</html>

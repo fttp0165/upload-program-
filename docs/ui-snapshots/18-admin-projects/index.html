@@ -1,0 +1,262 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專案管理 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+            <li class="nav-item d-lg-none"><a class="nav-link" href="../16-admin-users/index.html">管理</a></li>
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-admin
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+      <div class="side-sect">管理</div>
+      
+      <a class="side-link" href="../15-admin/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 13.5V9"/><path d="M6.5 13.5V4"/><path d="M10.5 13.5V7"/><path d="M14 13.5V2.5"/></svg>
+        總覽
+      </a>
+      <a class="side-link" href="../16-admin-users/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg>
+        使用者
+      </a>
+      
+      <a class="side-link" href="../12-issues/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M5.5 5.8h5"/><path d="M5.5 8.2h3"/></svg>
+        回報管理
+      </a>
+      <a class="side-link" href="../19-admin-audit/index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M3 8h10M3 12.5h6"/></svg>
+        稽核紀錄
+      </a>
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.4</p>
+  </aside>
+
+
+<main class="page">
+
+
+<h1>專案管理</h1>
+
+
+<nav class="admin-tabs">
+  <a href="../15-admin/index.html">總覽</a>
+
+  <a href="../16-admin-users/index.html">使用者</a>
+
+  
+  
+  <span class="current">專案</span>
+  
+
+  <a href="../17-admin-reviews/index.html">待審核</a>
+
+  <a href="../19-admin-audit/index.html">稽核紀錄</a>
+</nav>
+
+<p class="muted">
+  全站專案一覽,以及**疑似重複建立**的分組。重複的來源是同名專案第二次建立時
+  短名自動加後綴(例 <code>-2</code>)——名稱一模一樣,而兩列在清單上通常不相鄰。
+</p>
+
+<p class="err-hint">
+  🔴 刪除**不可逆**:連同該專案的所有版本與檔案一起消失,沒有還原路徑。
+  刪除前請確認「版本 / 檔案 / 容量」那三個數字 —— 它們就是你會失去的東西。
+</p>
+
+
+
+
+
+<h2>疑似重複(0 組)</h2>
+
+  <p class="notice">目前沒有名稱相同的專案。</p>
+
+
+<h2>全部專案(2)</h2>
+
+  <ul class="admin-proj-list">
+    
+  
+  <li class="admin-proj">
+    <div class="admin-proj-head">
+      <a class="admin-proj-name" href="#" data-href="/upload/projects/report-gen">測試報告產生器</a>
+      <code class="project-slug">report-gen</code>
+      
+      <span class="badge">internal</span>
+    </div>
+    <dl class="admin-proj-meta">
+      <dt>擁有者</dt><dd>ui-owner…</dd>
+      
+      <dt>建立</dt><dd title="2026-12-08T08:56:26">2026-12-08 16:56</dd>
+      <dt>版本</dt><dd>1（已發布 1）</dd>
+      <dt>檔案</dt><dd>3</dd>
+      <dt>容量</dt><dd>7.0 KB</dd>
+    </dl>
+
+    
+      
+      <p class="notice notice-warn">
+        ⚠ 這個專案有 <strong>1</strong> 個已發布版本。
+        別人可能已經把固定連結貼進文件或信件裡 —— 刪掉之後那些連結會 404,
+        而點的人不會知道為什麼。
+      </p>
+    
+
+    <form method="post" action="#" data-href="/upload/admin/projects/report-gen/delete"
+          class="admin-proj-del">
+      <label for="confirm-report-gen">輸入短名 <code>report-gen</code> 以確認刪除</label>
+      <div class="admin-proj-del-row">
+        <input id="confirm-report-gen" name="confirm_slug" type="text"
+               autocomplete="off" placeholder="report-gen" required>
+        <button type="submit" class="btn btn-danger">刪除這個專案</button>
+      </div>
+    </form>
+  </li>
+
+  
+  <li class="admin-proj">
+    <div class="admin-proj-head">
+      <a class="admin-proj-name" href="../02-project/index.html">影像處理工具組</a>
+      <code class="project-slug">image-toolkit</code>
+      
+      <span class="badge">internal</span>
+    </div>
+    <dl class="admin-proj-meta">
+      <dt>擁有者</dt><dd>ui-owner…</dd>
+      
+      <dt>建立</dt><dd title="2026-12-08T08:56:26">2026-12-08 16:56</dd>
+      <dt>版本</dt><dd>3（已發布 1）</dd>
+      <dt>檔案</dt><dd>8</dd>
+      <dt>容量</dt><dd>19.1 KB</dd>
+    </dl>
+
+    
+      
+      <p class="notice notice-warn">
+        ⚠ 這個專案有 <strong>1</strong> 個已發布版本。
+        別人可能已經把固定連結貼進文件或信件裡 —— 刪掉之後那些連結會 404,
+        而點的人不會知道為什麼。
+      </p>
+    
+
+    <form method="post" action="#" data-href="/upload/admin/projects/image-toolkit/delete"
+          class="admin-proj-del">
+      <label for="confirm-image-toolkit">輸入短名 <code>image-toolkit</code> 以確認刪除</label>
+      <div class="admin-proj-del-row">
+        <input id="confirm-image-toolkit" name="confirm_slug" type="text"
+               autocomplete="off" placeholder="image-toolkit" required>
+        <button type="submit" class="btn btn-danger">刪除這個專案</button>
+      </div>
+    </form>
+  </li>
+
+  </ul>
+
+
+
+</main>
+
+
+</div>
+
+
+
+</body>
+</html>

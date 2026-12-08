@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施工計畫書:依設計稿優化介面(T173)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background:#fff; color:#1a2540;
+       font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.75; max-width:980px; margin:0 auto; padding:32px 20px; }
+h1 { font-size:1.55rem; border-bottom:3px solid #12228f; padding-bottom:10px; }
+h2 { font-size:1.2rem; margin-top:32px; color:#12228f; border-left:5px solid #12228f; padding-left:10px; }
+h3 { font-size:1.02rem; color:#334; margin-top:22px; }
+code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:.88em;
+       font-family:Consolas,"Courier New",monospace; }
+pre { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px; padding:12px;
+      overflow-x:auto; font-size:.82rem; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.86rem; display:block; overflow-x:auto; }
+th,td { border:1px solid #dfe3ea; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#f7f8fb; color:#334; }
+blockquote { background:#f7f8fb; border-left:5px solid #12228f; border-radius:0 8px 8px 0;
+             padding:10px 18px; margin:16px 0; color:#334; }
+blockquote > :first-child { margin-top:0; }
+blockquote > :last-child { margin-bottom:0; }
+hr { border:none; border-top:1px solid #e6e9ef; margin:28px 0; }
+ul,ol { padding-left:22px; }
+li { margin:4px 0; }
+a { color:#12228f; }
+figure.diagram { margin:18px 0; overflow-x:auto; }
+figure.diagram svg { max-width:100%; height:auto; display:block; }
+details { margin:10px 0; font-size:.9rem; }
+summary { cursor:pointer; color:#12228f; }
+.banner { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px;
+          padding:10px 16px; font-size:.85rem; color:#6b7280; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<div class="banner">本頁由 <code>tools/render_docs.py</code> 自 <code>docs/計畫_介面優化_依設計稿_T173.md</code> 產生。
+權威版本為 Markdown,請勿直接編輯本 HTML。</div>
+<h1>施工計畫書:依設計稿優化介面(T173)</h1>
+<p><strong>專案:</strong> upload-program
+<strong>建立日期:</strong> 2026-12-08 16:52
+<strong>最後更新:</strong> 2026-12-08 16:52
+<strong>版本:</strong> v1.0
+<strong>對應任務:</strong> T173</p>
+<hr />
+<h2>1. 需求與裁示</h2>
+<p>Benny 交來設計稿 <code>upload-program-preview</code>(以 T172 的頁面快照為底改出來的離線預覽),
+要求「依照路徑下檔案優化介面」。12-08 16:50 裁示:</p>
+<table>
+<thead>
+<tr>
+<th>題</th>
+<th>裁示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>套用範圍</td>
+<td><strong>全站樣式 + 首頁改版</strong></td>
+</tr>
+<tr>
+<td>首頁「快速入口」</td>
+<td><strong>建立專案 / 使用教學 / 回報問題</strong>(設計稿的「版本歷史、上傳草稿」在正式網站屬於某個專案 / 版本,沒有全站共用頁面可連)</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 設計稿實際改了什麼(逐檔比對 T172 快照)</h2>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>改動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assets/app.css</code>、<code>bootstrap.min.css</code>、<code>logo.png</code></td>
+<td><strong>未改</strong></td>
+</tr>
+<tr>
+<td><code>assets/preview.css</code>(新,285 行)</td>
+<td>全部的視覺改動:新色票、固定頁首與側欄、卡片與按鈕、首頁橫幅與清單、上傳卡片、鍵盤焦點框</td>
+</tr>
+<tr>
+<td><code>assets/preview.js</code>(新,222 行)</td>
+<td><strong>只為離線預覽服務</strong>:頁面切換選單、離線提示、前端篩選專案、上傳頁的離線檢查</td>
+</tr>
+<tr>
+<td>19 頁 <code>index.html</code></td>
+<td>只多引入上面兩個檔</td>
+</tr>
+<tr>
+<td><code>01-home/index.html</code></td>
+<td><strong>版面改寫</strong>:橫幅(標題、說明、建立專案、使用教學)+ 專案清單(字首標記、標籤靠右)+ 快速入口</td>
+</tr>
+<tr>
+<td><code>08-upload/index.html</code></td>
+<td>多一行「離線預覽…」說明(預覽專用)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 套用與不套用</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>處置</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preview.css</code> 的色票、版型、元件樣式</td>
+<td>✅ 併入 <code>app.css</code>(獨立一段,置於檔尾覆寫)</td>
+<td>設計稿的全部視覺改動都在這裡</td>
+</tr>
+<tr>
+<td>首頁版面</td>
+<td>✅ 改寫 <code>home.html</code></td>
+<td>裁示</td>
+</tr>
+<tr>
+<td>鍵盤焦點框(<code>:focus-visible</code>)</td>
+<td>✅</td>
+<td>無障礙改善</td>
+</tr>
+<tr>
+<td>上傳卡片的檔案欄位加 <code>aria-label</code></td>
+<td>✅ 寫進模板(不靠 JS)</td>
+<td>無障礙改善;CSP 下少一段 JS 就少一個風險</td>
+</tr>
+<tr>
+<td><code>preview.css</code> 的 <code>.preview-links</code> / <code>.preview-menu</code> / <code>.preview-feedback</code></td>
+<td>❌</td>
+<td>離線預覽的頁面切換與提示</td>
+</tr>
+<tr>
+<td><code>preview.js</code> 全部</td>
+<td>❌</td>
+<td>離線預覽專用;正式網站的搜尋與標籤篩選走伺服器(<code>?q=</code>、<code>?tag=</code>),上傳走 <code>upload.js</code></td>
+</tr>
+<tr>
+<td>首頁前端即時篩選</td>
+<td>❌</td>
+<td>正式網站有伺服器搜尋與分頁;前端篩選只看得到當頁,結果會誤導</td>
+</tr>
+<tr>
+<td>標籤改成按鈕</td>
+<td>❌ 維持連結(<code>?tag=</code>)</td>
+<td>有測試釘住「標籤是可點的連結且經過 URL 編碼」</td>
+</tr>
+<tr>
+<td>「僅提供專案摘要」徽章</td>
+<td>❌</td>
+<td>設計稿裡那是快照連結失效的權宜標示,不是功能</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 紅線檢查</h2>
+<ul>
+<li>🔴 CSP <code>default-src 'self'</code>:不加 inline script / style;橫幅的裝飾全用 CSS 偽元素。</li>
+<li>🔴 憲法第四條:淺色主題(新色票仍是淺底深字)。</li>
+<li>🔴 連結一律經 <code>url()</code>;使用者可控內容靠 autoescape,不用 <code>|safe</code>。</li>
+<li>既有首頁測試(搜尋、標籤、空狀態、private 不外露、匿名 / 待開通)一條都不放寬。</li>
+</ul>
+<h2>5. 驗收</h2>
+<ul>
+<li>先紅:首頁有橫幅與快速入口(三個連結)、每列有字首標記、上傳卡片檔案欄位有 <code>aria-label</code>。</li>
+<li>全套測試、<code>ruff check</code> 全綠。</li>
+<li>以 T172 工具重產快照,與設計稿截圖並排比對。</li>
+</ul>
+<h2>6. 對現有資料的影響</h2>
+<p>🟢 不動。純呈現層。</p>
+<h2>7. 回滾</h2>
+<p>revert 本次 commit。</p>
+<hr />
+<h2>版本歷史</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改人</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-08 16:52</td>
+<td>Claude(Benny 交設計稿 + 裁示)</td>
+<td>初版:逐檔比對設計稿;套用 <code>preview.css</code> 與首頁版面,不套用離線預覽專用的 JS 與功能</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,432 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影像處理工具組 版本歷史 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-owner
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.4</p>
+  </aside>
+
+
+<main class="page">
+
+
+
+  
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../01-home/index.html">首頁</a></li>
+      <li class="breadcrumb-item"><a href="../02-project/index.html">影像處理工具組</a></li>
+      <li class="breadcrumb-item active" aria-current="page">版本歷史</li>
+    </ol>
+  </nav>
+
+  <header class="project-header">
+    <h1>影像處理工具組 版本歷史</h1>
+    <p class="project-head">
+      <a href="../02-project/index.html">← 回專案頁</a>
+      <code class="project-slug">image-toolkit</code>
+      <span class="muted">共 3 個版本</span>
+    </p>
+  </header>
+
+  
+  
+  
+
+  
+    <ul class="release-list">
+      
+        <li>
+          
+          
+          <details class="release" id="release-d69af337-1663-4624-9359-f15bb046b26e" open>
+            <summary>
+              <span class="release-version">v1.2.0</span>
+              
+                <span class="badge badge-warn">草稿</span>
+                
+                
+                  <a class="release-edit" href="../08-upload/index.html">繼續編輯</a>
+                
+              
+              
+              <span class="muted">2 個檔案</span>
+              
+              <span class="muted release-author">由 <strong>ui-owner…</strong> 建立</span>
+            </summary>
+
+            
+            
+
+            <p class="release-notes">草稿:正在整理批次模式。</p>
+
+            
+            
+              <ul class="artifact-list">
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/d69af337-1663-4624-9359-f15bb046b26e/artifacts/d2a4efaf-3f82-4c08-bf96-9e44413b31b7/download">下載 image-toolkit.exe</a>
+                      <span class="muted">執行檔 · <span title="4104 bytes">4.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">61d365dd00ffd450e160a2418841351aa906d9d1c4f1923cc5d5e447066384f6</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/d69af337-1663-4624-9359-f15bb046b26e/artifacts/acccb2d7-7075-4007-991b-37eb1d150a20/download">下載 使用說明.pdf</a>
+                      <span class="muted">說明 · <span title="1033 bytes">1.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">50a510bcbb8d4b0279a5e8048ea42c524c282dab041b93dec21736a67a1f2fde</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+              </ul>
+            
+
+            
+            
+            
+              <form method="post" action="#" data-href="/upload/releases/d69af337-1663-4624-9359-f15bb046b26e/delete" class="release-delete">
+                <input type="hidden" name="offset" value="0">
+                
+                  <button type="submit" class="btn btn-danger">刪除這份草稿</button>
+                  <span class="muted">連同已上傳的檔案一起刪除,無法復原。</span>
+                
+              </form>
+            
+          </details>
+        </li>
+      
+        <li>
+          
+          
+          <details class="release" id="release-eddbabb0-37a9-458e-ae4a-889f768e42ea" >
+            <summary>
+              <span class="release-version">v1.1.0</span>
+              
+                
+                <span class="badge badge-warn">待審核</span>
+                <span class="muted">已送出,等管理員核准後其他人才下載得到</span>
+              
+              
+              <span class="muted">3 個檔案</span>
+              
+              <span class="muted release-author">由 <strong>ui-owner…</strong> 建立</span>
+            </summary>
+
+            
+            
+
+            <p class="release-notes">新增浮水印;修正 TIFF 色彩。</p>
+
+            
+            
+              <ul class="artifact-list">
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/eddbabb0-37a9-458e-ae4a-889f768e42ea/artifacts/24dcdb28-2497-41ac-ab92-fff1ca8530e5/download">下載 image-toolkit-src.zip</a>
+                      <span class="muted">程式碼 · <span title="2052 bytes">2.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">1ced0d281bde896817275b67d09dd9dba7861065e5670529aec1a366aad9e0fd</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/eddbabb0-37a9-458e-ae4a-889f768e42ea/artifacts/3912636d-0e7b-42e9-ab16-97ca950f9440/download">下載 image-toolkit.exe</a>
+                      <span class="muted">執行檔 · <span title="4104 bytes">4.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">61d365dd00ffd450e160a2418841351aa906d9d1c4f1923cc5d5e447066384f6</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/eddbabb0-37a9-458e-ae4a-889f768e42ea/artifacts/866aa437-3b85-442f-8762-9484b4d43eaa/download">下載 使用說明.pdf</a>
+                      <span class="muted">說明 · <span title="1033 bytes">1.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">50a510bcbb8d4b0279a5e8048ea42c524c282dab041b93dec21736a67a1f2fde</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+              </ul>
+            
+
+            
+            
+            
+              <form method="post" action="#" data-href="/upload/releases/eddbabb0-37a9-458e-ae4a-889f768e42ea/delete" class="release-delete">
+                <input type="hidden" name="offset" value="0">
+                
+                  <button type="submit" class="btn btn-danger">刪除這個版本</button>
+                  <span class="muted">連同已上傳的檔案一起刪除,無法復原。</span>
+                
+              </form>
+            
+          </details>
+        </li>
+      
+        <li>
+          
+          
+          <details class="release" id="release-e0c2e2d0-3d05-45e6-b01b-0119b49767eb" >
+            <summary>
+              <span class="release-version">v1.0.0</span>
+              
+                
+                <span class="muted" title="2026-12-08T08:56:26">
+                  發布於 2026-12-08 16:56</span>
+              
+              
+              <span class="muted">3 個檔案</span>
+              
+              <span class="muted release-author">由 <strong>ui-owner…</strong> 建立</span>
+            </summary>
+
+            
+            
+
+            <p class="release-notes">首版:批次轉檔與裁切。</p>
+
+            
+            
+              <ul class="artifact-list">
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/e0c2e2d0-3d05-45e6-b01b-0119b49767eb/artifacts/94747623-3c2c-48a2-b671-7b482bb61d3b/download">下載 image-toolkit-src.zip</a>
+                      <span class="muted">程式碼 · <span title="2052 bytes">2.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">1ced0d281bde896817275b67d09dd9dba7861065e5670529aec1a366aad9e0fd</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/e0c2e2d0-3d05-45e6-b01b-0119b49767eb/artifacts/a4400572-cd49-4af7-9cb3-d1edc244c74d/download">下載 image-toolkit.exe</a>
+                      <span class="muted">執行檔 · <span title="4104 bytes">4.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">61d365dd00ffd450e160a2418841351aa906d9d1c4f1923cc5d5e447066384f6</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+                  <li class="artifact">
+                    <div class="artifact-head">
+                      <a class="btn" href="#" data-href="/upload/v1/releases/e0c2e2d0-3d05-45e6-b01b-0119b49767eb/artifacts/48e39ba8-60e1-4584-a055-d6095b34b6a2/download">下載 使用說明.pdf</a>
+                      <span class="muted">說明 · <span title="1033 bytes">1.0 KB</span> · 0 次下載</span>
+                    </div>
+                    <dl class="artifact-meta">
+                      
+                <dt>SHA-256</dt><dd><code class="hash">50a510bcbb8d4b0279a5e8048ea42c524c282dab041b93dec21736a67a1f2fde</code></dd>
+                      <dt>掃毒狀態</dt>
+                      <dd>
+                        
+                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
+                        
+                      </dd>
+                    </dl>
+                  </li>
+                
+              </ul>
+            
+
+            
+            
+            
+              <form method="post" action="#" data-href="/upload/releases/e0c2e2d0-3d05-45e6-b01b-0119b49767eb/delete" class="release-delete">
+                <input type="hidden" name="offset" value="0">
+                
+                  <label for="confirm-e0c2e2d0-3d05-45e6-b01b-0119b49767eb">要刪除已發布的版本,請輸入版本號 <code>v1.0.0</code>:</label>
+                  <input id="confirm-e0c2e2d0-3d05-45e6-b01b-0119b49767eb" name="confirm_version" autocomplete="off" required>
+                  <button type="submit" class="btn btn-danger">刪除這個版本</button>
+                  <span class="muted">刪除後已下載的人不受影響,但連結會失效;此動作無法復原。</span>
+                
+              </form>
+            
+          </details>
+        </li>
+      
+    </ul>
+
+    
+
+  
+
+
+
+</main>
+
+
+</div>
+
+
+
+</body>
+</html>

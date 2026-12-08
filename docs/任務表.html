@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-08 15:05
-<strong>版本:</strong> v2.14</p>
+<strong>最後更新:</strong> 2026-12-08 17:13
+<strong>版本:</strong> v2.17</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1030,6 +1030,27 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>Benny:「合併 發 v0.4.4」。本版 = <strong>T161</strong>(網頁刪除版本與草稿)。<code>APP_VERSION</code> 依第八條 4 在打 tag 之前改好;狀態總覽 v2.8(VM 實測仍 v0.4.1,v0.4.3 換版未經實測);計畫書 v1.4:原預留 v0.4.4 的安全修補順延 <strong>v0.4.5</strong>。⚠ 刪除 API 行為變更於 Release 明列。編號取 T171(T154–T170 已預留)</td>
 </tr>
 <tr>
+<td>T172</td>
+<td>前端每頁的靜態 HTML + CSS 與可編輯 SVG 線框(給 UI 設計)</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「給我前端每一個頁面 SVG 檔及 html 檔 + css」;裁示 SVG 給設計師編修、存 repo + zip、<strong>不做手機版</strong>。<code>tools/ui_snapshots/</code>:假資料起 app 取回 20 頁 HTML → Chromium 排版轉成分組的 <code>&lt;rect&gt;</code>/<code>&lt;text&gt;</code>(不是截圖)。兩輪逐頁視覺比對:修 12 類 + 4 項轉換錯誤,<code>check_svg.mjs</code> 16/16;<code>test_ui_snapshots_manifest.py</code> 守門頁面清單不漏頁。輸出 <code>docs/ui-snapshots/</code>(含 README)</td>
+</tr>
+<tr>
+<td>T173</td>
+<td>依設計稿優化介面(全站樣式 + 首頁改版)</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny 交設計稿 <code>upload-program-preview</code>(以 T172 快照改出);裁示全站樣式 + 首頁改版,快速入口為建立專案 / 使用教學 / 回報問題。逐檔比對:視覺全在 <code>preview.css</code> → 原樣併入 <code>app.css</code> 檔尾(拿掉離線預覽專用規則);首頁改橫幅 + 清單 + 快速入口;上傳欄位補 <code>aria-label</code>。<strong>不採用</strong> <code>preview.js</code>(離線預覽專用;前端篩選只看得到當頁會誤導)。既有首頁測試一條未改。計畫書 <code>plans/計畫_介面優化_依設計稿_T173.md</code>。<strong>5 條新增,全套 743</strong></td>
+</tr>
+<tr>
+<td>T174</td>
+<td>發版前置:<code>APP_VERSION</code> → 0.4.5 + 狀態總覽回寫</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「合併 發 v0.4.5」。本版 = <strong>T173</strong>(介面改版)+ <strong>T172</strong>(快照)。<code>APP_VERSION</code> 在打 tag 之前改好;狀態總覽 v2.10;計畫書 v1.5:安全修補再順延 <strong>v0.4.6</strong>。無 migration、無新 <code>.env</code> 變數</td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1357,6 +1378,24 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.17</td>
+<td>2026-12-08 17:13</td>
+<td>Claude(Benny:「合併 發 v0.4.5」)</td>
+<td><strong>T174 發版前置 v0.4.5</strong>:<code>APP_VERSION</code> → 0.4.5、狀態總覽 v2.10、計畫書 v1.5</td>
+</tr>
+<tr>
+<td>v2.16</td>
+<td>2026-12-08 16:57</td>
+<td>Claude(Benny 交設計稿)</td>
+<td><strong>T173 依設計稿優化介面</strong>:全站樣式 + 首頁改版;快照重產。<strong>743 passed</strong></td>
+</tr>
+<tr>
+<td>v2.15</td>
+<td>2026-12-08 15:48</td>
+<td>Claude(Benny:「給我前端每一個頁面 SVG 檔及 html 檔 + css」)</td>
+<td><strong>T172 前端頁面快照</strong>:20 頁 HTML + CSS + 可編輯 SVG(桌機),兩輪逐頁比對後回歸檢查 16/16</td>
+</tr>
 <tr>
 <td>v2.14</td>
 <td>2026-12-08 15:05</td>

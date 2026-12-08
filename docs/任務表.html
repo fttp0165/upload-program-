@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-08 17:59
-<strong>版本:</strong> v2.18</p>
+<strong>最後更新:</strong> 2026-12-08 18:03
+<strong>版本:</strong> v2.19</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1058,6 +1058,13 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>Benny:「做教學導覽」;裁示畫面上逐步導覽、路線為找專案與下載 / 發布自己的程式。🔴 v1.0 以 <code>sessionStorage</code> 跨頁接續,被 SSO 契約 §4.10 守門(禁止前端使用瀏覽器儲存)擋下;Benny 裁示不放寬 → 改為每頁右下角「這頁怎麼用」、最後一步提示下一頁。<code>static/tour.js</code> + <code>data-tour</code> / <code>data-tour-page</code> 標記;守門 <code>test_tour.py</code>(7)、Chromium 實測 <code>check_tour.mjs</code>(56/56);快照新增非成員視角。<strong>全套 750</strong></td>
 </tr>
 <tr>
+<td>T176</td>
+<td>發版前置:<code>APP_VERSION</code> → 0.4.6 + 狀態總覽回寫</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「合併 發 v0.4.6」。本版 = <strong>T175</strong>(教學導覽)。<code>APP_VERSION</code> 在打 tag 之前改好;狀態總覽 v2.12;計畫書 v1.6:安全修補再順延 <strong>v0.4.7</strong>。無 migration、無新 <code>.env</code> 變數</td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1385,6 +1392,12 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.19</td>
+<td>2026-12-08 18:03</td>
+<td>Claude(Benny:「合併 發 v0.4.6」)</td>
+<td><strong>T176 發版前置 v0.4.6</strong>:<code>APP_VERSION</code> → 0.4.6、狀態總覽 v2.12、計畫書 v1.6</td>
+</tr>
 <tr>
 <td>v2.18</td>
 <td>2026-12-08 17:59</td>

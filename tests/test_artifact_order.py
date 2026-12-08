@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 from app.models import ArtifactKind, UploadStatus
 from app.queries import artifact_sort_key, ready_artifacts
-from tests.test_source_access import BROWSER, _setup
 from tests.conftest import auth
+from tests.test_source_access import BROWSER, _setup
 
 
 def _a(name, kind):

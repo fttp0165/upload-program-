@@ -10,15 +10,16 @@ import secrets
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .. import problems
+from .. import notify, problems
 from ..audit import AuditAction, record
 from ..config import Settings
 from ..db import get_session
-from ..models import UserStatus
+from ..models import User, UserStatus
 from ..oidc import make_pkce
 from ..security import upsert_user, verified_email
 from ..session import LoginState, SessionData
@@ -80,6 +81,7 @@ async def login(
 @router.get("/oidc/callback/", summary="IdP 導回;換 token、建/取本地 user")
 async def callback(
     request: Request,
+    background: BackgroundTasks,
     session: Annotated[AsyncSession, Depends(get_session)],
     code: Annotated[str | None, Query()] = None,
     state: Annotated[str | None, Query()] = None,
@@ -128,6 +130,12 @@ async def callback(
     if not sub:
         raise problems.unauthorized("token 缺少 sub")
 
+    # T177:先記下「這個 sub 之前存不存在」—— 只有**第一次**登入才通知管理員有人待開通。
+    # 🔴 不能用「status 是 pending」判斷:待開通的人每登入一次,管理員就會多收一封。
+    is_new = (
+        await session.execute(select(User.id).where(User.sub == sub))
+    ).scalar_one_or_none() is None
+
     # §4.2a:快取來源**僅限 name claim**(裁決原文;preferred_username 不在准許範圍)。
     user = await upsert_user(
         session,
@@ -171,6 +179,12 @@ async def callback(
         target_id=user.id,
     )
     await session.commit()
+
+    # T177:新同仁首登、等待開通 → 通知管理員(commit 之後、回應之後才寄,失敗不影響登入)。
+    # ⚠ 已知缺口:只用 Bearer token 打 API 而**從沒走過網頁登入**的新帳號不會觸發
+    #   (那條路在認證相依裡,沒有回應可以掛背景任務);實務上新同仁都是從網頁進來。
+    if is_new and user.status is UserStatus.pending:
+        await notify.account_pending(request, session, background)
 
     target = f"{settings.external_base}{login_state.next_path}"
     response = RedirectResponse(target, status_code=302)

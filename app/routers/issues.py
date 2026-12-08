@@ -32,7 +32,7 @@ from fastapi.responses import HTMLResponse, StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from .. import problems
+from .. import notify, problems
 from ..audit import AuditAction, record
 from ..filetypes import sniff
 from ..models import (
@@ -40,9 +40,6 @@ from ..models import (
     IssueAttachment,
     IssueComment,
     IssueStatus,
-    PlatformRole,
-    User,
-    UserStatus,
 )
 from ..security import DbSession, OptionalUser
 from ..storage import TooLarge
@@ -135,19 +132,8 @@ async def _notify_admins(request: Request, session, background: BackgroundTasks,
         return
 
     settings = request.app.state.settings
-    rows = (
-        (
-            await session.execute(
-                select(User.notify_email).where(
-                    User.platform_role == PlatformRole.admin,
-                    User.status == UserStatus.active,
-                    User.notify_email.is_not(None),
-                )
-            )
-        )
-        .scalars()
-        .all()
-    )
+    # T177:收件人查詢移到 `notify.admin_addresses()`,與申請事項的通知信共用一份規則。
+    rows = await notify.admin_addresses(session)
     if not rows:
         return
 

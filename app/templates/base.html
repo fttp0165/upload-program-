@@ -69,7 +69,7 @@
 
   <div class="collapse navbar-collapse" id="topnav">
     <form class="nav-search" method="get" action="{{ url('/') }}" role="search">
-      <input type="search" name="q" placeholder="搜尋專案" value="{{ q or '' }}" aria-label="搜尋專案">
+      <input type="search" name="q" placeholder="搜尋專案" value="{{ q or '' }}" aria-label="搜尋專案" data-tour="search">
     </form>
 
     <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
@@ -220,6 +220,10 @@
    🔴 外部檔案(CSP 禁 inline script);collapse 動畫由 JS 設 element.style,
    那是 CSSOM 操作,CSP 不擋——與被禁的 inline style 屬性是兩回事。 #}
 <script src="{{ url('/static/vendor/bootstrap.bundle.min.js') }}" defer></script>
+{# T175:「這頁怎麼用」。預設 hidden,tour.js 確認這頁有導覽才顯示(沒有導覽的頁面、沒有 JS 時都不出現)。 #}
+<button type="button" class="tour-launch" data-tour-launch hidden>這頁怎麼用</button>
+{# T175:教學導覽。外部檔(CSP 擋 inline);這頁沒有導覽時不做任何事。 #}
+<script src="{{ url('/static/tour.js') }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

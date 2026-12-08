@@ -77,6 +77,8 @@ PAGES: list[Page] = [
     Page("18-admin-projects", "/admin/projects", "admin", "管理後台:專案"),
     Page("19-admin-audit", "/admin/audit", "admin", "管理後台:稽核紀錄"),
     Page("20-error-404", "(錯誤頁)", "owner", "錯誤頁(找不到)", expect=404),
+    # T175:非成員看專案頁才會有「程式碼下載申請」表單(成員自動可下載程式碼)
+    Page("21-project-outsider", "/projects/{slug}", "outsider", "專案頁(非成員視角)"),
 ]
 
 # 假身分:sub → 顯示名稱。🔴 全部是虛構的人名。
@@ -86,6 +88,7 @@ PEOPLE = {
     "viewer": ("ui-viewer", "林小美"),
     "admin": ("ui-admin", "平台管理員"),
     "pending": ("ui-pending", "張新人"),
+    "outsider": ("ui-outsider", "吳其他"),
 }
 
 ELF = b"\x7fELF\x02\x01\x01\x00" + b"\x00" * 4096

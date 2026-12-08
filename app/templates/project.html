@@ -31,7 +31,7 @@
     </ol>
   </nav>
 
-  <header class="project-header">
+  <header class="project-header" data-tour-page="project">
     <h1>{{ project.name }}</h1>
     <p class="project-head">
       <code class="project-slug">{{ project.slug }}</code>
@@ -47,7 +47,7 @@
      🔴 DOM 順序仍是「最新版本在前、專案資訊在後」——Q8「下載優先」的測試釘著。 #}
   <div class="row g-0 g-lg-4">
   <div class="col-lg-8">
-  <section class="latest">
+  <section class="latest" data-tour="latest">
     <h2>最新版本</h2>
     {% if release %}
       <p class="release-head">
@@ -76,12 +76,12 @@
       {# 申請人視角:不能下載程式碼時,這裡是唯一的路。 #}
       {% if not may_download_source %}
         {% if my_access and my_access.status.value == 'pending' %}
-          <p class="notice">你的程式碼下載申請已送出,等待作者處理。</p>
+          <p class="notice" data-tour="access-request">你的程式碼下載申請已送出,等待作者處理。</p>
         {% elif my_access and my_access.status.value in ('rejected', 'revoked') %}
-          <p class="notice notice-err">
+          <p class="notice notice-err" data-tour="access-request">
             程式碼下載申請未通過{% if my_access.decided_reason %}:{{ my_access.decided_reason }}{% endif %}
           </p>
-          <form class="limit-form" method="post"
+          <form class="limit-form" method="post" data-tour="access-request"
                 action="{{ url('/projects/' ~ project.slug ~ '/access/request') }}">
             <label for="reason-again">重新申請(說明用途)</label>
             <input id="reason-again" name="reason" type="text" maxlength="500"
@@ -89,7 +89,7 @@
             <button class="btn btn-quiet" type="submit">重新申請</button>
           </form>
         {% else %}
-          <form class="limit-form" method="post"
+          <form class="limit-form" method="post" data-tour="access-request"
                 action="{{ url('/projects/' ~ project.slug ~ '/access/request') }}">
             <label for="reason">申請下載程式碼(說明用途)</label>
             <input id="reason" name="reason" type="text" maxlength="500"
@@ -113,14 +113,14 @@
                   <span class="badge badge-warn">需作者同意</span>
                   <span class="muted">{{ artifact.filename }}</span>
                 {% else %}
-                  <a class="btn" href="{{ download_url(artifact) }}">下載 {{ artifact.filename }}</a>
+                  <a class="btn" href="{{ download_url(artifact) }}" data-tour="download">下載 {{ artifact.filename }}</a>
                 {% endif %}
                 <span class="muted">{{ artifact.kind | kind_label }} · <span title="{{ artifact.size_bytes }} bytes">{{ artifact.size_bytes | human_bytes }}</span> · {{ artifact.download_count }} 次下載</span>
               </div>
               <dl class="artifact-meta">
                 {# T144:🔴 **不截短** —— 校驗用的值截了就沒用。改成點一下全選
                    (`user-select: all`),不必用滑鼠拖 64 個字。 #}
-                <dt>SHA-256</dt><dd><code class="hash">{{ artifact.sha256 }}</code></dd>
+                <dt>SHA-256</dt><dd><code class="hash" data-tour="hash">{{ artifact.sha256 }}</code></dd>
                 <dt>掃毒狀態</dt>
                 <dd>
                   {% if artifact.scan_status.value == 'not_scanned' %}
@@ -161,9 +161,9 @@
   #}
   <p class="action-row">
     {% if can_edit %}
-      <a class="btn" href="{{ url('/projects/' ~ project.slug ~ '/releases/new') }}">建立新版本</a>
+      <a class="btn" href="{{ url('/projects/' ~ project.slug ~ '/releases/new') }}" data-tour="new-release">建立新版本</a>
     {% endif %}
-    <a class="btn btn-quiet" href="{{ url('/projects/' ~ project.slug ~ '/releases') }}">查看版本歷史 →</a>
+    <a class="btn btn-quiet" href="{{ url('/projects/' ~ project.slug ~ '/releases') }}" data-tour="release-history">查看版本歷史 →</a>
   </p>
   </div>
 

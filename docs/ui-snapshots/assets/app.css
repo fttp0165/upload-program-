@@ -1375,3 +1375,55 @@ button.btn { font-size: .9rem; }
   .overview-shortcuts ul { display: block; }
   .overview-shortcuts li + li { border-top: 1px solid var(--line); }
 }
+
+/* =========================================================================
+   T175 教學導覽(static/tour.js,每頁各自導覽)
+   右下角入口(.tour-launch);框(.tour-ring)與泡泡(.tour-box)由 JS 建立,位置以 CSSOM 設定(CSP 擋的是
+   HTML 的 style 屬性,不擋 CSSOM)。淺色主題(憲法第四條)。
+   ========================================================================= */
+.tour-launch {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1030;
+  padding: .55rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgb(15 36 71 / 14%);
+  cursor: pointer;
+}
+.tour-launch:hover { background: var(--green-soft); color: var(--green); }
+.tour-launch[hidden] { display: none; }
+.tour-ring {
+  position: absolute;
+  z-index: 1050;
+  border: 3px solid var(--green);
+  border-radius: .75rem;
+  box-shadow: 0 0 0 9999px rgb(15 36 71 / 28%);
+  pointer-events: none;
+  transition: top .2s, left .2s, width .2s, height .2s;
+}
+.tour-box {
+  position: absolute;
+  z-index: 1060;
+  width: min(22rem, calc(100vw - 1rem));
+  padding: 1rem 1.1rem .9rem;
+  background: var(--surface, #fff);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  box-shadow: 0 12px 32px rgb(15 36 71 / 22%);
+}
+.tour-box:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.tour-meta { margin: 0 0 .25rem; font-size: .78rem; color: var(--fg-muted); }
+.tour-title { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--ink-strong); }
+.tour-text { margin: 0 0 .8rem; font-size: .92rem; line-height: 1.6; }
+.tour-next { margin: -.3rem 0 .8rem; padding: .55rem .7rem; border-radius: .55rem; background: var(--green-soft); color: var(--green); font-size: .88rem; line-height: 1.55; }
+.tour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.tour-end { margin-left: auto; padding: .2rem .3rem; border: 0; background: none; color: var(--fg-muted); font-size: .85rem; text-decoration: underline; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .tour-ring { transition: none; } }
+

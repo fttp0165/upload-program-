@@ -21,7 +21,7 @@
 
   {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
 
-  <form method="post" action="{{ url('/projects/new') }}" class="stack-form">
+  <form method="post" action="{{ url('/projects/new') }}" class="stack-form" data-tour="project-form" data-tour-page="project-new">
     {# T96:短名欄位已移除 —— 由名稱自動產生(見 app/slugs.py)。
        使用者要建專案,第一件事不該是先想一個網址用的英文短名。 #}
     <label>

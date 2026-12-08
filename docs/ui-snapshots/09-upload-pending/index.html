@@ -26,7 +26,7 @@
 
   <div class="collapse navbar-collapse" id="topnav">
     <form class="nav-search" method="get" action="../01-home/index.html" role="search">
-      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案" data-tour="search">
     </form>
 
     <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
@@ -103,7 +103,7 @@
     </a>
 
     
-    <p class="muted side-version">upload-program v0.4.4</p>
+    <p class="muted side-version">upload-program v0.4.5</p>
   </aside>
 
 
@@ -119,7 +119,7 @@
     </ol>
   </nav>
 
-  <h1>v1.1.0</h1>
+  <h1 data-tour-page="upload">v1.1.0</h1>
   <p class="muted">
     專案:<a href="../02-project/index.html">影像處理工具組</a>
     
@@ -183,7 +183,7 @@
 
   
   
-    <form method="post" action="#" data-href="/upload/releases/eddbabb0-37a9-458e-ae4a-889f768e42ea/delete" class="release-delete">
+    <form method="post" action="#" data-href="/upload/releases/2823aeef-bf95-4acb-9692-0985736f13b5/delete" class="release-delete">
       <button type="submit" class="btn btn-danger">刪除這個版本</button>
       <span class="muted">連同已上傳的檔案一起刪除,無法復原。</span>
     </form>
@@ -194,6 +194,10 @@
 
 
 </div>
+
+
+
+<button type="button" class="tour-launch" data-tour-launch hidden>這頁怎麼用</button>
 
 
 

@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-08 18:58
-<strong>版本:</strong> v2.20</p>
+<strong>最後更新:</strong> 2026-12-08 19:06
+<strong>版本:</strong> v2.21</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1093,6 +1093,13 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>Benny 截圖:「順序改成 執行檔在最上面 程式碼最下面」;<code>queries.artifact_sort_key()</code> 一份,專案頁、版本歷史、上傳頁同順序;⚠ 日誌為事後補記(違反第二條,已明示);<strong>2 條紅→綠,全套 772</strong></td>
 </tr>
 <tr>
+<td>T181</td>
+<td>專案頁改版(依設計稿)</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny 交付 <code>upload-program-preview-project-redesign</code>;比對後只有專案頁改版(新增 <code>project-detail.css</code>);計畫書 <a href="plans/計畫_專案頁改版_依設計稿_T181.md">計畫_專案頁改版_依設計稿_T181</a>;兩欄 + 深色最新版本橫幅 + 檔案清單(SHA-256 / 固定連結收進「檔案資訊」)+ 專案管理三格收合;保留設計稿之後的 T142 / T178 / T180;🔴 掃毒徽章不收合;順手修留言「刪除」換行(<code>&lt;p&gt;</code> 包 <code>&lt;form&gt;</code>)與字面 <code>**已開通**</code>;快照新增 <code>22-project-manage</code>;<strong>4 條(3 紅→綠),全套 776,SVG 16/16,導覽 56/56</strong></td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1421,8 +1428,14 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </thead>
 <tbody>
 <tr>
+<td>v2.21</td>
+<td>2026-12-08 19:06</td>
+<td>Claude(Benny 交付專案頁設計稿)</td>
+<td><strong>T181 專案頁改版</strong>;全套 776</td>
+</tr>
+<tr>
 <td>v2.20</td>
-<td>2026-12-08 18:58</td>
+<td>2026-12-08 18:51</td>
 <td>Claude(Benny 三項新需求)</td>
 <td><strong>T177–T180</strong>:申請事項雙向寄信、作者設定程式碼下載是否需申請(🟡 migration 0014)、後台顯示寄信狀態、檔案順序執行檔優先;全套 772</td>
 </tr>

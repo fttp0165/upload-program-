@@ -25,13 +25,14 @@ const checks = [
     /<svg\b[^>]*\bcolor="rgb\(8, 116, 86\)"/.test(svg('04-project-new'))],
   ['G 內嵌圖的文字要帶字型(10 教學流程圖)', () =>
     /<svg\b[^>]*\bfont-family="/.test(svg('10-help'))],
-  ['B 多行文字框要換行(02 專案簡介在欄位的裁切框內至少兩行)', () => {
-    const fields = [...svg('02-project').matchAll(/<g clip-path="url\(#clip-[^"]*\)"[^>]*>([\s\S]*?)<\/g>/g)].map((m) => m[1]);
+  // T181 起專案頁的表單收在「專案管理」的收合裡,改驗全部展開的 22
+  ['B 多行文字框要換行(22 專案簡介在欄位的裁切框內至少兩行)', () => {
+    const fields = [...svg('22-project-manage').matchAll(/<g clip-path="url\(#clip-[^"]*\)"[^>]*>([\s\S]*?)<\/g>/g)].map((m) => m[1]);
     return fields.some((f) => texts(f).filter((t) => /批次轉檔|PNG|命令列|拖放/.test(t)).length >= 2);
   }],
-  ['B 欄位文字要裁切在欄位內(02 有 clipPath)', () => /<clipPath id="clip-/.test(svg('02-project'))],
-  ['C 下拉選單要有箭頭(02、04)', () =>
-    svg('02-project').includes('data-role="select-arrow"') && svg('04-project-new').includes('data-role="select-arrow"')],
+  ['B 欄位文字要裁切在欄位內(22 有 clipPath)', () => /<clipPath id="clip-/.test(svg('22-project-manage'))],
+  ['C 下拉選單要有箭頭(22、04)', () =>
+    svg('22-project-manage').includes('data-role="select-arrow"') && svg('04-project-new').includes('data-role="select-arrow"')],
   ['D 檔案欄位不得寫死文字,要依瀏覽器語系(08)', () =>
     !svg('08-upload').includes('選擇檔案  未選擇任何檔案')],
   // T173 改版後:頁面背景改純色,漸層在首頁橫幅(.overview-hero)上

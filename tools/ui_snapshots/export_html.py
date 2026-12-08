@@ -52,6 +52,9 @@ class Page:
     who: str
     title: str
     expect: int = 200
+    # T181:專案管理區平常收合(<details>)。給設計看的快照另出一頁全部展開,
+    # 否則收合裡的表單在 SVG 裡完全看不到。
+    open_settings: bool = False
 
 
 # 🔴 頁面清單是唯一的真相:`tests/test_ui_snapshots_manifest.py` 會掃 web.py / issues.py
@@ -79,6 +82,8 @@ PAGES: list[Page] = [
     Page("20-error-404", "(錯誤頁)", "owner", "錯誤頁(找不到)", expect=404),
     # T175:非成員看專案頁才會有「程式碼下載申請」表單(成員自動可下載程式碼)
     Page("21-project-outsider", "/projects/{slug}", "outsider", "專案頁(非成員視角)"),
+    # T181:同一頁,但「專案管理」三格全部展開(畫面上要點開才看得到)
+    Page("22-project-manage", "/projects/{slug}", "owner", "專案頁(專案管理展開)", open_settings=True),
 ]
 
 # 假身分:sub → 顯示名稱。🔴 全部是虛構的人名。
@@ -325,7 +330,10 @@ async def main() -> None:
                 _check(resp.status_code == page.expect, (page.folder, resp.status_code, resp.text[:300]))
                 folder = OUT / page.folder
                 folder.mkdir()
-                (folder / "index.html").write_text(_rewrite(resp.text, paths), encoding="utf-8")
+                html = _rewrite(resp.text, paths)
+                if page.open_settings:
+                    html = html.replace('<details class="project-setting">', '<details class="project-setting" open>')
+                (folder / "index.html").write_text(html, encoding="utf-8")
                 print(f"✅ {page.folder:<22} {paths[page.folder]}")
     finally:
         await app.state.engine.dispose()

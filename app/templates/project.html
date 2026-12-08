@@ -5,6 +5,7 @@
   🔴 版面順序刻意是「標題列 → 最新版本 → 專案資訊」:來這頁的人十之八九是要抓最新版,
      不該讓他先捲過一堆 metadata(Q8 裁示「最新版本至頂」)。
   🔴 掃毒狀態必須顯示——這是使用者按下載之前最後看到的畫面。
+  T181:版面依 Benny 交付的設計稿改版(兩欄、可收合的專案管理、檔案資訊收合)。
 #}
 {% extends "base.html" %}
 
@@ -23,57 +24,89 @@
   <p><a href="{{ url('/pending') }}">查看開通指引與你的識別碼 →</a></p>
 
 {% else %}
+  {#
+    T181:依 Benny 交付的設計稿改版(計畫書《計畫_專案頁改版_依設計稿_T181》)。
+    標題卡 → 左欄(最新版本 + 使用回饋)/ 右欄(專案管理 + 專案資訊)。
+    🔴 DOM 順序仍是「最新版本在前、專案資訊在後」(Q8 下載優先,測試釘著);
+       窄螢幕疊成單欄時,管理區排在回饋之後,所以標題卡給一個「專案管理 ↓」捷徑。
+    🔴 收合一律用原生 <details>:CSP 擋 inline script,本專案表單零 JS。
+  #}
+  <div class="project-detail-page">
   {# T61:麵包屑(Bootstrap breadcrumb)。連結一律 url()——紅線。 #}
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ url('/') }}">首頁</a></li>
+      <li class="breadcrumb-item"><a href="{{ url('/') }}">專案總覽</a></li>
       <li class="breadcrumb-item active" aria-current="page">{{ project.name }}</li>
     </ol>
   </nav>
 
-  <header class="project-header" data-tour-page="project">
-    <h1>{{ project.name }}</h1>
-    <p class="project-head">
-      <code class="project-slug">{{ project.slug }}</code>
-      {% if project.visibility.value == 'private' %}<span class="badge">私有</span>{% endif %}
-      {% for item in project.tags %}
-        <a class="tag" href="{{ tag_url(item.tag) }}">{{ item.tag }}</a>
-      {% endfor %}
-    </p>
-    {% if project.summary %}<p class="lead">{{ project.summary }}</p>{% endif %}
+  <header class="project-detail-heading card" data-tour-page="project">
+    <div class="project-detail-intro">
+      {# 圖示字取專案名稱第一個字(與首頁清單同一種識別方式),純裝飾。 #}
+      <span class="project-detail-icon" aria-hidden="true">{{ project.name[:1] }}</span>
+      <div>
+        <h1>{{ project.name }}</h1>
+        <div class="project-detail-identity">
+          <code class="project-slug">{{ project.slug }}</code>
+          {% if project.visibility.value == 'private' %}<span class="badge">私有</span>{% endif %}
+          {% for item in project.tags %}
+            <a class="tag" href="{{ tag_url(item.tag) }}">{{ item.tag }}</a>
+          {% endfor %}
+        </div>
+        {% if project.summary %}<p class="lead">{{ project.summary }}</p>{% endif %}
+      </div>
+    </div>
+    {#
+      T133:「建立新版本」只給 can_edit(= may_manage_releases,maintainer 以上)——
+      醒目的主要按鈕按下去說沒有權限,是「醒目的陷阱」。主次分明:主要 + 安靜兩種。
+    #}
+    <div class="project-detail-actions">
+      {% if can_edit %}
+        <a class="btn" href="{{ url('/projects/' ~ project.slug ~ '/releases/new') }}" data-tour="new-release"><span aria-hidden="true">＋</span> 建立新版本</a>
+      {% endif %}
+      <a class="btn btn-quiet" href="{{ url('/projects/' ~ project.slug ~ '/releases') }}" data-tour="release-history">版本歷史 <span aria-hidden="true">→</span></a>
+      {% if can_edit or can_manage %}
+        {# 🔴 不寫裸的 "#project-management":站內連結一律經 url() 帶前綴(test_web_project 守門);
+           網址與本頁相同時瀏覽器只捲動、不重新載入。 #}
+        <a class="project-manage-jump" href="{{ url('/projects/' ~ project.slug) }}#project-management">專案管理 <span aria-hidden="true">↓</span></a>
+      {% endif %}
+    </div>
   </header>
 
-  {# T61:lg 以上兩欄(左:最新版本;右:專案資訊),窄螢幕自動疊回單欄。
-     🔴 DOM 順序仍是「最新版本在前、專案資訊在後」——Q8「下載優先」的測試釘著。 #}
-  <div class="row g-0 g-lg-4">
-  <div class="col-lg-8">
-  <section class="latest" data-tour="latest">
-    <h2>最新版本</h2>
-    {% if release %}
-      <p class="release-head">
-        <span class="release-version">{{ release.version }}</span>
-        {# T146:人看的是台北時間,原始 UTC 值留在 title(沿用 T144 的規矩:
-           人看的換算過,要對照原始值的人 hover 就有)。 #}
-        <span class="muted" title="{{ release.published_at.isoformat(timespec='seconds') }}">
-          發布於 {{ release.published_at | taipei_time }}</span>
-      </p>
-      {% if release.notes %}<p class="release-notes">{{ release.notes }}</p>{% endif %}
+  <div class="project-detail-grid">
+  <div class="project-detail-main">
+  <section class="project-release-panel card" aria-labelledby="project-release-title" data-tour="latest">
+    <header class="project-release-header">
+      <h2 id="project-release-title">最新版本</h2>
+      {% if release %}
+        <div class="project-release-version">
+          <strong>{{ release.version }}</strong>
+          {# T146:人看的是台北時間,原始 UTC 值留在 title / datetime。 #}
+          <time datetime="{{ release.published_at.isoformat(timespec='seconds') }}"
+                title="{{ release.published_at.isoformat(timespec='seconds') }}">發布於 {{ release.published_at | taipei_time }}</time>
+        </div>
+        {% if release.notes %}<p>{{ release.notes }}</p>{% endif %}
+      {% else %}
+        <p>本專案尚未發布任何版本。</p>
+      {% endif %}
+    </header>
 
-      {# T142:作者的待辦入口。🔴 放在專案頁而不是管理總覽 ——
-         這是**作者**的待辦不是管理員的,混進去會讓管理員以為該他處理。
-         而平台沒有 email 也沒有推播,所以它必須出現在作者一定會看到的地方。 #}
+    <div class="project-release-body">
+    {% if release %}
+      {# T142:作者的待辦入口。🔴 放在專案頁而不是管理總覽 —— 這是**作者**的待辦。
+         (T177 起也會寄信,但寄信可能沒開,畫面上的入口不能拿掉。) #}
       {% if access_pending %}
-        <p class="notice notice-warn">
-          有 <strong>{{ access_pending }}</strong> 筆程式碼下載申請等你處理 ——
-          <a href="{{ url('/projects/' ~ project.slug ~ '/access') }}">前往處理 →</a>
-        </p>
+        <div class="project-review-notice">
+          <span><strong>{{ access_pending }} 筆</strong>程式碼下載申請待處理</span>
+          <a href="{{ url('/projects/' ~ project.slug ~ '/access') }}">查看申請 <span aria-hidden="true">→</span></a>
+        </div>
       {% elif can_manage %}
-        <p class="muted">
+        <p class="muted small">
           <a href="{{ url('/projects/' ~ project.slug ~ '/access') }}">程式碼下載申請</a>
         </p>
       {% endif %}
 
-      {# 申請人視角:不能下載程式碼時,這裡是唯一的路。 #}
+      {# 申請人視角:不能下載程式碼時,這裡是唯一的路(T142:擋的同時要給路)。 #}
       {% if not may_download_source %}
         {% if my_access and my_access.status.value == 'pending' %}
           <p class="notice" data-tour="access-request">你的程式碼下載申請已送出,等待作者處理。</p>
@@ -100,43 +133,48 @@
       {% endif %}
 
       {% if artifacts %}
-        <ul class="artifact-list">
+        <h3>版本檔案 <span class="muted">{{ artifacts | length }} 個檔案</span></h3>
+        {# T180:順序由 ready_artifacts() 決定(執行檔 → 說明 → 程式碼),模板不另排。 #}
+        <ul class="project-files" role="list">
           {% for artifact in artifacts %}
-            <li class="artifact">
-              <div class="artifact-head">
-                {# T142:程式碼(source)需作者同意。
-                   🔴 **擋的同時要給路**:不能下載時不是把按鈕拿掉,而是換成
-                   「申請下載」—— 一個只說「不行」而不說「怎麼才可以」的畫面,
-                   使用者的下一步是去問人,而那正是這個功能想省下來的事。
-                   ⚠ 這裡只是體驗;伺服器端仍會擋(`_download_response`)。 #}
+            <li class="project-file">
+              <div class="project-file-main">
+                <span class="project-file-icon" aria-hidden="true">{{ {'source': '</>', 'binary': '▸', 'doc': '▤'}[artifact.kind.value] }}</span>
+                <div class="project-file-text">
+                  <h4>{{ artifact.filename }}</h4>
+                  <p class="project-file-meta">
+                    <span>{{ artifact.kind | kind_label }} · <span title="{{ artifact.size_bytes }} bytes">{{ artifact.size_bytes | human_bytes }}</span> · {{ artifact.download_count }} 次下載</span>
+                    {# 🔴 掃毒狀態放在第一眼看得到的地方,不收進「檔案資訊」——
+                       這是使用者按下載之前最後看到的畫面。 #}
+                    {% if artifact.scan_status.value == 'not_scanned' %}
+                      <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                    {% else %}
+                      <span class="badge">{{ artifact.scan_status.value }}</span>
+                    {% endif %}
+                  </p>
+                </div>
+                {# T142:程式碼需作者同意時,下載鈕換成說明(伺服器端仍會擋)。 #}
                 {% if locked_kind(artifact.kind) and not may_download_source %}
                   <span class="badge badge-warn">需作者同意</span>
-                  <span class="muted">{{ artifact.filename }}</span>
                 {% else %}
-                  <a class="btn" href="{{ download_url(artifact) }}" data-tour="download">下載 {{ artifact.filename }}</a>
+                  <a class="btn btn-quiet project-file-download" href="{{ download_url(artifact) }}"
+                     data-tour="download" aria-label="下載 {{ artifact.filename }}"><span aria-hidden="true">↓</span> 下載</a>
                 {% endif %}
-                <span class="muted">{{ artifact.kind | kind_label }} · <span title="{{ artifact.size_bytes }} bytes">{{ artifact.size_bytes | human_bytes }}</span> · {{ artifact.download_count }} 次下載</span>
               </div>
-              <dl class="artifact-meta">
-                {# T144:🔴 **不截短** —— 校驗用的值截了就沒用。改成點一下全選
-                   (`user-select: all`),不必用滑鼠拖 64 個字。 #}
-                <dt>SHA-256</dt><dd><code class="hash" data-tour="hash">{{ artifact.sha256 }}</code></dd>
-                <dt>掃毒狀態</dt>
-                <dd>
-                  {% if artifact.scan_status.value == 'not_scanned' %}
-                    <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
-                    <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
-                  {% else %}
-                    {{ artifact.scan_status.value }}
-                  {% endif %}
-                </dd>
-                {# T144:固定連結的存在意義是**貼進文件**,而原本它是純文字、
-                   又只有路徑沒有 host —— 貼出去不能點,也看不出是哪一台機器。
-                   改成絕對網址 + 可點 + `user-select: all`(點一下全選)。 #}
-                <dt>固定連結</dt>
-                <dd><a class="permalink" href="{{ absolute(latest_url(artifact.filename)) }}"
-                       >{{ absolute(latest_url(artifact.filename)) }}</a></dd>
-              </dl>
+              <details class="project-file-details" data-tour="hash">
+                <summary>檔案資訊</summary>
+                <dl class="artifact-meta">
+                  {# T144:🔴 **不截短** —— 校驗用的值截了就沒用;點一下全選。 #}
+                  <dt>SHA-256</dt><dd><code class="hash">{{ artifact.sha256 }}</code></dd>
+                  {# T144:固定連結是要**貼進文件**的,所以是絕對網址、可點、點一下全選。 #}
+                  <dt>固定連結</dt>
+                  <dd><a class="permalink" href="{{ absolute(latest_url(artifact.filename)) }}"
+                         >{{ absolute(latest_url(artifact.filename)) }}</a></dd>
+                </dl>
+                {% if artifact.scan_status.value == 'not_scanned' %}
+                  <p class="muted small">尚未接上掃毒;請以 SHA-256 校驗檔案來源。</p>
+                {% endif %}
+              </details>
             </li>
           {% endfor %}
         </ul>
@@ -144,213 +182,33 @@
         <p class="notice">這一版沒有檔案。</p>
       {% endif %}
     {% else %}
-      <p class="notice">本專案尚未發布任何版本。</p>
+      <p class="muted">發布第一個版本後,檔案會出現在這裡。</p>
     {% endif %}
+    </div>
   </section>
 
-  {#
-    T133:這一頁唯一「往下走」的動作,改成看得出是動作的按鈕。
-
-    🔴 **同時修掉一個被放大的缺陷**:這一段原本沒有任何權限判斷,viewer 也看得到
-    「建立新版本」,點進去會 403(`may_manage_releases` 要 maintainer 以上)。
-    不明顯的時候代價很小;**做成醒目的主要按鈕之後,它就從「不明顯的連結」變成
-    「醒目的陷阱」** —— 版面上最搶眼的東西,按下去告訴你沒有權限。
-    `can_edit` 與 `may_manage_releases` 是同一條界線,不另立旗標。
-
-    ⚠ 主次分明而不是兩個一樣重:兩個等重的按鈕會讓人停下來讀字才知道該按哪個。
-  #}
-  <p class="action-row">
-    {% if can_edit %}
-      <a class="btn" href="{{ url('/projects/' ~ project.slug ~ '/releases/new') }}" data-tour="new-release">建立新版本</a>
-    {% endif %}
-    <a class="btn btn-quiet" href="{{ url('/projects/' ~ project.slug ~ '/releases') }}" data-tour="release-history">查看版本歷史 →</a>
-  </p>
-  </div>
-
-  <div class="col-lg-4">
-  {#
-    T101:編輯標題與簡介(maintainer 以上)。
-    🔴 **沒有短名欄位**:slug 在網址裡而平台沒有轉址,改它會讓別人貼出去的連結死掉。
-    🔴 **沒有可見性欄位**:那是 owner 的職權(T100 的區塊),兩件事的權限不同。
-  #}
-  {% if can_edit %}
-  <section class="project-info">
-    <h2>編輯專案</h2>
-    {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
-    <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/edit') }}" class="stack-form">
-      <label>
-        <span>標題</span>
-        <input type="text" name="name" value="{{ project.name }}" required maxlength="128">
-      </label>
-      <label>
-        <span>內容(簡介)</span>
-        <textarea name="summary" rows="4" maxlength="2000">{{ project.summary }}</textarea>
-      </label>
-      <div class="form-actions">
-        <button type="submit" class="btn btn-sm">儲存</button>
-      </div>
-    </form>
-    <p class="muted small">短名 <code>{{ project.slug }}</code> 不可更改(它在網址裡,改了會讓已經分享出去的連結失效)。</p>
-  </section>
-  {% endif %}
-
-  {#
-    T100:查看權限(只有擁有者 / 平台管理員看得到這一段)。
-    🔴 純 HTML,沒有 JS:搜尋是一個 **GET 表單**回本頁(`?member_q=`),
-       候選清單每筆兩個 POST 按鈕。CSP `default-src 'self'` 擋 inline script,
-       而本專案的表單一律零 JS(T44 的決定)。
-    🔴 這一段**不顯示任何 email**(契約 §4.2a L1b 第 14 條)。
-  #}
-  {% if can_manage %}
-  <section class="project-info">
-    <h2>查看權限</h2>
-
-    <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/visibility') }}" class="inline-form">
-      <label>
-        <span>誰看得到這個專案</span>
-        <select name="visibility">
-          <option value="internal" {% if project.visibility.value == 'internal' %}selected{% endif %}>
-            internal —— 所有已開通同仁可看
-          </option>
-          <option value="private" {% if project.visibility.value == 'private' %}selected{% endif %}>
-            private —— 僅下列成員可看
-          </option>
-        </select>
-      </label>
-      <button type="submit" class="btn btn-sm">儲存</button>
-    </form>
-    <p class="muted small">平台管理員一律看得到所有專案(稽核與維運需要)。</p>
-
-    {# T178:程式碼下載要不要申請。🔴 與可見性分開兩張表單:兩件事一起送,
-       改其中一個就得重新確認另一個,而手滑改錯可見性的代價高得多。 #}
-    <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/source-access') }}" class="inline-form">
-      <label>
-        <span>程式碼下載</span>
-        <select name="requires_approval">
-          <option value="1" {% if project.source_requires_approval %}selected{% endif %}>
-            需要申請 —— 非成員要你核准才能下載
-          </option>
-          <option value="0" {% if not project.source_requires_approval %}selected{% endif %}>
-            不需申請 —— 看得到專案的人都能直接下載
-          </option>
-        </select>
-      </label>
-      <button type="submit" class="btn btn-sm">儲存</button>
-    </form>
-    <p class="muted small">只影響程式碼;執行檔與說明一律可直接下載。私人專案仍只有成員看得到。</p>
-
-    <h3 class="member-title">成員</h3>
-    <ul class="member-list">
-      {% for m in members %}
-        <li>
-          <span class="member-name" title="{{ m.sub }}">
-            {{ m.display_name or (m.sub[:8] ~ '…') }}
-          </span>
-          <span class="badge">{{ m.role.value }}</span>
-          {% if not m.is_owner %}
-            <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/members/' ~ m.user_id ~ '/remove') }}">
-              <button type="submit" class="btn-link">移除</button>
-            </form>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-
-    <h3 class="member-title">加入成員</h3>
-    <form method="get" action="{{ url('/projects/' ~ project.slug) }}" class="inline-form">
-      <label>
-        <span>搜尋名字</span>
-        <input type="search" name="member_q" value="{{ member_q or '' }}" maxlength="64"
-               placeholder="輸入姓名片段">
-      </label>
-      <button type="submit" class="btn btn-sm">搜尋</button>
-    </form>
-
-    {% if member_q and member_q.strip() %}
-      {% if candidates %}
-        <ul class="member-list">
-          {% for c in candidates %}
-            <li>
-              <span class="member-name" title="{{ c.sub }}">
-                {{ c.display_name or (c.sub[:8] ~ '…') }}
-              </span>
-              <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/members') }}">
-                <input type="hidden" name="user_id" value="{{ c.user_id }}">
-                <button type="submit" name="role" value="viewer" class="btn-link">加為可看</button>
-                <button type="submit" name="role" value="maintainer" class="btn-link">加為可發布</button>
-              </form>
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="muted small">找不到符合的已開通帳號(對方需先登入過一次)。</p>
-      {% endif %}
-    {% else %}
-      <p class="muted small">最多顯示 5 筆;只找得到**已開通**的帳號。</p>
-    {% endif %}
-  </section>
-  {% endif %}
-
-  <section class="project-info">
-    <h2>專案資訊</h2>
-    <dl class="info-grid">
-      {# T118:擁有者排在最前面——要下載一支執行檔的人,先想知道的是「這誰放的」。
-         T144:移除「顯示名稱待平台核准」那句話 —— 契約 v3.4(2026-08-31)**已核准**,
-         T132 起這裡顯示的就是真名。🔴 **那句話從核准那天起就是錯的,而它還掛著一週** ——
-         過時的說明比沒有說明更糟,它讓人以為功能還沒做。
-         `owner_label` 沒有名字時退回 `sub` 前 8 碼(契約第 6 項要求),故不再另寫註腳。 #}
-      <dt>擁有者</dt>
-      <dd><strong>{{ owner_label }}</strong></dd>
-      <dt>容量</dt>
-      <dd>
-        <span title="{{ project.total_bytes }} / {{ quota_bytes }} bytes">
-          {{ project.total_bytes | human_bytes }} / {{ quota_bytes | human_bytes }}</span>
-        <span class="muted">({{ project.quota_tier.value }} 級距)</span>
-        {# 動態寬度只有原生元素做得到——CSP 禁 inline style。
-           T144:逼近上限時轉 amber。🔴 門檻用的是**管理總覽的同一個數字**
-           (`QUOTA_WARN_RATIO` = 80%)—— 兩邊各寫一個門檻,遲早會出現
-           「總覽說要注意了,而專案頁還是綠的」。 #}
-        <progress class="{{ 'quota-warn' if quota_bytes and project.total_bytes >= quota_bytes * 0.8 else '' }}"
-                  value="{{ project.total_bytes }}" max="{{ quota_bytes }}"></progress>
-      </dd>
-      {# T146:畫面顯示台北時間,原始 UTC 值留在 title。 #}
-      <dt>建立時間</dt>
-      <dd title="{{ project.created_at.isoformat(timespec='seconds') }}">{{ project.created_at | taipei_time }}</dd>
-      <dt>最後更新</dt>
-      <dd title="{{ project.updated_at.isoformat(timespec='seconds') }}">{{ project.updated_at | taipei_time }}</dd>
-    </dl>
-  </section>
-  </div>
-  </div>
-
-  {# T124 專案留言板:使用者對這支程式的回饋。
-     🔴 與問題回報是相反方向的東西——回報只有本人與管理員看得到,
-     留言就是要給同專案的人看的。可見性跟著專案走,由路由的
-     require_project_read() 決定,這裡不再自己判一次。
-     🔴 內容一律走 render()(markdown_lite,輸入在轉譯器裡已全數逸出),
-     `|safe` 的禁令維持不變。 #}
-  <section class="comments">
-    <h2>使用回饋</h2>
+  {# T124 專案留言板。🔴 內容一律走 render()(markdown_lite,已全數逸出),禁 |safe。
+     🔴 只有留言者本人與平台管理員能刪,**專案擁有者不行**(否則只剩好話)。 #}
+  <section class="project-feedback card" aria-labelledby="project-feedback-title">
+    <h2 id="project-feedback-title">使用回饋</h2>
 
     {% if comments %}
       <ul class="comment-list">
         {% for comment in comments %}
           <li class="comment">
-            <p class="comment-head">
-              {# 顯示識別碼不是名字——契約 §4.2a L1(與專案資訊的擁有者同一個處境)。 #}
+            {# T181 修:原本是 <p>,而 <p> 裡不能放 <form> —— 瀏覽器解析時會提前關掉 <p>,
+               「刪除」因此掉到下一行、脫離標頭的排版。改成 <div>(設計稿同此)。 #}
+            <div class="comment-head">
               <strong>{{ comment_label(comment) }}</strong>
               <span class="muted" title="{{ comment.created_at.isoformat(timespec='seconds') }}">
                 {{ comment.created_at | taipei_time }}</span>
-              {# 🔴 只有留言者本人與平台管理員看得到刪除鈕。**專案擁有者沒有**——
-                 擁有者若能刪掉別人的評語,這裡就只會剩下好話,而一個只留得住
-                 讚美的回饋區比沒有回饋區更糟。伺服器端同樣擋(表單可以偽造)。 #}
               {% if may_delete_comment(comment) %}
                 <form method="post"
                       action="{{ url('/projects/' ~ project.slug ~ '/comments/' ~ comment.id ~ '/delete') }}">
                   <button class="btn-plain" type="submit">刪除</button>
                 </form>
               {% endif %}
-            </p>
+            </div>
             <div class="comment-body">{{ render(comment.body_markdown) }}</div>
           </li>
         {% endfor %}
@@ -362,10 +220,175 @@
     <form class="stack-form" method="post" action="{{ url('/projects/' ~ project.slug ~ '/comments') }}">
       <label for="comment-body">留一則回饋</label>
       <textarea id="comment-body" name="body_markdown" rows="3" required maxlength="5000"
-                placeholder="好用嗎?哪裡卡住?在什麼環境下測的?"></textarea>
+                placeholder="分享使用經驗,或描述遇到的問題和測試環境。"></textarea>
       <button class="btn" type="submit">送出</button>
     </form>
   </section>
+  </div>
+
+  <aside class="project-detail-side" aria-label="專案管理與資訊">
+  {#
+    專案管理:三格各自收合。權限不變 ——
+    編輯 = can_edit(maintainer 以上,T101);權限與成員、程式碼下載 = can_manage(owner,T100 / T178)。
+    🔴 有錯誤訊息或剛搜尋過成員時**自動展開**:收著的話結果藏在摺疊裡,使用者會以為按了沒反應。
+    🔴 這一區**不顯示任何 email**(契約 §4.2a L1b 第 14 條)。
+  #}
+  {% if can_edit or can_manage %}
+  <section class="project-management card" id="project-management" aria-labelledby="project-management-title">
+    <h2 id="project-management-title">專案管理</h2>
+
+    {% if can_edit %}
+    <details class="project-setting"{% if error %} open{% endif %}>
+      <summary><span><strong>編輯專案</strong><small>標題與簡介</small></span></summary>
+      <div class="project-setting-body">
+        {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
+        {# 🔴 沒有短名欄位:slug 在網址裡而平台沒有轉址,改了會讓分享出去的連結死掉。 #}
+        <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/edit') }}" class="stack-form">
+          <label>
+            <span>標題</span>
+            <input type="text" name="name" value="{{ project.name }}" required maxlength="128">
+          </label>
+          <label>
+            <span>內容(簡介)</span>
+            <textarea name="summary" rows="4" maxlength="2000">{{ project.summary }}</textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-sm">儲存</button>
+          </div>
+        </form>
+        <p class="muted small">短名 <code>{{ project.slug }}</code> 不可更改(它在網址裡,改了會讓已經分享出去的連結失效)。</p>
+      </div>
+    </details>
+    {% endif %}
+
+    {% if can_manage %}
+    {% set searching = member_q and member_q.strip() %}
+    <details class="project-setting"{% if searching %} open{% endif %}>
+      <summary><span><strong>查看權限與成員</strong><small>{{ '僅專案成員可見' if project.visibility.value == 'private' else '已開通同仁可見' }}</small></span></summary>
+      <div class="project-setting-body">
+        <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/visibility') }}" class="inline-form">
+          <label>
+            <span>誰看得到這個專案</span>
+            <select name="visibility">
+              <option value="internal" {% if project.visibility.value == 'internal' %}selected{% endif %}>
+                internal —— 所有已開通同仁可看
+              </option>
+              <option value="private" {% if project.visibility.value == 'private' %}selected{% endif %}>
+                private —— 僅下列成員可看
+              </option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-sm">儲存</button>
+        </form>
+        <p class="muted small">平台管理員一律看得到所有專案(稽核與維運需要)。</p>
+
+        <h3 class="member-title">成員</h3>
+        <ul class="member-list">
+          {% for m in members %}
+            <li>
+              <span class="member-name" title="{{ m.sub }}">
+                {{ m.display_name or (m.sub[:8] ~ '…') }}
+              </span>
+              <span class="badge">{{ m.role.value }}</span>
+              {% if not m.is_owner %}
+                <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/members/' ~ m.user_id ~ '/remove') }}">
+                  <button type="submit" class="btn-link">移除</button>
+                </form>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {# 搜尋是 GET 表單回本頁(?member_q=),候選每筆兩個 POST 按鈕;零 JS。 #}
+        <h3 class="member-title">加入成員</h3>
+        <form method="get" action="{{ url('/projects/' ~ project.slug) }}" class="inline-form">
+          <label>
+            <span>搜尋名字</span>
+            <input type="search" name="member_q" value="{{ member_q or '' }}" maxlength="64"
+                   placeholder="輸入姓名片段">
+          </label>
+          <button type="submit" class="btn btn-sm">搜尋</button>
+        </form>
+
+        {% if searching %}
+          {% if candidates %}
+            <ul class="member-list">
+              {% for c in candidates %}
+                <li>
+                  <span class="member-name" title="{{ c.sub }}">
+                    {{ c.display_name or (c.sub[:8] ~ '…') }}
+                  </span>
+                  <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/members') }}">
+                    <input type="hidden" name="user_id" value="{{ c.user_id }}">
+                    <button type="submit" name="role" value="viewer" class="btn-link">加為可看</button>
+                    <button type="submit" name="role" value="maintainer" class="btn-link">加為可發布</button>
+                  </form>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted small">找不到符合的已開通帳號(對方需先登入過一次)。</p>
+          {% endif %}
+        {% else %}
+          {# T181 修:原本寫 **已開通** —— 模板不是 Markdown,星號會原樣顯示。 #}
+          <p class="muted small">最多顯示 5 筆;只找得到<strong>已開通</strong>的帳號。</p>
+        {% endif %}
+      </div>
+    </details>
+
+    {# T178:程式碼下載要不要申請。🔴 與可見性分開兩張表單:手滑改錯可見性的代價高得多。 #}
+    <details class="project-setting">
+      <summary><span><strong>程式碼下載</strong><small>{{ '需要申請' if project.source_requires_approval else '不需申請' }}</small></span></summary>
+      <div class="project-setting-body">
+        <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/source-access') }}" class="inline-form">
+          <label>
+            <span>非成員下載程式碼</span>
+            <select name="requires_approval">
+              <option value="1" {% if project.source_requires_approval %}selected{% endif %}>
+                需要申請 —— 非成員要你核准才能下載
+              </option>
+              <option value="0" {% if not project.source_requires_approval %}selected{% endif %}>
+                不需申請 —— 看得到專案的人都能直接下載
+              </option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-sm">儲存</button>
+        </form>
+        <p class="muted small">只影響程式碼;執行檔與說明一律可直接下載。私人專案仍只有成員看得到。</p>
+      </div>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section class="project-facts card" aria-labelledby="project-facts-title">
+    <h2 id="project-facts-title">專案資訊</h2>
+    <dl class="info-grid">
+      {# T118:擁有者排最前面——要下載執行檔的人,先想知道的是「這誰放的」。
+         `owner_label` 沒有名字時退回 sub 前 8 碼(契約第 6 項)。 #}
+      <dt>擁有者</dt>
+      <dd><strong>{{ owner_label }}</strong></dd>
+      <dt>容量</dt>
+      <dd>
+        <span title="{{ project.total_bytes }} / {{ quota_bytes }} bytes">
+          {{ project.total_bytes | human_bytes }} / {{ quota_bytes | human_bytes }}</span>
+        <span class="muted">({{ project.quota_tier.value }} 級距)</span>
+        {# 動態寬度只有原生元素做得到——CSP 禁 inline style。
+           T144:門檻與管理總覽同一個數字(QUOTA_WARN_RATIO = 80%)。 #}
+        <progress class="{{ 'quota-warn' if quota_bytes and project.total_bytes >= quota_bytes * 0.8 else '' }}"
+                  aria-label="專案儲存空間使用量"
+                  value="{{ project.total_bytes }}" max="{{ quota_bytes }}"></progress>
+      </dd>
+      {# T146:畫面顯示台北時間,原始 UTC 值留在 title。 #}
+      <dt>建立時間</dt>
+      <dd title="{{ project.created_at.isoformat(timespec='seconds') }}">{{ project.created_at | taipei_time }}</dd>
+      <dt>最後更新</dt>
+      <dd title="{{ project.updated_at.isoformat(timespec='seconds') }}">{{ project.updated_at | taipei_time }}</dd>
+    </dl>
+  </section>
+  </aside>
+  </div>
+  </div>
 {% endif %}
 
 {% endblock %}

@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-08 13:50
-<strong>版本:</strong> v2.7</p>
+<strong>最後更新:</strong> 2026-12-08 15:05
+<strong>版本:</strong> v2.8</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -64,9 +64,9 @@ summary { cursor:pointer; color:#12228f; }
 </blockquote>
 <hr />
 <h2>1. 一句話</h2>
-<p><strong><code>v0.4.3</code>(T146 台北時間、T147 刪除修正、🔴 T148 網頁送審)準備發布。
-VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>v0.4.2</code> 發了 Release 但沒有換上去,
-所以這次換版使用者會一次看到 v0.4.2 + v0.4.3 兩版的內容。🟢 中間沒有 migration。</strong></p>
+<p><strong><code>v0.4.4</code>(T161 網頁刪除版本與草稿)準備發布;<code>v0.4.3</code> 已於 12-08 發 Release。
+⚠ VM 最後一次實測是 <code>v0.4.1</code>(12-08 11:22)—— v0.4.3 的換版</strong>未經實測<strong>,換版前先量。
+🟢 自 v0.4.1 起沒有 migration,不論 VM 在哪一版都不需跑 alembic。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -83,15 +83,15 @@ VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>
 </tr>
 <tr>
 <td>最後發布的 tag</td>
-<td><strong>v0.4.2</strong>(2026-09-09 16:08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
+<td><strong>v0.4.3</strong>(2026-12-08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
 </tr>
 <tr>
 <td>VM 實測</td>
-<td><strong>v0.4.1</strong>(2026-12-08 11:22,Benny 貼的 <code>docker compose ps</code> image tag)。⚠ <code>v0.4.2</code> 已發 Release 但<strong>沒有換上 VM</strong></td>
+<td><strong>v0.4.1</strong>(2026-12-08 11:22,<code>docker compose ps</code> image tag)。⚠ v0.4.3 換版指令已給出,<strong>是否已換上未經實測</strong>;v0.4.2 未曾換上</td>
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.3</strong>(T146–T148;🟢 自 v0.4.1 起無 migration、無新 <code>.env</code> 變數)</td>
+<td><strong>v0.4.4</strong>(T161;🟢 無 migration、無新 <code>.env</code> 變數;⚠ 刪除 API 行為變更,見 §3)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -121,12 +121,12 @@ VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>
 <thead>
 <tr>
 <th>量到的值</th>
-<th>升到 <code>v0.4.3</code> 需要</th>
+<th>升到 <code>v0.4.4</code> 需要</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>0.4.1 或 0.4.2</strong></td>
+<td><strong>0.4.1 / 0.4.2 / 0.4.3</strong></td>
 <td>🟢 只要 pull + up + reload,<strong>不必跑 alembic</strong></td>
 </tr>
 <tr>
@@ -143,7 +143,26 @@ VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.3:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.4:這一版有什麼(<strong>待發</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>內容</th>
+<th>資料影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T161</strong></td>
+<td><strong>網頁刪除版本與草稿</strong>,權限依狀態分級:草稿 maintainer 以上;待審 owner / 管理員;已發布 owner / 管理員且須<strong>輸入版本號</strong>。入口在版本歷史頁(每版展開最下方)與上傳頁</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ <strong>API 行為變更</strong>:①刪已發布版本的 <code>DELETE /v1/releases/{id}</code> 須帶 <code>confirm_version</code>(否則 422);
+②maintainer 可以刪草稿(原本只有 owner)。</p>
+<h2>3a. v0.4.3:上一版有什麼(<strong>已發布 2026-12-08</strong>,VM 換版未經實測)</h2>
 <table>
 <thead>
 <tr>
@@ -173,7 +192,7 @@ VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>
 <p>⚠ <strong>T148 會改變使用者看到的行為</strong>:換版後網頁按「送審」不再立刻上架,要等管理員核准
 (管理總覽「待審核的版本」)。這是 v0.3.0 起就該有的行為。
 過去經網頁繞過審核上架的 10 個版本已列清單交 Benny 逐一檢視(2026-12-08,T148 日誌)。</p>
-<h2>3a. v0.4.2:上一版有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
+<h2>3b. v0.4.2:有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -203,7 +222,7 @@ VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>
 <strong>早於它</strong>,所以線上到現在看到的仍然是 <code>195245216 bytes</code> 和 <code>source</code>。
 七項全部是使用者看得到的東西,而它們在 repo 裡躺了一天。</p>
 <hr />
-<h2>3b. v0.4.1:線上這一版有什麼(<strong>已發布 2026-09-08 10:26,VM 現行</strong>)</h2>
+<h2>3c. v0.4.1:VM 最後實測的版本(<strong>已發布 2026-09-08 10:26</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -242,7 +261,7 @@ VM 實際跑的是 <code>v0.4.1</code>(2026-12-08 實測 image tag)—— <code>
 管理員的決定,退版前先跑 migration 檔頭寫的 SELECT)。</p>
 <p>⚠ VM 的 <code>.env</code> 目前是 <code>MAX_ARTIFACT_BYTES=524288000</code>(500 MB),與程式預設一致。</p>
 <hr />
-<h2>3c. v0.3.1 有什麼</h2>
+<h2>3d. v0.3.1 有什麼</h2>
 <table>
 <thead>
 <tr>
@@ -504,6 +523,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.8</td>
+<td>2026-12-08 15:05</td>
+<td>Claude(T171 發版 v0.4.4)</td>
+<td>§1 / §2 / §3 回寫:下一版 <strong>v0.4.4</strong>(T161 刪除版本與草稿);最後發布的 tag 改 v0.4.3;VM 實測仍為 v0.4.1,<strong>v0.4.3 換版未經實測</strong>(不寫成已換上);升級判斷表涵蓋 0.4.3;記下刪除 API 的兩項行為變更;原 §3–§3c 依序降為 §3a–§3d</td>
+</tr>
 <tr>
 <td>v2.7</td>
 <td>2026-12-08 13:50</td>

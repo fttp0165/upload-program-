@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>施工計畫書:上傳檔案與版本說明優化(T148–T152,v1.2 擴充至 T170)</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-12-08 03:20
-<strong>最後更新:</strong> 2026-12-08 15:00
-<strong>版本:</strong> v1.3
+<strong>最後更新:</strong> 2026-12-08 15:05
+<strong>版本:</strong> v1.4
 <strong>對應任務:</strong> T148–T152、T154–T170(T153 為 v0.4.3 發版前置,不在本計畫內)</p>
 <blockquote>
 <p>檔名保留 <code>T148-T152</code>:v1.1 起已被任務表、開發日誌與 <code>tools/render_docs.py</code> 引用,
@@ -113,7 +113,7 @@ summary { cursor:pointer; color:#12228f; }
 <tbody>
 <tr>
 <td><strong>Q4</strong></td>
-<td>T154(第二條審核繞過)、T156、T157、T169 要不要先發安全修補版 <strong>v0.4.4</strong>,不等 v0.5.0?</td>
+<td>T154(第二條審核繞過)、T156、T157、T169 要不要先發安全修補版 <strong>v0.4.5</strong>(原寫 v0.4.4,已由 T161 使用),不等 v0.5.0?</td>
 <td><strong>要</strong>。性質與 T148 相同:既有漏洞,不是新功能</td>
 </tr>
 <tr>
@@ -834,8 +834,13 @@ T164 整理上傳頁時順手讀參數即可。</p>
 </tr>
 <tr>
 <td><strong>v0.4.4</strong></td>
+<td>T161(網頁刪除版本與草稿)</td>
+<td>Benny 12-08 指定先發</td>
+</tr>
+<tr>
+<td><strong>v0.4.5</strong></td>
 <td>T154、T156、T157、T169(若重驗成立)、T151 的「待審中禁止改說明」</td>
-<td>安全修補(依 Q4)</td>
+<td>安全修補(依 Q4;原預留 v0.4.4,順延)</td>
 </tr>
 <tr>
 <td><strong>v0.5.0</strong></td>
@@ -846,11 +851,6 @@ T164 整理上傳頁時順手讀參數即可。</p>
 <td><strong>v0.6.0</strong></td>
 <td>T166、T167、T168</td>
 <td>簡化發版流程(沿用 + 單頁 + 更新)</td>
-</tr>
-<tr>
-<td>✅ 已完成(待發版)</td>
-<td>T161</td>
-<td>Benny 12-08 直接要求「新增刪除版本與草稿」</td>
 </tr>
 <tr>
 <td>之後</td>
@@ -871,6 +871,12 @@ T164 整理上傳頁時順手讀參數即可。</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v1.4</td>
+<td>2026-12-08 15:05</td>
+<td>Claude(Benny:「合併 發 v0.4.4」)</td>
+<td>v0.4.4 改由 T161 使用;安全修補順延為 <strong>v0.4.5</strong>(§6、Q4 同步)</td>
+</tr>
 <tr>
 <td>v1.3</td>
 <td>2026-12-08 15:00</td>

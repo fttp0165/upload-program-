@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-08 15:05
-<strong>版本:</strong> v2.8</p>
+<strong>最後更新:</strong> 2026-12-08 15:27
+<strong>版本:</strong> v2.9</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -64,9 +64,8 @@ summary { cursor:pointer; color:#12228f; }
 </blockquote>
 <hr />
 <h2>1. 一句話</h2>
-<p><strong><code>v0.4.4</code>(T161 網頁刪除版本與草稿)準備發布;<code>v0.4.3</code> 已於 12-08 發 Release。
-⚠ VM 最後一次實測是 <code>v0.4.1</code>(12-08 11:22)—— v0.4.3 的換版</strong>未經實測<strong>,換版前先量。
-🟢 自 v0.4.1 起沒有 migration,不論 VM 在哪一版都不需跑 alembic。</strong></p>
+<p><strong>線上是 <code>v0.4.4</code>(2026-12-08 15:24 換版,容器實測 <code>running 0.4.4</code>)。
+下一版是安全修補 <code>v0.4.5</code>(T154 第二條審核繞過等),待 Benny 裁示 Q4 後動工。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -83,15 +82,15 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>最後發布的 tag</td>
-<td><strong>v0.4.3</strong>(2026-12-08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
+<td><strong>v0.4.4</strong>(2026-12-08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
 </tr>
 <tr>
 <td>VM 實測</td>
-<td><strong>v0.4.1</strong>(2026-12-08 11:22,<code>docker compose ps</code> image tag)。⚠ v0.4.3 換版指令已給出,<strong>是否已換上未經實測</strong>;v0.4.2 未曾換上</td>
+<td><strong>v0.4.4</strong>(2026-12-08 15:24,<code>docker exec … APP_VERSION</code> → <code>running 0.4.4</code>)。換版前 compose 為 v0.4.3(即 v0.4.3 已於此前換上)</td>
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.4</strong>(T161;🟢 無 migration、無新 <code>.env</code> 變數;⚠ 刪除 API 行為變更,見 §3)</td>
+<td><strong>v0.4.5</strong>(安全修補:T154、T156、T157、T169;待 Q4 裁示,尚未動工)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -143,7 +142,7 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.4:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.4:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -162,7 +161,7 @@ summary { cursor:pointer; color:#12228f; }
 </table>
 <p>⚠ <strong>API 行為變更</strong>:①刪已發布版本的 <code>DELETE /v1/releases/{id}</code> 須帶 <code>confirm_version</code>(否則 422);
 ②maintainer 可以刪草稿(原本只有 owner)。</p>
-<h2>3a. v0.4.3:上一版有什麼(<strong>已發布 2026-12-08</strong>,VM 換版未經實測)</h2>
+<h2>3a. v0.4.3:上一版有什麼(<strong>已發布 2026-12-08</strong>,已換上 VM)</h2>
 <table>
 <thead>
 <tr>
@@ -523,6 +522,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.9</td>
+<td>2026-12-08 15:27</td>
+<td>Claude(Benny 貼 VM 換版輸出)</td>
+<td><strong>VM 實測改為 v0.4.4</strong>(15:24,<code>running 0.4.4</code>);換版前 compose 為 v0.4.3,補記 v0.4.3 已換上。§1 / §2 / §3 標題回寫;下一版改為 v0.4.5(安全修補,待 Q4)</td>
+</tr>
 <tr>
 <td>v2.8</td>
 <td>2026-12-08 15:05</td>

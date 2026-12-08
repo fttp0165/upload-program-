@@ -39,7 +39,6 @@ const checks = [
     /<text\b[^>]*fill="url\(#grad-[^"]*"[^>]*>404/.test(svg('20-error-404'))],
   ['A 行內元素之間的空白要保留(03「 · 0 次下載」)', () =>
     texts(svg('03-project-viewer')).some((t) => t.startsWith(' · ') && t.includes('次下載'))],
-  ['J 漢堡鈕不得用字元輸出(字型依賴)', () => !svg('01-home', 'page-mobile').includes('☰')],
   ['K 透明度要整組套用,不是每個圖形各自套(08 停用的送審鈕)', () =>
     /<g opacity="0\.45"/.test(svg('08-upload'))],
 ];

@@ -304,7 +304,7 @@ async def main() -> None:
             (OUT / "assets").mkdir()
             # 比對用截圖只放進 zip,不進版控(每次重產都會變、體積大)。整個資料夾會重建,所以每次重寫。
             (OUT / ".gitignore").write_text(
-                "# 比對用截圖:由 html_to_svg.mjs 產生,只放進交付的 zip,不進版控\npreview.png\npreview-mobile.png\n",
+                "# 比對用截圖:由 html_to_svg.mjs 產生,只放進交付的 zip,不進版控\npreview.png\n",
                 encoding="utf-8",
             )
             static = ROOT / "app" / "static"

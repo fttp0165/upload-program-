@@ -14,14 +14,13 @@
 
 ## 1. 每一頁有什麼
 
-每頁一個資料夾,裡面三個交付檔(zip 另附兩張比對用截圖):
+每頁一個資料夾,裡面兩個交付檔(zip 另附一張比對用截圖):
 
 | 檔案 | 是什麼 | 怎麼用 |
 |---|---|---|
 | `index.html` | 這一頁的**真實畫面**(假資料),離線可開 | 雙擊用瀏覽器打開;CSS 走相對路徑到 `../assets/` |
 | `page.svg` | 桌機版(寬 1440 px)**可編輯向量線框** | 用 Figma / Illustrator / Inkscape 開;每塊都能個別選取修改 |
-| `page-mobile.svg` | 手機版(寬 390 px)可編輯向量線框 | 同上 |
-| `preview.png`、`preview-mobile.png` | 比對用截圖(只在 zip 裡,不進版控) | 對照 SVG 用 |
+| `preview.png` | 比對用截圖(只在 zip 裡,不進版控) | 對照 SVG 用 |
 
 `assets/` 是網站實際使用的樣式:`app.css`(本專案的樣式與色票)與 `vendor/bootstrap.min.css`、`logo.png`。
 
@@ -93,4 +92,4 @@ python tools/ui_snapshots/export_html.py && node tools/ui_snapshots/html_to_svg.
 
 | 版本 | 日期 | 修改人 | 摘要 |
 |---|---|---|---|
-| v1.0 | 2026-12-08 15:43 | Claude(Benny:「給我前端每一個頁面 SVG 檔及 html 檔 + css」) | 初版:20 頁 × 靜態 HTML / 桌機 SVG / 手機 SVG;產生方式、已知差異與重產步驟 |
+| v1.0 | 2026-12-08 15:43 | Claude(Benny:「給我前端每一個頁面 SVG 檔及 html 檔 + css」) | 初版:20 頁 × 靜態 HTML / 桌機 SVG(Benny 指示不做手機版);產生方式、已知差異與重產步驟 |

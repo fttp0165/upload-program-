@@ -12,7 +12,7 @@
 //   node tools/ui_snapshots/html_to_svg.mjs              # 轉全部頁面
 //   node tools/ui_snapshots/html_to_svg.mjs 08-upload    # 只轉指定頁
 //
-// 輸出寬度固定 1440 px(桌機版);另以 390 px 產一份手機版 page-mobile.svg。
+// 輸出寬度固定 1440 px(桌機版)。
 
 import { createRequire } from 'node:module';
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
@@ -24,10 +24,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = join(ROOT, 'docs', 'ui-snapshots');
-const VIEWPORTS = [
-  { name: 'page', width: 1440, height: 900 },
-  { name: 'page-mobile', width: 390, height: 844 },
-];
+// 只產桌機版(Benny 12-08:「不用手機板」)。
+const VIEWPORTS = [{ name: 'page', width: 1440, height: 900 }];
 
 // 在頁面內執行:把 ::before / ::after 變成真的 <span>(帶上計算後的全部樣式),
 // 讓下面的走訪看得到它們 —— 麵包屑的「/」、上傳卡片頂端的色條、下拉箭頭都是偽元素。
@@ -494,7 +492,7 @@ try {
       const svg = await page.evaluate(extractSvg);
       writeFileSync(join(OUT, name, `${vp.name}.svg`), svg);
       // 比對基準截圖(不進版控,見 .gitignore;只放進 zip 給人對照)
-      await page.screenshot({ path: join(OUT, name, vp.name === 'page' ? 'preview.png' : 'preview-mobile.png'), fullPage: true });
+      await page.screenshot({ path: join(OUT, name, 'preview.png'), fullPage: true });
       console.log(`✅ ${name.padEnd(22)} ${vp.name}.svg (${Math.round(svg.length / 1024)} KB)`);
     }
     await ctx.close();

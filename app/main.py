@@ -19,6 +19,7 @@ from .db import create_engine, create_sessionmaker
 from .logging_setup import setup_logging
 from .mailer import Mailer
 from .middleware import (
+    OriginCheckMiddleware,
     SecurityHeadersMiddleware,
     SessionRenewalMiddleware,
     TraceMiddleware,
@@ -41,6 +42,14 @@ from .storage import ObjectStorage
 from .version import APP_VERSION
 
 log = logging.getLogger(__name__)
+
+
+def _origin_of(url: str) -> str:
+    """`https://host/path` → `https://host`(T169:比對 Origin 標頭只看 scheme + host + port)。"""
+    from urllib.parse import urlsplit
+
+    parts = urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}"
 
 
 @asynccontextmanager
@@ -96,6 +105,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # 續期的 cookie 要寫進最終回應,所以掛在最外層(最後執行 dispatch 的後半段)。
     app.add_middleware(SessionRenewalMiddleware)
+    # T169:擋同站不同源的表單 POST(SameSite=Lax 擋不到同站)。放在安全標頭之內,
+    # 被擋下的 403 也會帶上 CSP 等標頭。
+    app.add_middleware(OriginCheckMiddleware, allowed_origin=_origin_of(settings.public_base_url))
     app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(TraceMiddleware)
 

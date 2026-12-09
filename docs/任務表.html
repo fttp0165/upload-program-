@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-09 13:10
-<strong>版本:</strong> v2.26</p>
+<strong>最後更新:</strong> 2026-12-09 13:43
+<strong>版本:</strong> v2.27</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1135,6 +1135,13 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>v0.4.8 換版 <code>unauthorized</code>:VM <code>~/.docker/config.json</code> 於 13:06:51 被清空,與 tag CI「Push GHCR」結束時間 13:06:57 吻合 —— self-hosted runner 與部署同為 deploy 帳號,<code>docker/login-action</code> 的 post 登出清掉了部署登入(v0.4.6 / v0.4.7 換版的 unauthorized 也是此因,當時誤判為 token 類型);publish job 改用 <code>$RUNNER_TEMP</code> 專屬 <code>DOCKER_CONFIG</code>;⏳ publish 只在 tag 執行,<strong>於下一次發版驗收</strong></td>
 </tr>
 <tr>
+<td>T187</td>
+<td>寄信對齊公司 relay 規則</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny 提供平台共用 SMTP(<code>smtp.sporton.com.tw:25</code>、From <code>cats@…</code>、HELO <code>cats-portal.sporton.com.tw</code>)與三條「顯示成功卻收不到」教訓;本服務原本 🔴 <strong>不帶 HELO</strong>(用容器亂碼 hostname)、From 不檢查;新增 <code>SMTP_HELO_NAME</code>、From 純地址檢查、補 Date / Message-ID、設定有問題時不寄並在管理總覽說明原因、實寄工具 <code>python -m app.mailcheck</code>;⚠ v0.4.8 不可打開寄信;<strong>14 條紅→綠,全套 792</strong></td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1462,6 +1469,12 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.27</td>
+<td>2026-12-09 13:43</td>
+<td>Claude(Benny 提供 SMTP 設定)</td>
+<td><strong>T187</strong> 寄信對齊公司 relay 規則</td>
+</tr>
 <tr>
 <td>v2.26</td>
 <td>2026-12-09 13:10</td>

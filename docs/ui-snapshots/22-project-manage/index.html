@@ -1,0 +1,518 @@
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影像處理工具組 — upload-program</title>
+
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/app.css">
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+<nav class="nav navbar navbar-expand-lg">
+  
+  <a class="nav-brand navbar-brand" href="../01-home/index.html">
+    <img class="nav-brand-logo" src="../assets/logo.png" alt="" aria-hidden="true">
+    AI 小程式分享平台</a>
+
+  <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#topnav" aria-controls="topnav" aria-expanded="false"
+          aria-label="展開選單">☰</button>
+
+  <div class="collapse navbar-collapse" id="topnav">
+    <form class="nav-search" method="get" action="../01-home/index.html" role="search">
+      <input type="search" name="q" placeholder="搜尋專案" value="" aria-label="搜尋專案" data-tour="search">
+    </form>
+
+    <ul class="navbar-nav nav-user ms-lg-auto align-items-lg-center">
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link nav-exit" href="/">回到平台入口</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../10-help/index.html">使用教學</a>
+      </li>
+      
+      <li class="nav-item d-lg-none">
+        <a class="nav-link" href="../13-issue-new/index.html">回報問題</a>
+      </li>
+      
+        
+          
+          <li class="nav-item d-lg-none"><a class="nav-link" href="../04-project-new/index.html">建立專案</a></li>
+          
+          
+        
+        <li class="nav-item dropdown">
+          <button class="nav-link nav-name dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            ui-owner
+          </button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/account">帳號設定</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" data-href="/upload/auth/logout">登出</a></li>
+          </ul>
+        </li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <aside class="sidebar d-none d-lg-flex">
+    <div class="side-head">
+      <div class="side-title">專案中心</div>
+      <div class="side-sub">AI 小程式分享平台</div>
+    </div>
+
+    <a class="side-link" href="../01-home/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4h4l1.5 2h7.5v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+      專案總覽
+    </a>
+    <a class="side-link" href="../04-project-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v6M5 8h6"/></svg>
+      建立專案
+    </a>
+    
+    <a class="side-link" href="../10-help/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.8.7-.8 1.4"/><path d="M8 11.6v.1"/></svg>
+      使用教學
+    </a>
+    
+    
+    <a class="side-link" href="../13-issue-new/index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5v6a1 1 0 0 1-1 1H6l-3 2.5v-2.5h-.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/><path d="M8 5.2v2.4"/><path d="M8 9v.1"/></svg>
+      回報問題
+    </a>
+
+    
+
+    
+    <a class="side-link side-exit" href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5"/><path d="M6.5 5.5 3 8l3.5 2.5"/><path d="M3 8h7"/></svg>
+      回到平台入口
+    </a>
+
+    
+    <p class="muted side-version">upload-program v0.4.6</p>
+  </aside>
+
+
+<main class="page">
+
+
+
+  
+  <div class="project-detail-page">
+  
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../01-home/index.html">專案總覽</a></li>
+      <li class="breadcrumb-item active" aria-current="page">影像處理工具組</li>
+    </ol>
+  </nav>
+
+  <header class="project-detail-heading card" data-tour-page="project">
+    <div class="project-detail-intro">
+      
+      <span class="project-detail-icon" aria-hidden="true">影</span>
+      <div>
+        <h1>影像處理工具組</h1>
+        <div class="project-detail-identity">
+          <code class="project-slug">image-toolkit</code>
+          
+          
+            <a class="tag" href="../01-home/index.html">批次</a>
+          
+            <a class="tag" href="../01-home/index.html">影像</a>
+          
+        </div>
+        <p class="lead">批次轉檔、裁切與浮水印的小工具。支援 PNG / JPG / TIFF,可用命令列或拖放執行。</p>
+      </div>
+    </div>
+    
+    <div class="project-detail-actions">
+      
+        <a class="btn" href="../07-release-new/index.html" data-tour="new-release"><span aria-hidden="true">＋</span> 建立新版本</a>
+      
+      <a class="btn btn-quiet" href="../06-releases/index.html" data-tour="release-history">版本歷史 <span aria-hidden="true">→</span></a>
+      
+        
+        <a class="project-manage-jump" href="../02-project/index.html">專案管理 <span aria-hidden="true">↓</span></a>
+      
+    </div>
+  </header>
+
+  <div class="project-detail-grid">
+  <div class="project-detail-main">
+  <section class="project-release-panel card" aria-labelledby="project-release-title" data-tour="latest">
+    <header class="project-release-header">
+      <h2 id="project-release-title">最新版本</h2>
+      
+        <div class="project-release-version">
+          <strong>v1.0.0</strong>
+          
+          <time datetime="2026-12-08T11:01:30"
+                title="2026-12-08T11:01:30">發布於 2026-12-08 19:01</time>
+        </div>
+        <p>首版:批次轉檔與裁切。</p>
+      
+    </header>
+
+    <div class="project-release-body">
+    
+      
+      
+        <div class="project-review-notice">
+          <span><strong>1 筆</strong>程式碼下載申請待處理</span>
+          <a href="../05-project-access/index.html">查看申請 <span aria-hidden="true">→</span></a>
+        </div>
+      
+
+      
+      
+
+      
+        <h3>版本檔案 <span class="muted">3 個檔案</span></h3>
+        
+        <ul class="project-files" role="list">
+          
+            <li class="project-file">
+              <div class="project-file-main">
+                <span class="project-file-icon" aria-hidden="true">▸</span>
+                <div class="project-file-text">
+                  <h4>image-toolkit.exe</h4>
+                  <p class="project-file-meta">
+                    <span>執行檔 · <span title="4104 bytes">4.0 KB</span> · 0 次下載</span>
+                    
+                    
+                      <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                    
+                  </p>
+                </div>
+                
+                
+                  <a class="btn btn-quiet project-file-download" href="#" data-href="/upload/v1/releases/821e1f28-6af4-41de-a823-dd44f2d45842/artifacts/0b55b50c-6aae-42a0-8d38-6a57c19cec1e/download"
+                     data-tour="download" aria-label="下載 image-toolkit.exe"><span aria-hidden="true">↓</span> 下載</a>
+                
+              </div>
+              <details class="project-file-details" data-tour="hash">
+                <summary>檔案資訊</summary>
+                <dl class="artifact-meta">
+                  
+                  <dt>SHA-256</dt><dd><code class="hash">61d365dd00ffd450e160a2418841351aa906d9d1c4f1923cc5d5e447066384f6</code></dd>
+                  
+                  <dt>固定連結</dt>
+                  <dd><a class="permalink" href="https://catsapp.example.test/upload/v1/projects/image-toolkit/releases/latest/artifacts/image-toolkit.exe/download"
+                         >https://catsapp.example.test/upload/v1/projects/image-toolkit/releases/latest/artifacts/image-toolkit.exe/download</a></dd>
+                </dl>
+                
+                  <p class="muted small">尚未接上掃毒;請以 SHA-256 校驗檔案來源。</p>
+                
+              </details>
+            </li>
+          
+            <li class="project-file">
+              <div class="project-file-main">
+                <span class="project-file-icon" aria-hidden="true">▤</span>
+                <div class="project-file-text">
+                  <h4>使用說明.pdf</h4>
+                  <p class="project-file-meta">
+                    <span>說明 · <span title="1033 bytes">1.0 KB</span> · 0 次下載</span>
+                    
+                    
+                      <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                    
+                  </p>
+                </div>
+                
+                
+                  <a class="btn btn-quiet project-file-download" href="#" data-href="/upload/v1/releases/821e1f28-6af4-41de-a823-dd44f2d45842/artifacts/3588313c-fed5-470d-9d38-c70c44c17ad2/download"
+                     data-tour="download" aria-label="下載 使用說明.pdf"><span aria-hidden="true">↓</span> 下載</a>
+                
+              </div>
+              <details class="project-file-details" data-tour="hash">
+                <summary>檔案資訊</summary>
+                <dl class="artifact-meta">
+                  
+                  <dt>SHA-256</dt><dd><code class="hash">50a510bcbb8d4b0279a5e8048ea42c524c282dab041b93dec21736a67a1f2fde</code></dd>
+                  
+                  <dt>固定連結</dt>
+                  <dd><a class="permalink" href="https://catsapp.example.test/upload/v1/projects/image-toolkit/releases/latest/artifacts/使用說明.pdf/download"
+                         >https://catsapp.example.test/upload/v1/projects/image-toolkit/releases/latest/artifacts/使用說明.pdf/download</a></dd>
+                </dl>
+                
+                  <p class="muted small">尚未接上掃毒;請以 SHA-256 校驗檔案來源。</p>
+                
+              </details>
+            </li>
+          
+            <li class="project-file">
+              <div class="project-file-main">
+                <span class="project-file-icon" aria-hidden="true">&lt;/&gt;</span>
+                <div class="project-file-text">
+                  <h4>image-toolkit-src.zip</h4>
+                  <p class="project-file-meta">
+                    <span>程式碼 · <span title="2052 bytes">2.0 KB</span> · 0 次下載</span>
+                    
+                    
+                      <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
+                    
+                  </p>
+                </div>
+                
+                
+                  <a class="btn btn-quiet project-file-download" href="#" data-href="/upload/v1/releases/821e1f28-6af4-41de-a823-dd44f2d45842/artifacts/74451d82-ad9f-476a-97de-a1152d78fe49/download"
+                     data-tour="download" aria-label="下載 image-toolkit-src.zip"><span aria-hidden="true">↓</span> 下載</a>
+                
+              </div>
+              <details class="project-file-details" data-tour="hash">
+                <summary>檔案資訊</summary>
+                <dl class="artifact-meta">
+                  
+                  <dt>SHA-256</dt><dd><code class="hash">1ced0d281bde896817275b67d09dd9dba7861065e5670529aec1a366aad9e0fd</code></dd>
+                  
+                  <dt>固定連結</dt>
+                  <dd><a class="permalink" href="https://catsapp.example.test/upload/v1/projects/image-toolkit/releases/latest/artifacts/image-toolkit-src.zip/download"
+                         >https://catsapp.example.test/upload/v1/projects/image-toolkit/releases/latest/artifacts/image-toolkit-src.zip/download</a></dd>
+                </dl>
+                
+                  <p class="muted small">尚未接上掃毒;請以 SHA-256 校驗檔案來源。</p>
+                
+              </details>
+            </li>
+          
+        </ul>
+      
+    
+    </div>
+  </section>
+
+  
+  <section class="project-feedback card" aria-labelledby="project-feedback-title">
+    <h2 id="project-feedback-title">使用回饋</h2>
+
+    
+      <ul class="comment-list">
+        
+          <li class="comment">
+            
+            <div class="comment-head">
+              <strong>ui-viewe…</strong>
+              <span class="muted" title="2026-12-08T11:01:31">
+                2026-12-08 19:01</span>
+              
+            </div>
+            <div class="comment-body"><p>請問有支援 HEIC 嗎?手機照片很多是這個格式。</p></div>
+          </li>
+        
+          <li class="comment">
+            
+            <div class="comment-head">
+              <strong>ui-owner…</strong>
+              <span class="muted" title="2026-12-08T11:01:31">
+                2026-12-08 19:01</span>
+              
+                <form method="post"
+                      action="#" data-href="/upload/projects/image-toolkit/comments/cc0c227f-a6b1-473b-b1ac-e309a781d698/delete">
+                  <button class="btn-plain" type="submit">刪除</button>
+                </form>
+              
+            </div>
+            <div class="comment-body"><p>目前還沒有,已列入下一版的待辦。</p></div>
+          </li>
+        
+      </ul>
+    
+
+    <form class="stack-form" method="post" action="#" data-href="/upload/projects/image-toolkit/comments">
+      <label for="comment-body">留一則回饋</label>
+      <textarea id="comment-body" name="body_markdown" rows="3" required maxlength="5000"
+                placeholder="分享使用經驗,或描述遇到的問題和測試環境。"></textarea>
+      <button class="btn" type="submit">送出</button>
+    </form>
+  </section>
+  </div>
+
+  <aside class="project-detail-side" aria-label="專案管理與資訊">
+  
+  
+  <section class="project-management card" id="project-management" aria-labelledby="project-management-title">
+    <h2 id="project-management-title">專案管理</h2>
+
+    
+    <details class="project-setting" open>
+      <summary><span><strong>編輯專案</strong><small>標題與簡介</small></span></summary>
+      <div class="project-setting-body">
+        
+        
+        <form method="post" action="#" data-href="/upload/projects/image-toolkit/edit" class="stack-form">
+          <label>
+            <span>標題</span>
+            <input type="text" name="name" value="影像處理工具組" required maxlength="128">
+          </label>
+          <label>
+            <span>內容(簡介)</span>
+            <textarea name="summary" rows="4" maxlength="2000">批次轉檔、裁切與浮水印的小工具。支援 PNG / JPG / TIFF,可用命令列或拖放執行。</textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-sm">儲存</button>
+          </div>
+        </form>
+        <p class="muted small">短名 <code>image-toolkit</code> 不可更改(它在網址裡,改了會讓已經分享出去的連結失效)。</p>
+      </div>
+    </details>
+    
+
+    
+    
+    <details class="project-setting" open>
+      <summary><span><strong>查看權限與成員</strong><small>已開通同仁可見</small></span></summary>
+      <div class="project-setting-body">
+        <form method="post" action="#" data-href="/upload/projects/image-toolkit/visibility" class="inline-form">
+          <label>
+            <span>誰看得到這個專案</span>
+            <select name="visibility">
+              <option value="internal" selected>
+                internal —— 所有已開通同仁可看
+              </option>
+              <option value="private" >
+                private —— 僅下列成員可看
+              </option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-sm">儲存</button>
+        </form>
+        <p class="muted small">平台管理員一律看得到所有專案(稽核與維運需要)。</p>
+
+        <h3 class="member-title">成員</h3>
+        <ul class="member-list">
+          
+            <li>
+              <span class="member-name" title="ui-owner">
+                ui-owner…
+              </span>
+              <span class="badge">owner</span>
+              
+            </li>
+          
+            <li>
+              <span class="member-name" title="ui-maintainer">
+                黃志明
+              </span>
+              <span class="badge">maintainer</span>
+              
+                <form method="post" action="#" data-href="/upload/projects/image-toolkit/members/44abddb2-9586-4b48-9228-b9f47ebafa55/remove">
+                  <button type="submit" class="btn-link">移除</button>
+                </form>
+              
+            </li>
+          
+            <li>
+              <span class="member-name" title="ui-viewer">
+                ui-viewe…
+              </span>
+              <span class="badge">viewer</span>
+              
+                <form method="post" action="#" data-href="/upload/projects/image-toolkit/members/3e3f1c6b-3739-4d32-b740-6674c23c8998/remove">
+                  <button type="submit" class="btn-link">移除</button>
+                </form>
+              
+            </li>
+          
+        </ul>
+
+        
+        <h3 class="member-title">加入成員</h3>
+        <form method="get" action="../02-project/index.html" class="inline-form">
+          <label>
+            <span>搜尋名字</span>
+            <input type="search" name="member_q" value="" maxlength="64"
+                   placeholder="輸入姓名片段">
+          </label>
+          <button type="submit" class="btn btn-sm">搜尋</button>
+        </form>
+
+        
+          
+          <p class="muted small">最多顯示 5 筆;只找得到<strong>已開通</strong>的帳號。</p>
+        
+      </div>
+    </details>
+
+    
+    <details class="project-setting" open>
+      <summary><span><strong>程式碼下載</strong><small>需要申請</small></span></summary>
+      <div class="project-setting-body">
+        <form method="post" action="#" data-href="/upload/projects/image-toolkit/source-access" class="inline-form">
+          <label>
+            <span>非成員下載程式碼</span>
+            <select name="requires_approval">
+              <option value="1" selected>
+                需要申請 —— 非成員要你核准才能下載
+              </option>
+              <option value="0" >
+                不需申請 —— 看得到專案的人都能直接下載
+              </option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-sm">儲存</button>
+        </form>
+        <p class="muted small">只影響程式碼;執行檔與說明一律可直接下載。私人專案仍只有成員看得到。</p>
+      </div>
+    </details>
+    
+  </section>
+  
+
+  <section class="project-facts card" aria-labelledby="project-facts-title">
+    <h2 id="project-facts-title">專案資訊</h2>
+    <dl class="info-grid">
+      
+      <dt>擁有者</dt>
+      <dd><strong>ui-owner…</strong></dd>
+      <dt>容量</dt>
+      <dd>
+        <span title="19515 / 2147483648 bytes">
+          19.1 KB / 2.0 GB</span>
+        <span class="muted">(standard 級距)</span>
+        
+        <progress class=""
+                  aria-label="專案儲存空間使用量"
+                  value="19515" max="2147483648"></progress>
+      </dd>
+      
+      <dt>建立時間</dt>
+      <dd title="2026-12-08T11:01:30">2026-12-08 19:01</dd>
+      <dt>最後更新</dt>
+      <dd title="2026-12-08T11:01:31">2026-12-08 19:01</dd>
+    </dl>
+  </section>
+  </aside>
+  </div>
+  </div>
+
+
+
+</main>
+
+
+</div>
+
+
+
+<button type="button" class="tour-launch" data-tour-launch hidden>這頁怎麼用</button>
+
+
+
+</body>
+</html>

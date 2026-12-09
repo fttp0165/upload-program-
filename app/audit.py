@@ -75,6 +75,9 @@ class AuditAction(enum.StrEnum):
     # 🔴 這個動作會改變「誰看得到」,所以它必須留痕 —— 事後問「這個專案什麼時候
     #    變成公開的」時,沒有紀錄就等於沒有答案。
     project_set_visibility = "project.set_visibility"
+    # T178:擁有者切換「程式碼下載是否需要申請」。與可見性同一個理由必須留痕:
+    # 它改變的是「誰拿得到原始碼」,事後要能回答「什麼時候開放的、誰開的」。
+    project_set_source_access = "project.set_source_access"
     # T101:改標題 / 簡介。改名會改變「大家怎麼稱呼這個專案」,而稽核是唯一能回答
     # 「這個專案以前叫什麼」的地方(業務庫只留最新值)。
     project_update = "project.update"

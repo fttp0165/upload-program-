@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-08 18:03
-<strong>版本:</strong> v2.12</p>
+<strong>最後更新:</strong> 2026-12-09 10:10
+<strong>版本:</strong> v2.16</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -64,8 +64,9 @@ summary { cursor:pointer; color:#12228f; }
 </blockquote>
 <hr />
 <h2>1. 一句話</h2>
-<p><strong>線上是 <code>v0.4.5</code>(2026-12-08 17:40 換版,容器實測 <code>running 0.4.5</code>)—— 依設計稿改版的介面已上線。
-<code>v0.4.6</code>(T175 教學導覽)準備發布;安全修補順延為 <code>v0.4.7</code>(T154 等,待 Q4 裁示)。</strong></p>
+<p><strong>線上是 <code>v0.4.6</code>(2026-12-09 08:56 換版,容器實測 <code>running 0.4.6</code>)—— 教學導覽已上線。
+<code>v0.4.7</code>(T177–T181:申請寄信、作者設定程式碼下載、寄信狀態、檔案順序、專案頁改版)準備發布,🟡 有 migration;
+安全修補(T154 等,待 Q4 裁示)順延為 <code>v0.4.8</code>。VM 的 GHCR 已於 2026-12-09 重新登入。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -82,15 +83,15 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>最後發布的 tag</td>
-<td><strong>v0.4.5</strong>(2026-12-08 17:27;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
+<td><strong>v0.4.6</strong>(2026-12-08;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
 </tr>
 <tr>
 <td>VM 實測</td>
-<td><strong>v0.4.5</strong>(2026-12-08 17:40,<code>docker exec … APP_VERSION</code> → <code>running 0.4.5</code>)</td>
+<td><strong>v0.4.6</strong>(2026-12-09 08:56,<code>docker exec … APP_VERSION</code> → <code>running 0.4.6</code>;⚠ <code>pull</code> 回 <code>unauthorized</code>,用 VM 上已拉下的映像 <code>up -d --pull never</code> 換版)</td>
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.6</strong>(T175 教學導覽;🟢 無 migration、無新 <code>.env</code> 變數)</td>
+<td><strong>v0.4.7</strong>(T177–T181,發版前置 T182;🟡 migration <code>0014</code> 加欄位,部署要跑 <code>alembic upgrade head</code>;寄信要另在 <code>.env</code> 開 <code>MAIL_ENABLED</code>)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -142,7 +143,50 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.6:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.7:這一版有什麼(<strong>待發</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>內容</th>
+<th>資料影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T177</strong></td>
+<td><strong>申請事項寄信通知</strong>:帳號開通、版本送審、程式碼下載申請,提出時通知處理者、處理完通知申請人;信裡不含理由全文與任何人的姓名或信箱</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T178</strong></td>
+<td><strong>作者設定程式碼下載是否需申請</strong>(專案頁「專案管理 → 程式碼下載」;預設需要申請,不改可見性)</td>
+<td>🟡 migration <code>0014</code> 加欄位</td>
+</tr>
+<tr>
+<td><strong>T179</strong></td>
+<td>管理總覽顯示「寄信通知:已開啟 / 未開啟」</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T180</strong></td>
+<td>檔案順序:執行檔 → 說明 → 程式碼</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T183</strong></td>
+<td>CI:Trivy 弱點資料庫改用快取 + 逾時放寬(掃描標準不變;解決 2026-12-09 連續逾時)</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T181</strong></td>
+<td><strong>專案頁改版</strong>(依 Benny 交付的設計稿:兩欄、深色最新版本橫幅、檔案資訊收合、專案管理三格收合)</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ 寄信<strong>預設關閉</strong>:換上 v0.4.7 不會自動開始寄信,要在 VM 的 <code>.env</code> 設 <code>MAIL_ENABLED=true</code> 與 SMTP 主機(值待 IT)。</p>
+<h2>3a. v0.4.6:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-09 08:56</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -159,7 +203,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </tbody>
 </table>
-<h2>3a. v0.4.5:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-08 17:40</strong>)</h2>
+<h2>3b. v0.4.5:這一版有什麼(<strong>已發布並換上 VM,2026-12-08 17:40</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -182,7 +226,7 @@ summary { cursor:pointer; color:#12228f; }
 </tbody>
 </table>
 <p>⚠ 全站外觀改變,換版後建議逐頁看一遍(特別是管理後台與教學頁)。</p>
-<h2>3b. v0.4.4:有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
+<h2>3c. v0.4.4:有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -201,7 +245,7 @@ summary { cursor:pointer; color:#12228f; }
 </table>
 <p>⚠ <strong>API 行為變更</strong>:①刪已發布版本的 <code>DELETE /v1/releases/{id}</code> 須帶 <code>confirm_version</code>(否則 422);
 ②maintainer 可以刪草稿(原本只有 owner)。</p>
-<h2>3c. v0.4.3:有什麼(<strong>已發布 2026-12-08</strong>,已換上 VM)</h2>
+<h2>3d. v0.4.3:有什麼(<strong>已發布 2026-12-08</strong>,已換上 VM)</h2>
 <table>
 <thead>
 <tr>
@@ -231,7 +275,7 @@ summary { cursor:pointer; color:#12228f; }
 <p>⚠ <strong>T148 會改變使用者看到的行為</strong>:換版後網頁按「送審」不再立刻上架,要等管理員核准
 (管理總覽「待審核的版本」)。這是 v0.3.0 起就該有的行為。
 過去經網頁繞過審核上架的 10 個版本已列清單交 Benny 逐一檢視(2026-12-08,T148 日誌)。</p>
-<h2>3d. v0.4.2:有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
+<h2>3e. v0.4.2:有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -261,7 +305,7 @@ summary { cursor:pointer; color:#12228f; }
 <strong>早於它</strong>,所以線上到現在看到的仍然是 <code>195245216 bytes</code> 和 <code>source</code>。
 七項全部是使用者看得到的東西,而它們在 repo 裡躺了一天。</p>
 <hr />
-<h2>3e. v0.4.1:VM 最後實測的版本(<strong>已發布 2026-09-08 10:26</strong>)</h2>
+<h2>3f. v0.4.1:VM 最後實測的版本(<strong>已發布 2026-09-08 10:26</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -300,7 +344,7 @@ summary { cursor:pointer; color:#12228f; }
 管理員的決定,退版前先跑 migration 檔頭寫的 SELECT)。</p>
 <p>⚠ VM 的 <code>.env</code> 目前是 <code>MAX_ARTIFACT_BYTES=524288000</code>(500 MB),與程式預設一致。</p>
 <hr />
-<h2>3f. v0.3.1 有什麼</h2>
+<h2>3g. v0.3.1 有什麼</h2>
 <table>
 <thead>
 <tr>
@@ -562,6 +606,30 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.16</td>
+<td>2026-12-09 10:10</td>
+<td>Claude(T183)</td>
+<td>v0.4.7 內容加 T183(CI Trivy 快取)</td>
+</tr>
+<tr>
+<td>v2.15</td>
+<td>2026-12-09 09:01</td>
+<td>Claude(T182 發版 v0.4.7)</td>
+<td>下一版 <strong>v0.4.7</strong>(T177–T181);安全修補順延 <strong>v0.4.8</strong>;新增 §3,原 §3–§3f 降為 §3a–§3g</td>
+</tr>
+<tr>
+<td>v2.14</td>
+<td>2026-12-09 08:59</td>
+<td>Claude(Benny 貼 VM 輸出)</td>
+<td>VM 重新 <code>docker login ghcr.io</code> 成功,§1 移除「登入失效」警示</td>
+</tr>
+<tr>
+<td>v2.13</td>
+<td>2026-12-09 08:57</td>
+<td>Claude(Benny 貼 VM 換版輸出)</td>
+<td><strong>VM 實測改為 v0.4.6</strong>(08:56,<code>running 0.4.6</code>);記錄 GHCR 登入失效、以 <code>--pull never</code> 換版;下一版改為 <strong>v0.4.7</strong>(T177–T181)</td>
+</tr>
 <tr>
 <td>v2.12</td>
 <td>2026-12-08 18:03</td>

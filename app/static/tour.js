@@ -33,8 +33,8 @@
       next: '想看舊版到「版本歷史」;你若有編輯權限,按「建立新版本」發布新的一版。',
       steps: [
         { target: 'latest', title: '最新版本', text: '最上方是最新發布的版本與這一版的說明。' },
-        { target: 'download', title: '下載', text: '每一版都有說明文件、執行檔與原始碼包三類,按下載取得檔案。' },
-        { target: 'hash', title: 'SHA-256 校驗碼', text: '下載後可用這組校驗碼確認檔案完整、沒被換掉。點一下就會全選,方便複製。' },
+        { target: 'download', title: '下載', text: '每一版都有執行檔、說明文件與程式碼三類(依這個順序排列),按「下載」取得檔案。' },
+        { target: 'hash', title: 'SHA-256 校驗碼', text: '點「檔案資訊」可以看到 SHA-256 校驗碼與固定連結。下載後用校驗碼確認檔案完整、沒被換掉;點一下就會全選,方便複製。' },
         { target: 'access-request', title: '程式碼下載申請', text: '原始碼要作者同意才能下載。在這裡說明用途送出申請,或查看申請的處理狀態;作者核准後就能下載。' },
         { target: 'release-history', title: '版本歷史', text: '這個專案的所有版本都在這裡。' },
         { target: 'new-release', title: '建立新版本', text: '每次要發布都建立一個新版本。' },

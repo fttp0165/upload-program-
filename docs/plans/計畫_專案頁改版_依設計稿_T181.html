@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施工計畫書:專案頁改版(依設計稿,T181)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background:#fff; color:#1a2540;
+       font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.75; max-width:980px; margin:0 auto; padding:32px 20px; }
+h1 { font-size:1.55rem; border-bottom:3px solid #12228f; padding-bottom:10px; }
+h2 { font-size:1.2rem; margin-top:32px; color:#12228f; border-left:5px solid #12228f; padding-left:10px; }
+h3 { font-size:1.02rem; color:#334; margin-top:22px; }
+code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:.88em;
+       font-family:Consolas,"Courier New",monospace; }
+pre { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px; padding:12px;
+      overflow-x:auto; font-size:.82rem; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.86rem; display:block; overflow-x:auto; }
+th,td { border:1px solid #dfe3ea; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#f7f8fb; color:#334; }
+blockquote { background:#f7f8fb; border-left:5px solid #12228f; border-radius:0 8px 8px 0;
+             padding:10px 18px; margin:16px 0; color:#334; }
+blockquote > :first-child { margin-top:0; }
+blockquote > :last-child { margin-bottom:0; }
+hr { border:none; border-top:1px solid #e6e9ef; margin:28px 0; }
+ul,ol { padding-left:22px; }
+li { margin:4px 0; }
+a { color:#12228f; }
+figure.diagram { margin:18px 0; overflow-x:auto; }
+figure.diagram svg { max-width:100%; height:auto; display:block; }
+details { margin:10px 0; font-size:.9rem; }
+summary { cursor:pointer; color:#12228f; }
+.banner { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px;
+          padding:10px 16px; font-size:.85rem; color:#6b7280; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<div class="banner">本頁由 <code>tools/render_docs.py</code> 自 <code>docs/計畫_專案頁改版_依設計稿_T181.md</code> 產生。
+權威版本為 Markdown,請勿直接編輯本 HTML。</div>
+<h1>施工計畫書:專案頁改版(依設計稿,T181)</h1>
+<p><strong>專案:</strong> upload-program
+<strong>建立日期:</strong> 2026-12-08 18:53
+<strong>最後更新:</strong> 2026-12-08 18:53
+<strong>版本:</strong> v1.0
+<strong>對應任務:</strong> T181</p>
+<hr />
+<h2>1. 需求</h2>
+<p>Benny 2026-12-08 交付設計稿 <code>upload-program-preview-project-redesign.zip</code>(與 T173 同一種交付方式)。
+比對後,<strong>只有專案頁(02)換了版面</strong>,並新增一支 <code>project-detail.css</code>;
+其餘頁面與 <code>preview.css</code> 和 v0.4.5 已併入的 T173 相同(僅離線預覽用的 <code>.preview-*</code> 不同)。</p>
+<h2>2. 設計稿的版面</h2>
+<pre><code>┌ 標題卡:圖示字 + 名稱 + 短名/標籤 + 簡介 │ 建立新版本 / 版本歷史 ┐
+├──────────────────────────────┬───────────────┤
+│ 最新版本(深色橫幅:版本號、發布時間、說明) │ 專案管理(可收合)  │
+│  ├ 待處理申請提示                        │  ├ 編輯專案         │
+│  └ 版本檔案清單(圖示 + 下載鈕,          │  └ 查看權限與成員   │
+│     SHA-256 / 固定連結收進「檔案資訊」)  │ 專案資訊            │
+│ 使用回饋                                 │                     │
+└──────────────────────────────┴───────────────┘
+</code></pre>
+<h2>3. 與設計稿不同之處(都是設計稿之後才有的功能,照現況保留)</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>設計稿</th>
+<th>實作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>檔案順序</td>
+<td>程式碼在第一個</td>
+<td>執行檔 → 說明 → 程式碼</td>
+<td>T180,Benny 同日指示</td>
+</tr>
+<tr>
+<td>程式碼下載設定</td>
+<td>沒有</td>
+<td>專案管理加第三格「程式碼下載」</td>
+<td>T178</td>
+</tr>
+<tr>
+<td>非成員的申請表單</td>
+<td>沒有(設計稿是擁有者視角)</td>
+<td>放在檔案清單上方</td>
+<td>T142,擋的同時要給路</td>
+</tr>
+<tr>
+<td>鎖住的程式碼</td>
+<td>沒有</td>
+<td>下載鈕換成「需作者同意」</td>
+<td>T142</td>
+</tr>
+<tr>
+<td>編輯錯誤 / 成員搜尋結果</td>
+<td>收合</td>
+<td>有錯誤或搜尋時<strong>自動展開</strong></td>
+<td>收著的話使用者看不到結果,以為沒反應</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 守住的東西</h2>
+<ul>
+<li>🔴 掃毒狀態仍在每個檔案的第一眼可見處(「未掃描」徽章),不被收進「檔案資訊」。</li>
+<li>🔴 零 inline style / script(CSP);收合用原生 <code>&lt;details&gt;</code>。</li>
+<li>🔴 教學導覽的 <code>data-tour</code> 標記全部保留(<code>test_tour.py</code> 守門);「SHA-256」那一步指向「檔案資訊」。</li>
+<li>DOM 順序仍是「最新版本 → 專案資訊」(Q8 下載優先)。</li>
+<li>權限不變:編輯 = <code>can_edit</code>,權限與成員、程式碼下載 = <code>can_manage</code>。</li>
+</ul>
+<h2>5. 影響範圍與資料</h2>
+<ul>
+<li><code>app/templates/project.html</code>(重寫版面)、<code>app/static/app.css</code>(檔尾加 T181 段)、<code>app/static/tour.js</code>(SHA-256 那一步的文字)。</li>
+<li>🟢 不動資料,沒有 migration。</li>
+</ul>
+<h2>6. 驗收</h2>
+<ul>
+<li>既有專案頁測試全綠;新增測試:版面結構、管理區只給有權限的人、錯誤 / 搜尋時展開、掃毒徽章可見。</li>
+<li>重產頁面快照,<code>check_svg.mjs</code> 與 <code>check_tour.mjs</code> 全過。</li>
+</ul>
+<h2>7. 回滾</h2>
+<p>換回前一版映像;或 revert 本任務的 commit(只動模板與 CSS)。</p>
+<hr />
+<h2>版本歷史</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改人</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-08 18:53</td>
+<td>Claude(Benny 交付專案頁設計稿)</td>
+<td>初版:比對結果(只有專案頁改版)、與設計稿的五處差異、守住的東西</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

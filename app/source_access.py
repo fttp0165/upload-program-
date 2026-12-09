@@ -6,6 +6,7 @@
 🔴 判準:`kind == source` 的下載,只有四種人可以 ——
 ① 平台管理員 ② 專案成員(owner / maintainer / viewer)
 ③ 已被作者核准的申請人 ④ **沒有第四種**。
+T178 起作者可把專案設成「不需申請」,此時看得到專案的人都能下載(可見性不變)。
 
 ⚠ `viewer` 也能下載程式碼:那是既有語意(能讀專案就能取得其內容),
 本任務**不改它**。要更嚴屬另一個決定,不夾帶。
@@ -77,6 +78,11 @@ async def may_download(
     而他們是絕大多數的下載來源。
     """
     if not is_locked_kind(kind):
+        return True
+    # T178:作者把這個專案設成「不需申請」→ 看得到專案的人都能下載。
+    # 🔴 這裡不重判可見性:能走到這裡代表上游的 `require_project_read` 已經放行
+    #    (私人專案的非成員在那裡就是 404),本開關只管「看得到之後要不要再申請」。
+    if not project.source_requires_approval:
         return True
     if user.is_admin or role is not None:
         return True

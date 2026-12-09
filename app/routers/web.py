@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlencode, urlparse
 
-from fastapi import APIRouter, Form, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Form, Query, Request, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
@@ -22,7 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from .. import problems, source_access
+from .. import notify, problems, source_access
 from ..audit import AuditAction, record
 from ..dashboard import (
     QUOTA_WARN_RATIO,
@@ -51,7 +51,7 @@ from ..models import (
     UserStatus,
     Visibility,
 )
-from ..queries import query_projects, query_releases, ready_artifacts
+from ..queries import artifact_sort_key, query_projects, query_releases, ready_artifacts
 from ..quota import project_limit
 from ..schemas import (
     ProjectCommentCreate,
@@ -563,6 +563,7 @@ async def access_list_page(
 async def access_request_form(
     slug: str,
     request: Request,
+    background: BackgroundTasks,
     session: DbSession,
     identity: OptionalUser,
     reason: Annotated[str, Form()] = "",
@@ -603,12 +604,19 @@ async def access_request_form(
     )
     await session.commit()
     log.info("申請下載程式碼", extra={"project": project.slug, "by": str(identity.user.id)})
+    # T177:通知作者(commit 之後、回應之後才寄;失敗不影響申請已成立)。
+    await notify.source_requested(request, session, background, project, identity.user.id)
     return _redirect(request, f"/projects/{slug}")
 
 
 @router.post("/projects/{slug}/access/{request_id}/approve", summary="核准下載申請")
 async def access_approve_form(
-    slug: str, request_id: str, request: Request, session: DbSession, identity: OptionalUser
+    slug: str,
+    request_id: str,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: OptionalUser,
 ) -> Response:
     """核准一筆申請 → 該人此後可下載這個專案的程式碼(可撤銷)。"""
     handled, project = await _require_project_author(request, session, slug, identity)
@@ -629,6 +637,10 @@ async def access_approve_form(
         target_label=f"{project.slug}:{row.user_id}",
     )
     await session.commit()
+    # T177:通知申請人。
+    await notify.source_decided(
+        request, session, background, project, row.user_id, identity.user.id, approved=True
+    )
     return _redirect(request, f"/projects/{slug}/access")
 
 
@@ -637,6 +649,7 @@ async def access_reject_form(
     slug: str,
     request_id: str,
     request: Request,
+    background: BackgroundTasks,
     session: DbSession,
     identity: OptionalUser,
     decided_reason: Annotated[str, Form()] = "",
@@ -670,6 +683,10 @@ async def access_reject_form(
         target_label=f"{project.slug}:{row.user_id}",
     )
     await session.commit()
+    # T177:通知申請人(🔴 不附拒絕理由全文,見 notify.py)。
+    await notify.source_decided(
+        request, session, background, project, row.user_id, identity.user.id, approved=False
+    )
     return _redirect(request, f"/projects/{slug}/access")
 
 
@@ -804,6 +821,48 @@ async def set_visibility(
             target_label=f"{project.slug}:{wanted.value}",
         )
         await session.commit()
+    return _redirect(request, f"/projects/{slug}")
+
+
+@router.post("/projects/{slug}/source-access", summary="設定程式碼下載是否需要申請")
+async def set_source_access(
+    slug: str,
+    request: Request,
+    session: DbSession,
+    identity: OptionalUser,
+    requires_approval: Annotated[str, Form()] = "",
+) -> Response:
+    """切換「程式碼下載是否需要作者核准」(T178)。
+
+    參數:slug、requires_approval 表單值('1' 需要申請 / '0' 不需申請)。
+    回傳:303 回專案頁。副作用:改 `projects.source_requires_approval` + 一筆稽核。
+
+    🔴 權限比照可見性:**擁有者**(平台管理員視同擁有者)。它決定的是「誰拿得到原始碼」,
+       maintainer 能上傳不代表能替作者決定開放。
+    🔴 不認得的值**不改設定**,回專案頁:預設是「需要申請」,任何猜測都只能往嚴的方向,
+       而這裡最安全的猜測就是什麼都不做。
+    """
+    if identity is None:
+        return _login_redirect(request, f"/projects/{slug}")
+    project = await get_project(session, slug)
+    await require_project_role(session, project, identity, ProjectRole.owner)
+
+    if requires_approval not in ("0", "1"):
+        return _redirect(request, f"/projects/{slug}")
+    wanted = requires_approval == "1"
+
+    if wanted is not project.source_requires_approval:
+        project.source_requires_approval = wanted
+        record(
+            session,
+            action=AuditAction.project_set_source_access,
+            actor_id=identity.user.id,
+            target_type="project",
+            target_id=project.id,
+            target_label=f"{project.slug}:{'approval' if wanted else 'open'}",
+        )
+        await session.commit()
+        log.info("設定程式碼下載", extra={"project": project.slug, "requires_approval": wanted})
     return _redirect(request, f"/projects/{slug}")
 
 
@@ -1177,7 +1236,8 @@ async def upload_page(
             identity=identity,
             release=release,
             project=release.project,
-            artifacts=sorted(release.artifacts, key=lambda a: a.filename),
+            # T180:與專案頁同一個順序(執行檔 → 說明 → 程式碼),作者看到的就是同仁看到的。
+            artifacts=sorted(release.artifacts, key=artifact_sort_key),
             # JS 要打的端點:由伺服器算好前綴放進 data-* 屬性,
             # JS 不自己拼路徑(它不知道前綴是什麼)。
             upload_base=web_url(settings, f"/v1/releases/{release.id}/artifacts"),
@@ -1208,7 +1268,11 @@ async def upload_page(
 
 @router.post("/releases/{release_id}/publish", summary="送審版本(表單)")
 async def publish_release_form(
-    release_id: str, request: Request, session: DbSession, identity: OptionalUser
+    release_id: str,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: OptionalUser,
 ) -> Response:
     """送審。純表單 POST,不需要 JS。
 
@@ -1235,6 +1299,8 @@ async def publish_release_form(
             # T65:三類齊備(規則本體在 releases.missing_required_kinds,只存在一份)
             return _redirect(request, f"/releases/{release.id}/upload?error=missing-kinds")
         await submit_for_review(session, release, identity.user.id)
+        # T177:通知管理員有版本待審(API 那條路徑在 releases.py 同樣呼叫)。
+        await notify.release_submitted(request, session, background, release, identity.user.id)
 
     return _redirect(request, f"/releases/{release.id}/upload")
 
@@ -1388,6 +1454,9 @@ async def admin_dashboard_page(
             quota_warn_percent=int(QUOTA_WARN_RATIO * 100),
             retention_days=settings.audit_retention_days,
             environment=settings.environment,
+            # T179:寄信到底有沒有開。🔴 預設是關的,而沒有這一格,所有人都會以為
+            # 「系統會寄信通知」—— 與 T135 同一個病:設定沒生效,而畫面上沒有任何症狀。
+            mail_enabled=bool(request.app.state.mailer.enabled),
         )
     )
 
@@ -1431,7 +1500,11 @@ async def admin_users_page(
 
 @router.post("/admin/users/{user_id}/activate", summary="一鍵開通")
 async def admin_activate(
-    user_id: str, request: Request, session: DbSession, identity: OptionalUser
+    user_id: str,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: OptionalUser,
 ) -> Response:
     """開通一位使用者。與 `PATCH /v1/admin/users/{id}` 同一段語意,不另立規則。"""
     handled = await _require_web_admin(request, identity, "/admin/users")
@@ -1459,6 +1532,8 @@ async def admin_activate(
         )
         await session.commit()
         log.info("開通使用者", extra={"user_id": str(user.id), "by": str(identity.user.id)})
+        # T177:只在 pending/disabled → active 這一次寄;已經是 active 再按不重寄(外層 if)。
+        await notify.account_activated(request, session, background, user.id, identity.user.id)
 
     return _redirect(request, "/admin/users")
 
@@ -1743,13 +1818,17 @@ async def admin_reviews_page(
 
 @router.post("/admin/reviews/{release_id}/approve", summary="核准版本(送出)")
 async def admin_approve_release(
-    release_id: str, request: Request, session: DbSession, identity: OptionalUser
+    release_id: str,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: OptionalUser,
 ) -> Response:
     """核准一個待審版本。與 `POST /v1/releases/{id}/approve` 同一段語意,不另立規則。"""
     handled = await _require_web_admin(request, identity, "/admin/reviews")
     if handled is not None:
         return handled
-    await approve_release(release_id, session, identity)
+    await approve_release(release_id, request, background, session, identity)
     return _redirect(request, "/admin/reviews")
 
 
@@ -1757,6 +1836,7 @@ async def admin_approve_release(
 async def admin_reject_release(
     release_id: str,
     request: Request,
+    background: BackgroundTasks,
     session: DbSession,
     identity: OptionalUser,
     note: Annotated[str, Form()],
@@ -1769,7 +1849,7 @@ async def admin_reject_release(
     handled = await _require_web_admin(request, identity, "/admin/reviews")
     if handled is not None:
         return handled
-    await reject_release(release_id, ReleaseReject(note=note), session, identity)
+    await reject_release(release_id, ReleaseReject(note=note), request, background, session, identity)
     return _redirect(request, "/admin/reviews")
 
 

@@ -5,12 +5,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Query, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, Query, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
-from .. import problems
+from .. import notify, problems
 from ..audit import AuditAction, record
 from ..models import ArtifactKind, ProjectRole, Release, ReleaseStatus, UploadStatus
 from ..queries import query_releases
@@ -212,7 +212,11 @@ def missing_required_kinds(release: Release) -> list[str]:
 
 @router.post("/releases/{release_id}/publish", response_model=ReleaseOut, summary="發布版本")
 async def publish_release(
-    release_id: str, session: DbSession, identity: CurrentUser
+    release_id: str,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: CurrentUser,
 ) -> ReleaseOut:
     release = await load_release(session, release_id)
     await require_project_role(session, release.project, identity, ProjectRole.maintainer)
@@ -234,6 +238,8 @@ async def publish_release(
         )
 
     await submit_for_review(session, release, identity.user.id)
+    # T177:通知管理員有版本待審(網頁表單那條路徑在 web.py 同樣呼叫)。
+    await notify.release_submitted(request, session, background, release, identity.user.id)
     return ReleaseOut.model_validate(release)
 
 
@@ -269,7 +275,11 @@ async def submit_for_review(session, release: Release, actor_id) -> None:
 
 @router.post("/releases/{release_id}/approve", response_model=ReleaseOut, summary="核准版本")
 async def approve_release(
-    release_id: str, session: DbSession, identity: AdminUser
+    release_id: str,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: AdminUser,
 ) -> ReleaseOut:
     """核准一個待審版本,使其正式可下載。
 
@@ -303,12 +313,19 @@ async def approve_release(
     await session.commit()
     await session.refresh(release)
     log.info("核准版本", extra={"release_id": str(release.id)})
+    # T177:通知送審者(網頁「核准」按鈕也走這裡,兩條路徑同一份)。
+    await notify.release_decided(request, session, background, release, identity.user.id, approved=True)
     return ReleaseOut.model_validate(release)
 
 
 @router.post("/releases/{release_id}/reject", response_model=ReleaseOut, summary="退回版本")
 async def reject_release(
-    release_id: str, payload: ReleaseReject, session: DbSession, identity: AdminUser
+    release_id: str,
+    payload: ReleaseReject,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    identity: AdminUser,
 ) -> ReleaseOut:
     """退回一個待審版本,並附上理由。
 
@@ -340,6 +357,8 @@ async def reject_release(
     await session.refresh(release)
     # 🔴 log 不記理由:那是使用者寫的自由文字,可能夾帶任何東西。
     log.info("退回版本", extra={"release_id": str(release.id)})
+    # T177:通知送審者(🔴 不附退回理由全文,見 notify.py)。
+    await notify.release_decided(request, session, background, release, identity.user.id, approved=False)
     return ReleaseOut.model_validate(release)
 
 

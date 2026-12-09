@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施工計畫書:申請事項寄信通知 + 作者設定程式碼下載是否需申請(T177–T179)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background:#fff; color:#1a2540;
+       font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.75; max-width:980px; margin:0 auto; padding:32px 20px; }
+h1 { font-size:1.55rem; border-bottom:3px solid #12228f; padding-bottom:10px; }
+h2 { font-size:1.2rem; margin-top:32px; color:#12228f; border-left:5px solid #12228f; padding-left:10px; }
+h3 { font-size:1.02rem; color:#334; margin-top:22px; }
+code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:.88em;
+       font-family:Consolas,"Courier New",monospace; }
+pre { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px; padding:12px;
+      overflow-x:auto; font-size:.82rem; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.86rem; display:block; overflow-x:auto; }
+th,td { border:1px solid #dfe3ea; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#f7f8fb; color:#334; }
+blockquote { background:#f7f8fb; border-left:5px solid #12228f; border-radius:0 8px 8px 0;
+             padding:10px 18px; margin:16px 0; color:#334; }
+blockquote > :first-child { margin-top:0; }
+blockquote > :last-child { margin-bottom:0; }
+hr { border:none; border-top:1px solid #e6e9ef; margin:28px 0; }
+ul,ol { padding-left:22px; }
+li { margin:4px 0; }
+a { color:#12228f; }
+figure.diagram { margin:18px 0; overflow-x:auto; }
+figure.diagram svg { max-width:100%; height:auto; display:block; }
+details { margin:10px 0; font-size:.9rem; }
+summary { cursor:pointer; color:#12228f; }
+.banner { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px;
+          padding:10px 16px; font-size:.85rem; color:#6b7280; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<div class="banner">本頁由 <code>tools/render_docs.py</code> 自 <code>docs/計畫_申請通知信與程式碼下載設定_T177-T179.md</code> 產生。
+權威版本為 Markdown,請勿直接編輯本 HTML。</div>
+<h1>施工計畫書:申請事項寄信通知 + 作者設定程式碼下載是否需申請(T177–T179)</h1>
+<p><strong>專案:</strong> upload-program
+<strong>建立日期:</strong> 2026-12-08 18:32
+<strong>最後更新:</strong> 2026-12-08 18:51
+<strong>版本:</strong> v1.1
+<strong>對應任務:</strong> T177、T178、T179(同批另含 T180)</p>
+<hr />
+<h2>1. 需求</h2>
+<p>Benny 2026-12-08 提出兩項(裁示:<strong>雙向都寄</strong>、<strong>新專案預設需要申請</strong>):</p>
+<ol>
+<li>「所有申請項目都要發 email 通知」</li>
+<li>「後臺可以讓作者設定 程式碼下載是否要申請」</li>
+</ol>
+<h2>2. 盤點:目前有哪些「申請」</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>申請</th>
+<th>誰提出</th>
+<th>誰處理</th>
+<th>現在的通知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><strong>帳號開通</strong>(首次登入 → 待開通)</td>
+<td>新同仁</td>
+<td>平台管理員</td>
+<td>❌ 無,要管理員自己去後台看</td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>版本送審</strong>(T123 / T148)</td>
+<td>專案作者 / 維護者</td>
+<td>平台管理員</td>
+<td>❌ 無</td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>程式碼下載申請</strong>(T142)</td>
+<td>非成員</td>
+<td>專案作者</td>
+<td>❌ 無</td>
+</tr>
+<tr>
+<td>D</td>
+<td>問題回報(T99)</td>
+<td>任何人</td>
+<td>平台管理員</td>
+<td>✅ 寄給每位管理員</td>
+</tr>
+<tr>
+<td>—</td>
+<td>配額升級(extended)</td>
+<td>—</td>
+<td>—</td>
+<td>不在系統內(線下申請),不在本計畫範圍</td>
+</tr>
+</tbody>
+</table>
+<p>每一件申請都有<strong>兩個方向</strong>:「有人提出 → 通知處理者」與「處理完 → 通知申請人」。
+T99 只做了 D 的前半。</p>
+<h2>3. T177:申請事項寄信通知</h2>
+<h3>3.1 寄什麼、寄給誰</h3>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>收件人</th>
+<th>信裡放什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 新帳號待開通</td>
+<td>每位管理員</td>
+<td>「有一位新同仁等待開通」+ 後台連結</td>
+</tr>
+<tr>
+<td>A2 帳號已開通</td>
+<td>該同仁</td>
+<td>「帳號已開通」+ 首頁連結</td>
+</tr>
+<tr>
+<td>B1 版本送審</td>
+<td>每位管理員</td>
+<td>專案名、版本號 + 待審清單連結</td>
+</tr>
+<tr>
+<td>B2 版本核准</td>
+<td>送審者</td>
+<td>專案名、版本號 + 版本頁連結</td>
+</tr>
+<tr>
+<td>B3 版本退回</td>
+<td>送審者</td>
+<td>專案名、版本號 + 版本頁連結(<strong>不含理由全文</strong>,見 3.2)</td>
+</tr>
+<tr>
+<td>C1 程式碼下載申請</td>
+<td>專案作者</td>
+<td>專案名 + 申請處理頁連結</td>
+</tr>
+<tr>
+<td>C2 申請核准</td>
+<td>申請人</td>
+<td>專案名 + 專案頁連結</td>
+</tr>
+<tr>
+<td>C3 申請拒絕</td>
+<td>申請人</td>
+<td>專案名 + 專案頁連結(<strong>不含理由全文</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>撤銷授權(C 的 revoke)不寄:那是作者收回自己給過的東西,不是處理一件申請。</p>
+<h3>3.2 沿用 T99 的規矩(一條都不放寬)</h3>
+<ul>
+<li>收件地址只來自 <code>users.notify_email</code>(契約 §4.2a <strong>L1b</strong>,只信 <code>email_verified=true</code>)。
+  L1b 是「通知用」,寄給申請人與作者都在用途內(T99 設計文件已註明「L1b 允許,另立任務」)。</li>
+<li><strong>沒有信箱就不寄</strong>,不報錯;<strong>寄信失敗不阻斷業務流程</strong>:一律在 commit 之後用
+  <code>BackgroundTasks</code> 排到回應之後。</li>
+<li><strong>一人一封</strong>,不用 To 塞多人。</li>
+<li>信件<strong>不含使用者寫的自由文字</strong>(申請理由、退回理由、拒絕理由):信箱不是稽核紀錄,
+  也沒有權限判斷。信裡只放「哪個專案、哪一版、結果」與直達連結,理由要登入看。</li>
+<li><strong>收件地址與人名不進 log</strong>;信中<strong>不放任何人的姓名或信箱</strong>(L1 顯示名稱的放寬只限本服務的 HTML 頁面,
+  信件屬於「本服務以外」,🔴 不得再散布)。所以 A1 的信不寫新同仁的名字。</li>
+<li><strong>自己處理自己的事不寄</strong>:作者核准自己的申請、管理員送審自己的版本,不寄信給自己。</li>
+</ul>
+<h3>3.3 實作形狀</h3>
+<ul>
+<li>新增 <code>app/notify.py</code>:八個事件各一個函式,共用「查收件人 → 組信 → 排背景任務」。
+  <code>issues.py</code> 的 <code>_notify_admins</code> 改用同一份「查管理員信箱」,不留兩套查詢。</li>
+<li>呼叫點:</li>
+<li>A1:<code>security.py</code> 建立待開通使用者的那一段<strong>沒有</strong> <code>BackgroundTasks</code>(它在認證相依裡)。
+    改在 OIDC callback(<code>auth.py</code>)判斷「這次是新建的待開通帳號」後寄。
+    只用 Bearer token 打 API 首次建立的帳號(極少)不寄,在日誌記為已知缺口。</li>
+<li>A2:網頁「一鍵開通」與 <code>PATCH /v1/admin/users/{id}</code> 兩條都寄(只在 pending → active 時)。</li>
+<li>B1–B3:放在 <code>submit_for_review()</code> / <code>approve_release()</code> / <code>reject_release()</code> 的呼叫端,
+    網頁與 API 兩條路徑都會寄。</li>
+<li>C1–C3:<code>web.py</code> 的申請、核准、拒絕三個表單。</li>
+</ul>
+<h3>3.4 ⚠ 上線前提:目前信根本寄不出去</h3>
+<p><code>MAIL_ENABLED</code> 在 VM 上仍是 <code>false</code>,SMTP relay 從沒驗過(狀態總覽已列為風險)。
+T177 做完,<strong>在 VM 打開之前一封都不會寄</strong>。所以另立 T179:</p>
+<ul>
+<li><strong>T179 後台顯示寄信狀態</strong>:管理總覽顯示「寄信:已開啟 / 未開啟」。
+  沒有這一格,大家會以為系統會通知,其實沒有(與 T135 同一個病)。</li>
+<li>另附 VM 開通步驟(<code>.env</code> 加 <code>MAIL_ENABLED=true</code>、<code>SMTP_HOST</code> 等,<strong>實際值要問 IT</strong>)。</li>
+</ul>
+<h2>4. T178:作者設定「程式碼下載是否需要申請」</h2>
+<h3>4.1 行為</h3>
+<table>
+<thead>
+<tr>
+<th>設定</th>
+<th>非成員下載原始碼</th>
+<th>專案頁顯示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>需要申請</strong>(預設)</td>
+<td>要作者核准(現行 T142 行為)</td>
+<td>「申請下載」表單</td>
+</tr>
+<tr>
+<td><strong>不需申請</strong></td>
+<td>看得到專案的人就能直接下載</td>
+<td>直接顯示「下載」,不顯示申請表單</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>說明文件與執行檔<strong>不受影響</strong>,本來就不鎖。</li>
+<li>設定只影響「看得到這個專案的人」:私人專案仍然只有成員看得到,這個開關不改可見性。</li>
+<li>由<strong>專案擁有者</strong>設定(與「可見性」同一張卡片、同一個權限層級),平台管理員也可以改。</li>
+<li>改設定寫一筆稽核。</li>
+<li>從「需要」改成「不需要」時,<strong>既有的申請紀錄保留不刪</strong>;作者之後改回「需要」,
+  已核准的人照樣可以下載。</li>
+</ul>
+<h3>4.2 對現有資料的影響:🟡 加欄位</h3>
+<ul>
+<li>migration <code>0014</code>:<code>projects.source_requires_approval BOOLEAN NOT NULL DEFAULT true</code>。</li>
+<li>既有專案一律是 <code>true</code>,<strong>行為與今天完全相同</strong>,不需要任何 UPDATE。</li>
+<li>有 downgrade(刪欄位),本機 up → down → up 演練。</li>
+</ul>
+<h3>4.3 判斷只寫一份</h3>
+<p><code>source_access.may_download()</code> 加一行「專案不需申請 → 放行」,兩條下載路徑
+(一般下載與最新版捷徑)自動一致。專案頁的「下載 / 申請下載」按鈕改用同一個判斷。</p>
+<h2>5. 測試(先紅後綠)</h2>
+<ul>
+<li>T177:八個事件各一條「有寄、寄給對的人、信裡沒有理由全文與姓名」,另有
+  「沒信箱不寄」「寄信失敗回應仍成功」「自己處理自己的不寄」「<code>MAIL_ENABLED=false</code> 不寄」。</li>
+<li>T178:關閉申請後非成員可直接下載原始碼;私人專案仍 404;只有擁有者 / 管理員能改;
+  專案頁不再出現申請表單;預設值為需要申請。</li>
+<li>T179:管理總覽顯示寄信狀態。</li>
+</ul>
+<h2>6. 發布</h2>
+<p>同批另有 T180(檔案順序:執行檔 → 說明 → 程式碼,Benny 2026-12-08 截圖指示,無資料影響)。</p>
+<p>建議 T177–T180 一起發 <strong>v0.4.7</strong>,或依 Benny 指示與資安修補合併。
+有 migration,部署時要跑 <code>alembic upgrade head</code>。</p>
+<h2>7. 回滾</h2>
+<ul>
+<li>T177 / T179:純程式,換回前一版映像即可。</li>
+<li>T178:換回前一版映像 + <code>alembic downgrade -1</code>(只刪新欄位;被設成「不需申請」的設定會遺失,
+  回到全部需要申請)。</li>
+</ul>
+<hr />
+<h2>版本歷史</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改人</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.1</td>
+<td>2026-12-08 18:51</td>
+<td>Claude</td>
+<td>施工完成回寫:四項皆完成(全套 772);裁示記錄為「雙向都寄」「新專案預設需要申請」;§6 補記同批的 T180</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-12-08 18:32</td>
+<td>Claude(Benny:「所有申請項目都要發 email 通知」「後臺可以讓作者設定 程式碼下載是否要申請」)</td>
+<td>初版:盤點三類申請 × 兩個方向共八種信、沿用 T99 規矩;作者設定開關(🟡 加欄位,預設維持現行行為);寄信狀態顯示於後台</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

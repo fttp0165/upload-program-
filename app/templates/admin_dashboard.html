@@ -190,6 +190,17 @@
   <dl class="artifact-meta">
     <dt>服務版本</dt><dd>upload-program v{{ app_version }}</dd>
     <dt>環境</dt><dd>{{ environment }}</dd>
+    {# T179:🔴 不顯示收件人、不顯示任何信箱(L1b 第 14 條);只顯示開或沒開。 #}
+    <dt>寄信通知</dt>
+    <dd>
+      {% if mail_enabled %}
+        <span class="badge">已開啟</span>
+        <span class="muted">(帳號開通、版本送審、程式碼下載申請與問題回報會寄信;沒有已驗證信箱的人收不到)</span>
+      {% else %}
+        <span class="badge badge-warn">未開啟</span>
+        <span class="muted">(一封信都不會寄;要在主機的 <code>.env</code> 設定 <code>MAIL_ENABLED=true</code> 與 SMTP 主機)</span>
+      {% endif %}
+    </dd>
     <dt>稽核保留期</dt><dd>{{ retention_days }} 天(清除需由 <code>tools/purge_audit.py</code> 搭配 cron 執行)</dd>
   </dl>
 </section>

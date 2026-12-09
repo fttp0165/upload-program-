@@ -8,10 +8,10 @@ import logging
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, BackgroundTasks, Query, Request
 from sqlalchemy import func, select
 
-from .. import problems
+from .. import notify, problems
 from ..audit import AuditAction, record
 from ..models import AuditEvent, User, UserStatus
 from ..schemas import AuditEventOut, AuditPage, UserOut, UserPage, UserPatch
@@ -45,7 +45,12 @@ async def list_users(
 
 @router.patch("/users/{user_id}", response_model=UserOut, summary="開通 / 停用 / 指派平台角色")
 async def patch_user(
-    user_id: str, payload: UserPatch, session: DbSession, admin: AdminUser
+    user_id: str,
+    payload: UserPatch,
+    request: Request,
+    background: BackgroundTasks,
+    session: DbSession,
+    admin: AdminUser,
 ) -> UserOut:
     user = (
         await session.execute(select(User).where(User.id == parse_uuid(user_id, "使用者")))
@@ -57,6 +62,9 @@ async def patch_user(
         # 停用自己會讓平台可能一個管理員都不剩。
         raise problems.conflict("不能停用自己的帳號;請由其他管理員操作。")
 
+    # T177:記下「這次是不是由非 active 變成 active」—— 只有那一次要寄開通信,
+    # 已經是 active 的人被 PATCH 一次 active 不該再收一封。
+    newly_active = payload.status is UserStatus.active and user.status is not UserStatus.active
     if payload.status is not None:
         if payload.status is UserStatus.active and user.activated_at is None:
             user.activated_at = datetime.now(UTC)
@@ -98,6 +106,8 @@ async def patch_user(
             "new_role": user.platform_role.value,
         },
     )
+    if newly_active:
+        await notify.account_activated(request, session, background, user.id, admin.user.id)
     return UserOut.model_validate(user)
 
 

@@ -14,6 +14,7 @@ from sqlalchemy.orm import selectinload
 
 from .models import (
     Artifact,
+    ArtifactKind,
     Project,
     ProjectMember,
     ProjectTag,
@@ -139,8 +140,24 @@ async def query_releases(
 # --- T106:檢視面只顯示上傳成功的檔案 ---------------------------------------
 
 
+# T180:檔案顯示順序 —— 執行檔 → 說明 → 程式碼(Benny 2026-12-08 指示)。
+# 🔴 理由:大多數人點進專案是要「拿來用」,執行檔排第一個就不必往下找;
+#    程式碼是少數人(要接手維護的)才要的,而且非成員還要申請(T142),放最後。
+#    原本依檔名排序,哪一類排前面全看檔名的第一個字,同一個專案每版都可能不一樣。
+_KIND_ORDER = {ArtifactKind.binary: 0, ArtifactKind.doc: 1, ArtifactKind.source: 2}
+
+
+def artifact_sort_key(artifact: Artifact) -> tuple[int, str]:
+    """檔案的排序鍵:先依類別(執行檔 → 說明 → 程式碼),同類再依檔名。
+
+    參數:artifact(只讀 `kind` 與 `filename`)。回傳:可比較的 tuple。副作用:無。
+    ⚠ 未知類別排最後(不拋錯):多一種類別時畫面照樣能開,只是那一類暫時墊底。
+    """
+    return (_KIND_ORDER.get(artifact.kind, len(_KIND_ORDER)), artifact.filename)
+
+
 def ready_artifacts(release: Release | None) -> list[Artifact]:
-    """回傳這一版**上傳成功**的檔案,依檔名排序。
+    """回傳這一版**上傳成功**的檔案,依 `artifact_sort_key` 排序(T180 起不再只看檔名)。
 
     參數:release(可為 None,例如專案還沒有任何已發布版本)。
     回傳:`upload_status is ready` 的 Artifact 清單。副作用:無(純函式,不查 DB)。
@@ -161,5 +178,5 @@ def ready_artifacts(release: Release | None) -> list[Artifact]:
         return []
     return sorted(
         (a for a in release.artifacts if a.upload_status is UploadStatus.ready),
-        key=lambda a: a.filename,
+        key=artifact_sort_key,
     )

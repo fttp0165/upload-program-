@@ -86,6 +86,8 @@ class ProjectOut(ORMModel):
     my_role: ProjectRole | None = None
     tags: list[str] = []
     quota_tier: QuotaTier = QuotaTier.standard
+    # T178:唯讀。修改走專案頁表單(擁有者),API 不開寫入 —— 少一條要守的路徑。
+    source_requires_approval: bool = True
     # 級距對應的上限位元組數。不是 ORM 欄位(政策值來自設定),
     # 由 security.project_out() 統一填,前端才能顯示「已用 x / 上限 y」。
     quota_bytes: int | None = None

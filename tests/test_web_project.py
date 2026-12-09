@@ -461,7 +461,8 @@ async def test_viewer看不到建立新版本(client, app, oidc):
     body = _main(await _btn_page(client, app, oidc, "press-b", viewer))
     assert "建立新版本" not in body, "viewer 建不了版本,不該看到那個入口"
     # 守門:別把讀得到的人一起擋掉。
-    assert "查看版本歷史" in body
+    # T181:設計稿把字樣改成「版本歷史」;守的是**入口在**,所以改驗連結本身而不綁字樣。
+    assert 'href="/upload/projects/press-b/releases"' in body
 
 
 async def test_改樣式不得改行為(client, app, oidc):

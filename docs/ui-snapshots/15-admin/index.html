@@ -125,7 +125,7 @@
     </a>
 
     
-    <p class="muted side-version">upload-program v0.4.7</p>
+    <p class="muted side-version">upload-program v0.4.9</p>
   </aside>
 
 
@@ -254,14 +254,16 @@
 <section class="admin-system">
   <h2>系統</h2>
   <dl class="artifact-meta">
-    <dt>服務版本</dt><dd>upload-program v0.4.7</dd>
+    <dt>服務版本</dt><dd>upload-program v0.4.9</dd>
     <dt>環境</dt><dd>dev</dd>
     
     <dt>寄信通知</dt>
     <dd>
       
         <span class="badge badge-warn">未開啟</span>
-        <span class="muted">(一封信都不會寄;要在主機的 <code>.env</code> 設定 <code>MAIL_ENABLED=true</code> 與 SMTP 主機)</span>
+        
+          <span class="muted">(一封信都不會寄;要在主機的 <code>.env</code> 設定 <code>MAIL_ENABLED=true</code> 與 SMTP 主機)</span>
+        
       
     </dd>
     <dt>稽核保留期</dt><dd>365 天(清除需由 <code>tools/purge_audit.py</code> 搭配 cron 執行)</dd>

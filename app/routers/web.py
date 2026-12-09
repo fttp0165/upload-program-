@@ -79,6 +79,7 @@ from .projects import create_comment, delete_comment
 from .releases import (
     RELEASE_DELETE_MIN_ROLE,
     REQUIRED_KINDS,
+    UploadsInProgress,
     approve_release,
     delete_confirmation_ok,
     delete_release_core,
@@ -1233,6 +1234,8 @@ async def upload_page(
             "upload.html",
             # T161:刪除入口依狀態分級(草稿 maintainer、待審 / 已發布 owner),判準只有一張表。
             can_delete=may_delete_release(role, identity.user, release.status),
+            # T154:送審被擋下時導回本頁帶的旗標(只認白名單值,不把查詢字串原樣顯示出來)。
+            submit_error="uploading" if request.query_params.get("error") == "uploading" else "",
             identity=identity,
             release=release,
             project=release.project,
@@ -1298,9 +1301,14 @@ async def publish_release_form(
         if missing_required_kinds(release):
             # T65:三類齊備(規則本體在 releases.missing_required_kinds,只存在一份)
             return _redirect(request, f"/releases/{release.id}/upload?error=missing-kinds")
-        await submit_for_review(session, release, identity.user.id)
-        # T177:通知管理員有版本待審(API 那條路徑在 releases.py 同樣呼叫)。
-        await notify.release_submitted(request, session, background, release, identity.user.id)
+        try:
+            submitted = await submit_for_review(session, release, identity.user.id)
+        except UploadsInProgress:
+            # T154:還有檔案在傳,先別送審(否則核准的會不是最後那一份)。
+            return _redirect(request, f"/releases/{release.id}/upload?error=uploading")
+        if submitted:
+            # T177:通知管理員有版本待審(API 那條路徑在 releases.py 同樣呼叫)。
+            await notify.release_submitted(request, session, background, release, identity.user.id)
 
     return _redirect(request, f"/releases/{release.id}/upload")
 

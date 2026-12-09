@@ -23,7 +23,7 @@ from sqlalchemy.exc import IntegrityError
 
 from .. import filetypes, limits, problems, quota, source_access
 from ..audit import AuditAction, record
-from ..models import Artifact, ArtifactKind, ProjectRole, ReleaseStatus, UploadStatus
+from ..models import Artifact, ArtifactKind, ProjectRole, Release, ReleaseStatus, UploadStatus
 from ..schemas import ArtifactOut
 from ..security import (
     CurrentUser,
@@ -134,6 +134,9 @@ async def upload_artifact(
         await session.rollback()
         raise problems.conflict(f"檔案 {name} 已存在") from None
     await session.refresh(artifact)
+    # T154:串流可能要好幾分鐘。先結束這一段讀取交易,不要在整段上傳期間佔著資料庫交易
+    # (也讓「上傳中被送審」這件事真的有機會發生在別的連線上 —— 收尾閘要擋的就是它)。
+    await session.commit()
 
     key = f"projects/{release.project_id}/releases/{release.id}/{artifact.id}/{name}"
     detected = filetypes.OCTET_STREAM
@@ -179,6 +182,32 @@ async def upload_artifact(
     if quota.over_quota(settings, release.project, result.size_bytes):
         await _discard(session, storage, artifact, key, identity.user.id)
         raise quota.too_large(settings, release.project, result.size_bytes)
+
+    # 🔴 T154 收尾閘(第二條審核繞過的修正):開始時是草稿,不代表**收完時**還是草稿。
+    # 大檔上傳要好幾分鐘,這段期間作者可能已送審、管理員甚至已核准;原本這裡直接標 ready,
+    # 檔案就這樣掛進待審 / 已發布版本 —— 管理員核准的不再是他看過的那一份(T123)。
+    # 以列鎖重讀狀態,並在**同一個交易**裡寫入 ready:送審那一側也鎖同一列(submit_for_review),
+    # 兩邊因此不可能交錯。⚠ SQLite 會忽略 FOR UPDATE,但它的寫入本來就是整庫序列化。
+    current = (
+        await session.execute(
+            select(Release.status).where(Release.id == release.id).with_for_update()
+        )
+    ).scalar_one_or_none()
+    if current is None:
+        # 版本在上傳途中被刪了:檔案列已隨版本 CASCADE 刪除,只剩物件要清。不能走 _discard
+        # (刪一個已不存在的列會 StaleDataError → 500)。
+        await session.rollback()
+        try:
+            await storage.delete(key)
+        except Exception:  # noqa: BLE001 —— 清理失敗不得蓋掉真正的錯誤
+            log.warning("殘留物件清除失敗", extra={"storage_key": key})
+        raise problems.not_found("版本已被刪除,本次上傳作廢")
+    if current is not ReleaseStatus.draft:
+        await _discard(session, storage, artifact, key, identity.user.id)
+        log.warning("上傳收尾時版本已非草稿,作廢", extra={"artifact_id": str(artifact.id)})
+        raise problems.conflict(
+            "版本已送審,本次上傳作廢。若還要加檔案,請先請管理員退回,或建立新版本。"
+        )
 
     artifact.storage_key = key
     artifact.size_bytes = result.size_bytes

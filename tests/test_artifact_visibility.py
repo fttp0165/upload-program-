@@ -82,6 +82,11 @@ async def _project_with_broken_artifact(client, app, oidc, slug):
         ).scalar_one()
         artifact.upload_status = UploadStatus.pending
         artifact.size_bytes = 0
+        # T154:6 小時內的 pending 列代表「還在傳」,會擋送審;這裡要模擬的是**中斷殘留**,
+        # 所以把建立時間推到窗外。少了這行,送審會(正確地)回 422「仍有檔案上傳中」。
+        from datetime import UTC, datetime, timedelta
+
+        artifact.created_at = datetime.now(UTC) - timedelta(hours=7)
         await session.commit()
 
     await _publish_and_approve(client, app, oidc, token, release_id)

@@ -143,3 +143,22 @@
     });
   });
 })();
+
+/* T154(#33):送審鈕送出後立刻停用,防止連點。
+ *
+ * 伺服器端早就冪等(待審中再送一次不會重送、不會多寫稽核),這裡只是讓使用者
+ * 看得出「已經送出了」—— 沒有回饋的按鈕,使用者的直覺是再按一次。
+ * 獨立於上方的上傳區塊:沒有 #uploader(例如檔案都傳好了)時,送審鈕照樣要有這個行為。
+ */
+(function () {
+  "use strict";
+  var form = document.querySelector(".publish-form");
+  if (!form) return;
+  form.addEventListener("submit", function () {
+    var button = form.querySelector("button[type=submit]");
+    if (!button) return;
+    // 在 submit 事件裡停用不會取消這一次送出,只會擋住後續的點擊。
+    button.disabled = true;
+    button.textContent = "送審中…";
+  });
+})();

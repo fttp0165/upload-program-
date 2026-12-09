@@ -2,7 +2,7 @@
 
 import logging
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Query, Request, Response, status
@@ -12,7 +12,7 @@ from sqlalchemy.orm import selectinload
 
 from .. import notify, problems
 from ..audit import AuditAction, record
-from ..models import ArtifactKind, ProjectRole, Release, ReleaseStatus, UploadStatus
+from ..models import Artifact, ArtifactKind, ProjectRole, Release, ReleaseStatus, UploadStatus
 from ..queries import query_releases
 from ..schemas import ReleaseCreate, ReleaseOut, ReleasePage, ReleaseReject, ReleaseUpdate
 from ..security import (
@@ -221,8 +221,10 @@ async def publish_release(
     release = await load_release(session, release_id)
     await require_project_role(session, release.project, identity, ProjectRole.maintainer)
 
-    if release.status is ReleaseStatus.published:
-        return ReleaseOut.model_validate(release)  # 冪等:重複發布不算錯
+    if release.status is not ReleaseStatus.draft:
+        # 冪等:已送審 / 已發布的版本再按一次不算錯,回現況。
+        # T154(#34):原本只有 published 走這裡,**待審中**再送一次會重跑送審、多寫一筆稽核。
+        return ReleaseOut.model_validate(release)
     ready = [a for a in release.artifacts if a.upload_status is UploadStatus.ready]
     if not ready:
         raise problems.unprocessable(
@@ -237,27 +239,78 @@ async def publish_release(
             f"各至少一個;目前缺:{'、'.join(missing)}。",
         )
 
-    await submit_for_review(session, release, identity.user.id)
-    # T177:通知管理員有版本待審(網頁表單那條路徑在 web.py 同樣呼叫)。
-    await notify.release_submitted(request, session, background, release, identity.user.id)
+    try:
+        submitted = await submit_for_review(session, release, identity.user.id)
+    except UploadsInProgress as exc:
+        raise problems.unprocessable("upload-in-progress", "仍有檔案上傳中", str(exc)) from None
+    if submitted:
+        # T177:通知管理員有版本待審(網頁表單那條路徑在 web.py 同樣呼叫)。
+        await notify.release_submitted(request, session, background, release, identity.user.id)
     return ReleaseOut.model_validate(release)
 
 
-async def submit_for_review(session, release: Release, actor_id) -> None:
+# T154:「上傳中」的檔案列多久以內算真的還在傳。超過的視為中斷殘骸(容器重啟、網路斷線),
+# 不擋送審 —— 否則一次中斷的上傳會讓版本**永遠**送不出去,而畫面上沒有任何入口能清掉它。
+# 就算殘骸之後「復活」收尾,上傳收尾閘(artifacts.upload_artifact)也會因版本已非草稿而作廢它。
+UPLOAD_IN_PROGRESS_WINDOW = timedelta(hours=6)
+
+
+class UploadsInProgress(Exception):
+    """送審時仍有檔案在上傳中(T154)。訊息是給使用者看的中文。"""
+
+
+def _aware(value: datetime) -> datetime:
+    """SQLite 讀回來的時間沒有時區;本專案一律存 UTC,補上即可比較。"""
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
+
+
+async def submit_for_review(session, release: Release, actor_id) -> bool:
     """把一個已驗證過(有檔、三類齊備)的草稿送審:狀態轉 `pending_review` 並留稽核。
 
     參數:session、release(呼叫端已驗證可送審)、actor_id 送審者的 user id。
-    副作用:改寫 `status`、清空 `review_note`、寫一筆 `release.publish` 稽核、commit。
+    回傳:True = 這次真的送出;False = 版本已不是草稿(別的請求先送了),什麼都沒做。
+    副作用:改寫 `status`、清空 `review_note` 與上次審核人 / 時間、寫一筆 `release.publish` 稽核、commit。
+    例外:`UploadsInProgress` —— 仍有檔案在上傳中(呼叫端轉成 422 或帶錯誤回上傳頁)。
+
+    🔴 T154:先以**列鎖**重讀狀態、再查有沒有上傳中的檔案。上傳收尾那一側鎖的是同一列
+    (`artifacts.upload_artifact`),兩邊因此不可能交錯:要嘛檔案先收完、送審看得到它;
+    要嘛送審先成立、收尾看到「已非草稿」而作廢。
 
     🔴 **API 與網頁表單共用這一份**(T148)。T123 只改了 API 那條路徑,網頁的
     `publish_release_form` 仍直接把版本設成 `published` —— 一般使用者從網頁按發布
     就繞過了管理員審核,也不留稽核。狀態轉移只存在一份,第二條路徑才不會再漏改。
     """
+    current = (
+        await session.execute(
+            select(Release.status).where(Release.id == release.id).with_for_update()
+        )
+    ).scalar_one_or_none()
+    # ⚠ 兩條提早離開的路**不呼叫 rollback()**:rollback 會讓已載入的物件全部過期,
+    # 呼叫端接著讀 `release` 就會在 async 下觸發延遲載入(MissingGreenlet)。
+    # 這裡只讀過、鎖過,沒有寫入;交易與鎖在請求結束、session 關閉時一併釋放。
+    if current is not ReleaseStatus.draft:
+        return False
+    cutoff = datetime.now(UTC) - UPLOAD_IN_PROGRESS_WINDOW
+    started = (
+        await session.execute(
+            select(Artifact.created_at).where(
+                Artifact.release_id == release.id,
+                Artifact.upload_status == UploadStatus.pending,
+            )
+        )
+    ).scalars().all()
+    if any(_aware(t) >= cutoff for t in started if t is not None):
+        raise UploadsInProgress("仍有檔案上傳中,請等上傳完成後再送審。")
+
     # T123:作者按「發布」= **送審**,不是直接上架。
     # 🔴 `published_at` 刻意留到核准當下才寫——它是「何時變成可下載」,
     # `latest_published_release()` 依它排序,語意不能因為多了一道審核而漂移。
     release.status = ReleaseStatus.pending_review
     release.review_note = ""  # 重送時清掉上一次的退回理由,否則畫面會顯示已經處理過的舊話
+    # T154(#35):退回後重送,上一次的審核人 / 時間也要清掉 —— 留著的話待審清單會顯示
+    # 「已由某某審核」,而這一份其實還沒有人看過。
+    release.reviewed_by_id = None
+    release.reviewed_at = None
     record(
         session,
         action=AuditAction.release_publish,
@@ -271,6 +324,7 @@ async def submit_for_review(session, release: Release, actor_id) -> None:
     await session.commit()
     await session.refresh(release)
     log.info("送出審核", extra={"release_id": str(release.id), "artifacts": ready})
+    return True
 
 
 @router.post("/releases/{release_id}/approve", response_model=ReleaseOut, summary="核准版本")

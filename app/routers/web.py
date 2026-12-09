@@ -66,6 +66,7 @@ from ..security import (
     get_project,
     may_delete_release,
     may_manage_releases,
+    may_see_unpublished,
     parse_uuid,
     project_role,
     require_admin,
@@ -998,7 +999,7 @@ async def project_releases_page(
     total, releases = await query_releases(
         session,
         project,
-        include_drafts=role is not None or identity.user.is_admin,
+        include_drafts=may_see_unpublished(role, identity.user),  # T157:viewer 不含未發布
         limit=PAGE_SIZE,
         offset=offset,
     )

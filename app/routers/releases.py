@@ -21,6 +21,7 @@ from ..security import (
     CurrentUser,
     DbSession,
     get_project,
+    may_see_unpublished,
     parse_uuid,
     require_project_read,
     require_project_role,
@@ -100,7 +101,7 @@ async def list_releases(
     total, rows = await query_releases(
         session,
         project,
-        include_drafts=role is not None or identity.user.is_admin,
+        include_drafts=may_see_unpublished(role, identity.user),  # T157:viewer 不含未發布
         limit=limit,
         offset=offset,
     )
@@ -156,7 +157,9 @@ async def create_release(
 async def get_release(release_id: str, session: DbSession, identity: CurrentUser) -> ReleaseOut:
     release = await load_release(session, release_id)
     role = await require_project_read(session, release.project, identity)
-    if release.status is ReleaseStatus.draft and role is None and not identity.user.is_admin:
+    # T157:未發布(草稿 / 待審)只給 maintainer 以上與管理員看。🔴 原本只擋「草稿且非成員」,
+    # 非成員因此讀得到**待審**版本。404 不是 403:403 等於承認這個版本存在。
+    if release.status is not ReleaseStatus.published and not may_see_unpublished(role, identity.user):
         raise problems.not_found("找不到該版本")
     return ReleaseOut.model_validate(release)
 

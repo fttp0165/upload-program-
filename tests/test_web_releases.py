@@ -353,8 +353,13 @@ async def test_草稿在版本歷史頁要有繼續編輯的入口(client, app, 
     assert f"/releases/{release_id}/upload" in body, "入口要指向該草稿的上傳頁"
 
 
-async def test_viewer看得到草稿但不得看到編輯入口(client, app, oidc):
-    """🔴 給一個按下去必然 403 的連結,比不給更糟。"""
+async def test_viewer看不到草稿_自然也沒有編輯入口(client, app, oidc):
+    """T157(Q6 裁示)改寫:原本是「viewer 看得到草稿,但不得看到編輯入口」。
+
+    Q6 之後未發布版本只給 maintainer 以上與管理員看 —— viewer 連草稿都看不到。
+    原本要守的「別給 viewer 一個必然 403 的編輯入口」因此由更強的條件保證;
+    這裡改成釘住新行為,並保留「沒有編輯入口」那一句當作雙重保險。
+    """
     await make_user(app, "sub-owner-t100b")
     owner = oidc.issue("sub-owner-t100b")
     await _project(client, token=owner, slug="viewer-tool")
@@ -374,8 +379,7 @@ async def test_viewer看得到草稿但不得看到編輯入口(client, app, oid
     )
     assert resp.status_code == 200
     body = _main(resp.text)
-    # 前提斷言:viewer 確實看得到這個草稿,否則下面的反向斷言只是在測「什麼都沒有」
-    assert "草稿" in body, "前提不成立:viewer 看不到草稿,反向斷言會假綠"
+    assert "v0.9.0" not in body, "🔴 T157:viewer 不得看到未發布的版本"
     assert EDIT_HINT not in body, "🔴 viewer 改不動,不該給編輯入口"
 
 

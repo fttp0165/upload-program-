@@ -29,6 +29,7 @@ from ..security import (
     CurrentUser,
     DbSession,
     get_project,
+    may_see_unpublished,
     parse_uuid,
     require_project_read,
     require_project_role,
@@ -288,11 +289,11 @@ async def download_artifact(
 ) -> StreamingResponse:
     release = await load_release(session, release_id)
     role = await require_project_read(session, release.project, identity)
-    # T123:改成「不是 published 就擋」,`pending_review` 因此自動獲得與草稿
-    # **相同的可見性**——非成員 404、專案成員看得到。刻意沿用既有規則而不是
-    # 為審核另立一套:兩套可見性規則遲早會分岔,而分岔的那一邊就是漏洞。
+    # T123:「不是 published 就擋」,`pending_review` 與草稿同一條可見性。
+    # T157(Q6):看得到未發布版本的只有 maintainer 以上與管理員 —— viewer 原本可以在核准前下載。
+    # 判準只有一份(`may_see_unpublished`),版本詳情與清單也用它。
     # 🔴 404 不是 403——403 等於承認這個版本存在。
-    if release.status is not ReleaseStatus.published and role is None and not identity.user.is_admin:
+    if release.status is not ReleaseStatus.published and not may_see_unpublished(role, identity.user):
         raise problems.not_found("找不到該檔案")
 
     artifact = _find_artifact(release, artifact_id)

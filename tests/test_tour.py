@@ -41,7 +41,8 @@ def _template_attr(attr: str) -> set[str]:
 async def test_每一頁以外部檔載入tour_js(client, active_user):
     _, token = active_user
     body = (await client.get("/", headers={**BROWSER, **auth(token)})).text
-    assert re.search(rf'<script src="{PREFIX}/static/tour\.js" defer></script>', body)
+    # T184:網址帶 ?v=<版本>(換版後瀏覽器才會重抓)
+    assert re.search(rf'<script src="{PREFIX}/static/tour\.js\?v=[^"]+" defer></script>', body)
 
 
 async def test_tour_js可取得(client):

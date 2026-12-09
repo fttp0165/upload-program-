@@ -255,6 +255,8 @@ def _rewrite(html: str, paths: dict[str, str]) -> str:
 
     html = re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.DOTALL)
     html = html.replace(f'"{PREFIX}/static/', '"../assets/')
+    # T184:線上網址帶 `?v=<版本>` 防快取;離線快照是檔案,查詢字串沒有意義,拿掉。
+    html = re.sub(r'("\.\./assets/[^"?]+)\?v=[^"]*"', r'\1"', html)
 
     def link(m: re.Match) -> str:
         attr, url = m.group(1), m.group(2)

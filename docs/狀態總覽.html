@@ -65,14 +65,52 @@ summary { cursor:pointer; color:#12228f; }
 <hr />
 <h2>1. 一句話</h2>
 <p><strong>線上是 <code>v0.4.8</code>(2026-12-09 13:10 換版,容器實測 <code>running 0.4.8</code>)—— 靜態檔網址帶版本號,此後換版不必再按 Ctrl+F5。
-⚠ 寄信仍</strong>未開啟<strong>(<code>MAIL_ENABLED</code> 待設定,SMTP 主機待 IT 提供)。安全修補(T154 等,待 Q4 裁示)為下一版 <code>v0.4.9</code>。
-⚠ T186(CI 推映像會清掉 VM 的 GHCR 登入)已修在分支,</strong>下一次發版前務必合併<strong>,並於該次換版驗收。</strong>v0.4.7**(2026-12-09 10:19,<code>5bc45b8</code>;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143) |
-| VM 實測 | <strong>v0.4.8</strong>(2026-12-09 13:10,<code>running 0.4.8</code>;換版前 GHCR 登入被 tag CI 清掉而重登,根因見 T186) |
-| 準備發的下一版 | <strong>v0.4.9</strong>(安全修補 T154、T156、T157、T169,待 Q4 裁示;另含 T186 CI 修正) |
-| 服務狀態 | 🟢 正常 |
-| 正式資料 | 平台已上線使用中;🔴 任何動資料庫的操作,動手前必先備份並於 staging 演練 |
-| gateway <code>/upload/</code> 上限 | <strong>640m</strong>(2026-09-09 13:48 套用完成,8 條路由全通;09-08 10:36 曾套 256m) |
-| 維運排程 | ✅ 備份 02:30 / 稽核清理 04:00 / 回報清理 04:30(2026-09-07 掛上並以 cron 的最小環境實測 <code>exit=0</code>) |</p>
+⚠ 寄信仍未開啟(<code>MAIL_ENABLED</code> 待設定,SMTP 主機待 IT 提供)。安全修補(T154 等,待 Q4 裁示)為下一版 <code>v0.4.9</code>。
+⚠ T186(CI 推映像會清掉 VM 的 GHCR 登入)已修在分支,下一次發版前務必合併,並於該次換版驗收。</strong></p>
+<hr />
+<h2>2. 線上狀態</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服務位址</td>
+<td><code>https://catsapp.sporton.com.tw/upload/</code></td>
+</tr>
+<tr>
+<td>最後發布的 tag</td>
+<td><strong>v0.4.8</strong>(2026-12-09 13:03,<code>b05c216</code>;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
+</tr>
+<tr>
+<td>VM 實測</td>
+<td><strong>v0.4.8</strong>(2026-12-09 13:10,<code>running 0.4.8</code>;換版前 GHCR 登入被 tag CI 清掉而重登,根因見 T186)</td>
+</tr>
+<tr>
+<td>準備發的下一版</td>
+<td><strong>v0.4.9</strong>(安全修補 T154、T156、T157、T169,待 Q4 裁示;另含 T186 CI 修正)</td>
+</tr>
+<tr>
+<td>服務狀態</td>
+<td>🟢 正常</td>
+</tr>
+<tr>
+<td>正式資料</td>
+<td>平台已上線使用中;🔴 任何動資料庫的操作,動手前必先備份並於 staging 演練</td>
+</tr>
+<tr>
+<td>gateway <code>/upload/</code> 上限</td>
+<td><strong>640m</strong>(2026-09-09 13:48 套用完成,8 條路由全通;09-08 10:36 曾套 256m)</td>
+</tr>
+<tr>
+<td>維運排程</td>
+<td>✅ 備份 02:30 / 稽核清理 04:00 / 回報清理 04:30(2026-09-07 掛上並以 cron 的最小環境實測 <code>exit=0</code>)</td>
+</tr>
+</tbody>
+</table>
 <p>🔴 <strong>換版前必須先量 VM 現在跑哪一版 —— 它決定要不要跑 alembic</strong></p>
 <blockquote>
 <p>🖥️ <strong>在哪執行:</strong> Cats VM(ssh)· 工作目錄 <code>/opt/upload-program</code></p>

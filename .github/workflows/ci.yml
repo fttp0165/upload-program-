@@ -201,11 +201,25 @@ jobs:
       # (objects.githubusercontent.com)下載 binary,該域在 VM 白名單外(exit 28)。
       # 改用官方容器版:image 走 dockerd 的 registry mirror 拉(與 base image 同路),
       # 弱點 DB 從 ghcr 抓(VM 部署時拉過 GHCR image,該路已證實可達)。
+      #
+      # 🐛 T183(2026-12-09,PR #51 連續三次紅):弱點 DB(約 145 MB)每一輪都從零下載
+      # (`--rm` 容器沒有快取),當天 runner 下載只有約 200 KiB/s,Trivy 預設 5 分鐘逾時,
+      # 下載到四成就 `context deadline exceeded` —— **掃描根本沒開始**。
+      # 修法兩件:
+      # ① DB 放進**本專案專用**的具名 volume(`upload-program-trivy-cache`):下載過一次,
+      #    之後只做增量更新。🔴 名稱一定要帶專案名 —— runner 是共用 dockerd,
+      #    不要改成通用名稱,也不要去清別人的 volume。
+      # ② `--timeout 20m`:慢速時第一次下載(145 MB ÷ 200 KiB/s ≈ 12 分鐘)也跑得完。
+      # 🔴 掃描標準一字未動(`--exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed`):
+      #    這是讓掃描**跑得起來**,不是放寬它。
       - name: Trivy 掃描(容器版)
         run: |
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock \
+            -v upload-program-trivy-cache:/trivy-cache \
             aquasec/trivy:0.70.0 image \
+            --cache-dir /trivy-cache \
+            --timeout 20m \
             --format table --exit-code 1 \
             --severity HIGH,CRITICAL --ignore-unfixed \
             upload-program:ci

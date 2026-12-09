@@ -219,3 +219,21 @@ async def test_正常流程不受影響(client, app, oidc, storage):
     out = await approve_as_admin(client, release_id)
     assert out["status"] == "published"
     _ = ELF
+
+
+# --- T189:待審中禁止改版本說明 --------------------------------------------
+
+
+async def test_待審中不能改版本說明(client, app, oidc, storage):
+    """管理員審的是檔案 + 說明;送審後說明還能換,核准的就不是他看過的那一份。"""
+    await make_user(app, "notes-owner")
+    token = oidc.issue("notes-owner")
+    await _project(client, token, "notes-a")
+    release_id = await _ready_release(client, token, "notes-a")
+    assert (await client.patch(f"/v1/releases/{release_id}", json={"notes": "草稿時可改"}, headers=auth(token))).status_code == 200
+    await client.post(f"/v1/releases/{release_id}/publish", headers=auth(token))
+
+    resp = await client.patch(f"/v1/releases/{release_id}", json={"notes": "送審後偷改"}, headers=auth(token))
+    assert resp.status_code == 409, resp.text
+    got = await client.get(f"/v1/releases/{release_id}", headers=auth(token))
+    assert got.json()["notes"] == "草稿時可改"

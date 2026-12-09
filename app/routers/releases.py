@@ -171,6 +171,17 @@ async def update_release(
     release = await load_release(session, release_id)
     await require_project_role(session, release.project, identity, ProjectRole.maintainer)
     if payload.notes is not None:
+        # T189(T151 的安全前置):🔴 **待審中不能改說明**。管理員審的是「檔案 + 說明」;
+        # 送審後說明還能換,核准的就不是他看過的那一份 —— 與 T154 同一種繞過,只是換成說明。
+        # 以列鎖讀狀態(與送審鎖同一列),避免與送審交錯。
+        # ⚠ 已發布依 Q1-B 仍可改;「已編輯於」與稽核留改前全文屬 T151 本體。
+        current = (
+            await session.execute(
+                select(Release.status).where(Release.id == release.id).with_for_update()
+            )
+        ).scalar_one_or_none()
+        if current is ReleaseStatus.pending_review:
+            raise problems.conflict("待審中的版本不能修改說明;請先請管理員退回。")
         release.notes = payload.notes
     await session.commit()
     await session.refresh(release)

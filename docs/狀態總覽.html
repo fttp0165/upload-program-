@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-09 08:57
-<strong>版本:</strong> v2.13</p>
+<strong>最後更新:</strong> 2026-12-09 08:59
+<strong>版本:</strong> v2.14</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -66,7 +66,7 @@ summary { cursor:pointer; color:#12228f; }
 <h2>1. 一句話</h2>
 <p><strong>線上是 <code>v0.4.6</code>(2026-12-09 08:56 換版,容器實測 <code>running 0.4.6</code>)—— 教學導覽已上線。
 下一版 <code>v0.4.7</code> 已在分支完成 T177–T181(申請寄信、作者設定程式碼下載、寄信狀態、檔案順序、專案頁改版),待 Benny 說「合併 發」;
-安全修補(T154 等,待 Q4 裁示)順延至其後。⚠ VM 的 GHCR 登入已失效,發 v0.4.7 前要先重新 <code>docker login ghcr.io</code>。</strong></p>
+安全修補(T154 等,待 Q4 裁示)順延至其後。VM 的 GHCR 登入已於 2026-12-09 08:59 重新登入(<code>Login Succeeded</code>)。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -563,6 +563,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.14</td>
+<td>2026-12-09 08:59</td>
+<td>Claude(Benny 貼 VM 輸出)</td>
+<td>VM 重新 <code>docker login ghcr.io</code> 成功,§1 移除「登入失效」警示</td>
+</tr>
 <tr>
 <td>v2.13</td>
 <td>2026-12-09 08:57</td>

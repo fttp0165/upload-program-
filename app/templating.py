@@ -103,6 +103,11 @@ def render(request, template: str, **context) -> str:
     context.setdefault("current_path", str(request.url.path) or "/")
     return _env.get_template(template).render(
         url=lambda path: web_url(settings, path),
+        # T184:本服務靜態檔的網址一律帶 `?v=<版本>`。
+        # 🐛 v0.4.7 換版後瀏覽器沿用快取裡的舊 app.css,新的 HTML 配舊 CSS,版面整個散掉:
+        #    網址每版都一樣,回應又沒有快取標頭,瀏覽器沒有理由重抓。網址一變就一定重抓,
+        #    不必請每位同仁按 Ctrl+F5。🔴 模板引用 /static/ 一律用 asset(),不要用 url()。
+        asset=lambda path: f"{web_url(settings, path)}?v={APP_VERSION}",
         # 🔴 平台層短網址(契約 §2.1),**不經過 url()**——它不帶本服務的前綴。
         account_url=settings.account_console_url,
         # T67:平台入口,同樣是平台層網址,**不經過 url()**(加前綴會變成 /upload/ 自己)。

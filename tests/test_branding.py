@@ -96,7 +96,8 @@ def test_logo檔案與入口網站官方檔一致():
 def test_導航列品牌使用官方logo圖檔():
     """品牌區要有真圖,而且路徑必須經過 url()(帶 /upload 前綴)。"""
     base = (_TEMPLATES / "base.html").read_text(encoding="utf-8")
-    assert "url('/static/logo.png')" in base, (
+    # T184:靜態檔改用 asset()(= url() 的結果再加 ?v=<版本>),前綴邏輯是同一份。
+    assert "asset('/static/logo.png')" in base or "url('/static/logo.png')" in base, (
         "base.html 的品牌 logo 未用 url() 包住 —— gateway 剝前綴後轉發,"
         "裸路徑在瀏覽器端會 404(決策文件 §6.2,PLM 出過這個事故)"
     )

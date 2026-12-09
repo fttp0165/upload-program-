@@ -1457,6 +1457,8 @@ async def admin_dashboard_page(
             # T179:寄信到底有沒有開。🔴 預設是關的,而沒有這一格,所有人都會以為
             # 「系統會寄信通知」—— 與 T135 同一個病:設定沒生效,而畫面上沒有任何症狀。
             mail_enabled=bool(request.app.state.mailer.enabled),
+            # T187:開了但設定會讓信被靜默丟棄時的原因(缺 HELO、From 帶顯示名稱…)。
+            mail_problem=getattr(request.app.state.mailer, "problem", ""),
         )
     )
 

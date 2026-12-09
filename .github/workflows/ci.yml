@@ -237,6 +237,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 🐛 T186(2026-12-09):runner 跑在 Cats VM、**與部署同一個 deploy 帳號**。
+      # docker/login-action 在 post 步驟會 `docker logout ghcr.io`,登出的正是
+      # /home/deploy/.docker/config.json —— 每推一次 tag,VM 的部署登入就被清掉,
+      # 接著換版 `docker compose pull` 必然 unauthorized(v0.4.6 / v0.4.7 / v0.4.8 三次都是)。
+      # 修法:本 job 的 docker 用戶端設定改放在這次 job 專屬的 $RUNNER_TEMP(job 結束由 runner 清掉,
+      # token 不留在磁碟上)。🔴 這一步必須在「登入 GHCR」之前;不要拿掉。
+      - name: 隔離 docker 登入設定(不動 deploy 家目錄)
+        run: |
+          mkdir -p "$RUNNER_TEMP/docker-config"
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/docker-config" >> "$GITHUB_ENV"
+
       - name: 登入 GHCR
         uses: docker/login-action@v3
         with:

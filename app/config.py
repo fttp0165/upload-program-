@@ -116,7 +116,14 @@ class Settings(BaseSettings):
     mail_enabled: bool = Field(default=False, description="是否寄送回報通知信")
     smtp_host: str = Field(default="", description="公司內部 relay 主機(不需帳密)")
     smtp_port: int = Field(default=25, description="SMTP port")
-    mail_from: str = Field(default="upload-program@sporton.com.tw", description="寄件者")
+    # T187:🔴 **只能是純地址**(`cats@sporton.com.tw`),不能加顯示名稱 ——
+    # `CATS 平台 <cats@…>` 這種寫法會被公司 Exchange 靜默丟棄、不退信(2026-07-27 實測)。
+    # 預設用平台(Keycloak / portal-admin / 停機告警)實際在用、驗證過能送達的寄件者。
+    mail_from: str = Field(default="cats@sporton.com.tw", description="寄件者(純地址,不得加顯示名稱)")
+    # T187:SMTP 的 HELO / EHLO 名稱,🔴 必須是 FQDN。不設的話 smtplib 會用容器 hostname
+    # (一串亂碼),Exchange 會靜默丟棄。🔴 **不要為此改容器 hostname** ——
+    # 2026-07-29 曾因此讓全平台 443 連不上。空字串 = 未設定 = 不寄信(管理總覽會顯示原因)。
+    smtp_helo_name: str = Field(default="", description="HELO / EHLO 名稱(FQDN)")
 
     # --- 稽核紀錄(F54 / T38)---
     # 🔴 保留期是 T37 承諾的一部分:當時刻意不做下載事件表,理由是「誰下載了什麼」

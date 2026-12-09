@@ -336,6 +336,21 @@ def may_manage_releases(role: ProjectRole | None, user: User) -> bool:
     return role is not None and _ROLE_RANK[role] >= _ROLE_RANK[ProjectRole.maintainer]
 
 
+def may_see_unpublished(role: ProjectRole | None, user: User) -> bool:
+    """這個人看不看得到**未發布**(草稿 / 待審)的版本 —— 含版本詳情、檔案下載、退回理由、清單(T157)。
+
+    參數:role 當事人在該專案的角色(`None` = 非成員)、user 當事人。
+    回傳:看得到與否。副作用:無(純判斷)。
+
+    🔴 Q6 裁示:**只有 maintainer 以上與平台管理員**。viewer 與一般同仁一樣,等核准後才看得到 ——
+    核准的意義是「檢查過才給人用」,讓 viewer 在核准前就下載,等於審核只管了一半的人。
+    🔴 這是**唯一的判準**:版本詳情、下載、版本清單(API 與網頁)全部呼叫它。
+    T157 之前四處各寫一份,其中「版本詳情」只擋草稿,非成員因此讀得到待審版本。
+    `tests/test_unpublished_visibility.py` 有反向守門。
+    """
+    return may_manage_releases(role, user)
+
+
 # T161(Q7 裁示「依狀態分級」):刪除一個版本需要的最低專案角色。
 # 草稿只影響作者自己 → maintainer 即可;待審 / 已發布牽涉管理員的審核或別人的下載 → owner。
 # 平台管理員在 `require_project_role` 視同 owner,所以三種狀態都能刪。

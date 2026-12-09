@@ -66,6 +66,7 @@ from ..security import (
     get_project,
     may_delete_release,
     may_manage_releases,
+    may_see_unpublished,
     parse_uuid,
     project_role,
     require_admin,
@@ -79,6 +80,7 @@ from .projects import create_comment, delete_comment
 from .releases import (
     RELEASE_DELETE_MIN_ROLE,
     REQUIRED_KINDS,
+    UploadsInProgress,
     approve_release,
     delete_confirmation_ok,
     delete_release_core,
@@ -257,9 +259,13 @@ def _login_redirect(request: Request, next_path: str) -> RedirectResponse:
 # 這種錯不會有任何警告——只會在某一條網址上安靜地壞掉。
 @router.get("/projects/new", summary="建立專案(表單)")
 async def new_project_form(request: Request, identity: OptionalUser) -> Response:
-    """建立專案的表單。純 HTML,不需要 JS。"""
-    if (blocked := await _require_web_user(request, identity, "/projects/new")) is not None:
-        return blocked
+    """建立專案的表單。純 HTML,不需要 JS。
+
+    ⚠ 這是 GET:待開通帳號**刻意不導走**,由模板顯示開通指引(`pending_detail`)。
+    真正的關卡在 POST(`create_project_form` → `_require_active_web`)。
+    """
+    if identity is None:
+        return _login_redirect(request, "/projects/new")
     return HTMLResponse(
         render(
             request,
@@ -288,7 +294,7 @@ async def create_project_form(
     驗證失敗或短名重複時**回到表單並顯示訊息**,不丟一頁錯誤讓使用者重打;
     使用者填過的值一併帶回(逸出由 autoescape 負責)。
     """
-    if (blocked := await _require_web_user(request, identity, "/projects/new")) is not None:
+    if (blocked := await _require_active_web(request, identity, "/projects/new")) is not None:
         return blocked
     form = {"name": name, "summary": summary, "visibility": visibility}
 
@@ -514,7 +520,7 @@ async def _require_project_author(request: Request, session, slug: str, identity
 
     回傳 `(handled, project)`;`handled` 非 None 時直接回傳它(未登入/未開通)。
     """
-    handled = await _require_web_user(request, identity, f"/projects/{slug}")
+    handled = await _require_active_web(request, identity, f"/projects/{slug}")
     if handled is not None:
         return handled, None
     project = await get_project(session, slug)
@@ -576,7 +582,7 @@ async def access_request_form(
     🔴 **重複申請是更新那一筆,不是長出第二筆**(唯一約束與這裡的邏輯兩邊都擋):
     沒有它,被拒絕的人可以連按十次,而作者的待辦就變成垃圾場。
     """
-    handled = await _require_web_user(request, identity, f"/projects/{slug}")
+    handled = await _require_active_web(request, identity, f"/projects/{slug}")
     if handled is not None:
         return handled
 
@@ -737,8 +743,9 @@ async def edit_project_form(
     改它會讓別人已經貼出去的連結直接死掉(T96 已載明這個代價)。
     🔴 **可見性不在這裡**:那是 owner 的職權(T100),走 `/visibility`。
     """
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     project = await get_project(session, slug)
     await require_project_role(session, project, identity, ProjectRole.maintainer)
 
@@ -799,8 +806,9 @@ async def set_visibility(
     🔴 這個動作改變的是「誰看得到」,所以**必須留痕**:事後問「這個專案什麼時候
     變成全公司可見的」,沒有紀錄就等於沒有答案。
     """
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     project = await get_project(session, slug)
     # 🔴 與 API 同一條界線:owner(admin 視同 owner)才能改誰看得到。
     await require_project_role(session, project, identity, ProjectRole.owner)
@@ -842,8 +850,9 @@ async def set_source_access(
     🔴 不認得的值**不改設定**,回專案頁:預設是「需要申請」,任何猜測都只能往嚴的方向,
        而這裡最安全的猜測就是什麼都不做。
     """
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     project = await get_project(session, slug)
     await require_project_role(session, project, identity, ProjectRole.owner)
 
@@ -881,8 +890,9 @@ async def add_member_form(
 
     規則與稽核都在 `app/members.py` —— 網頁不另寫一套(兩套權限規則遲早分岔)。
     """
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     project = await get_project(session, slug)
     await require_project_role(session, project, identity, ProjectRole.owner)
 
@@ -906,8 +916,9 @@ async def remove_member_form(
 
     參數:slug、user_id。回傳:303 回專案頁。副作用:見 `members.remove_member()`。
     """
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     project = await get_project(session, slug)
     await require_project_role(session, project, identity, ProjectRole.owner)
     await remove_member(session, project, identity.user, parse_uuid(user_id, "成員"))
@@ -923,10 +934,9 @@ async def project_comment_form(
     body_markdown: Annotated[str, Form()],
 ) -> Response:
     """網頁表單版的留言。與 `POST /v1/projects/{slug}/comments` 同一段語意。"""
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
-    if not identity.user.is_active:
-        return _portal_redirect(request)
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     await create_comment(slug, ProjectCommentCreate(body_markdown=body_markdown), session, identity)
     return _redirect(request, f"/projects/{slug}")
 
@@ -937,10 +947,9 @@ async def project_comment_delete_form(
 ) -> Response:
     """網頁表單版的刪除。權限由 `delete_comment` 把關——🔴 表單可以偽造,
     畫面上不顯示按鈕只是不給機會按,真正的界線在那裡。"""
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}")
-    if not identity.user.is_active:
-        return _portal_redirect(request)
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}")) is not None:
+        return blocked
     await delete_comment(slug, comment_id, session, identity)
     return _redirect(request, f"/projects/{slug}")
 
@@ -990,7 +999,7 @@ async def project_releases_page(
     total, releases = await query_releases(
         session,
         project,
-        include_drafts=role is not None or identity.user.is_admin,
+        include_drafts=may_see_unpublished(role, identity.user),  # T157:viewer 不含未發布
         limit=PAGE_SIZE,
         offset=offset,
     )
@@ -1069,14 +1078,22 @@ def _redirect(request: Request, path: str) -> RedirectResponse:
     return RedirectResponse(f"{url}{sep}{query}", status_code=303)
 
 
-async def _require_web_user(request: Request, identity, next_path: str):
-    """網頁的「必須已開通」關卡。
+async def _require_active_web(request: Request, identity, next_path: str):
+    """網頁的「必須已開通」關卡(T156)。**所有會改狀態的非管理員網頁 POST 都要經過這裡。**
 
-    未登入 → 302 到 IdP(沿用 T53);待開通 → None 交給呼叫端顯示指引。
-    回傳 Response 表示「已經處理掉了」,回傳 None 表示可以繼續。
+    未登入 → 302 到 IdP(沿用 T53);**待開通 → 導向 `/pending`**;其餘回 None 表示可以繼續。
+    回傳 Response 表示「已經處理掉了」。
+
+    🐛 T156 根本原因:原本的 `_require_web_user` 名為「必須已開通」,實際**只擋未登入**;
+    而 `require_project_role` 不看帳號狀態 —— 帳號退回待開通的人仍能從網頁建立版本、送審、
+    改簡介、改可見性(API 那一側由 `CurrentUser` 擋,所以只有網頁漏了)。
+    🔴 `tests/test_web_active_gate.py` 以 AST 守門:web.py 每個 POST 都必須呼叫本函式、
+    `_require_project_author` 或 `_require_web_admin` 其一。
     """
     if identity is None:
         return _login_redirect(request, next_path)
+    if not identity.user.is_active:
+        return _redirect(request, "/pending")
     return None
 
 
@@ -1146,8 +1163,9 @@ async def create_release_form(
     version: Annotated[str, Form()] = "",
     notes: Annotated[str, Form()] = "",
 ) -> Response:
-    if identity is None:
-        return _login_redirect(request, f"/projects/{slug}/releases/new")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/projects/{slug}/releases/new")) is not None:
+        return blocked
     project = await get_project(session, slug)
     await require_project_role(session, project, identity, ProjectRole.maintainer)
 
@@ -1233,6 +1251,8 @@ async def upload_page(
             "upload.html",
             # T161:刪除入口依狀態分級(草稿 maintainer、待審 / 已發布 owner),判準只有一張表。
             can_delete=may_delete_release(role, identity.user, release.status),
+            # T154:送審被擋下時導回本頁帶的旗標(只認白名單值,不把查詢字串原樣顯示出來)。
+            submit_error="uploading" if request.query_params.get("error") == "uploading" else "",
             identity=identity,
             release=release,
             project=release.project,
@@ -1284,8 +1304,9 @@ async def publish_release_form(
     🔴 **不要在這裡寫 `release.status = ReleaseStatus.published`**:發布狀態只能由管理員
     核准(`releases.approve_release`)寫入。`tests/test_web_publish_review.py` 有原始碼守門。
     """
-    if identity is None:
-        return _login_redirect(request, f"/releases/{release_id}/upload")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/releases/{release_id}/upload")) is not None:
+        return blocked
     release = await load_release(session, release_id)
     await require_project_role(session, release.project, identity, ProjectRole.maintainer)
 
@@ -1298,9 +1319,14 @@ async def publish_release_form(
         if missing_required_kinds(release):
             # T65:三類齊備(規則本體在 releases.missing_required_kinds,只存在一份)
             return _redirect(request, f"/releases/{release.id}/upload?error=missing-kinds")
-        await submit_for_review(session, release, identity.user.id)
-        # T177:通知管理員有版本待審(API 那條路徑在 releases.py 同樣呼叫)。
-        await notify.release_submitted(request, session, background, release, identity.user.id)
+        try:
+            submitted = await submit_for_review(session, release, identity.user.id)
+        except UploadsInProgress:
+            # T154:還有檔案在傳,先別送審(否則核准的會不是最後那一份)。
+            return _redirect(request, f"/releases/{release.id}/upload?error=uploading")
+        if submitted:
+            # T177:通知管理員有版本待審(API 那條路徑在 releases.py 同樣呼叫)。
+            await notify.release_submitted(request, session, background, release, identity.user.id)
 
     return _redirect(request, f"/releases/{release.id}/upload")
 
@@ -1326,11 +1352,10 @@ async def delete_release_form(
     並帶回 offset 與 `#release-<id>` 錨點,讓人回到剛才那一版(而不是第一頁、找不到要重試的是哪一版)。
     副作用:見 `releases.delete_release_core`(與 API 共用)。
     """
-    if identity is None:
-        return _login_redirect(request, f"/releases/{release_id}/upload")
-    # deny-by-default:未開通 / 停權的帳號即使還掛著成員身分,也不能從網頁刪東西。
-    if not identity.user.is_active:
-        return _redirect(request, "/pending")
+    # T156:未登入 → 登入;🔴 待開通 → /pending(原本只擋未登入,待開通的成員可從網頁改資料)。
+    if (blocked := await _require_active_web(request, identity, f"/releases/{release_id}/upload")) is not None:
+        return blocked
+    # deny-by-default(T156 起由 _require_active_web 統一擋):未開通的帳號即使還掛著成員身分,也不能從網頁刪東西。
 
     release = await load_release(session, release_id)
     project_slug = release.project.slug

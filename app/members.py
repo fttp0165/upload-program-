@@ -41,6 +41,11 @@ async def set_member(
     user = (await session.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
     if user is None:
         raise problems.not_found("找不到該使用者(對方需先登入過一次才會有帳號)")
+    # T156:🔴 只能把**已開通**的帳號加成成員。網頁的候選清單本來就只列已開通,但表單的
+    # user_id 可以偽造、API 也能直接送 —— 伺服器沒擋,畫面的過濾就只是建議。
+    # (新增或調整都擋:待開通 / 停權的人不該因為「本來就在名單上」而被升成 maintainer。)
+    if user.status is not UserStatus.active:
+        raise problems.conflict("只能把已開通的帳號加為成員;對方的帳號尚未開通或已停用。")
 
     member = (
         await session.execute(

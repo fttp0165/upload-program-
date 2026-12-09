@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>施工計畫書:上傳檔案與版本說明優化(T148–T152,v1.2 擴充至 T170)</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-12-08 03:20
-<strong>最後更新:</strong> 2026-12-09 13:44
-<strong>版本:</strong> v1.9
+<strong>最後更新:</strong> 2026-12-09 15:08
+<strong>版本:</strong> v1.10
 <strong>對應任務:</strong> T148–T152、T154–T170(T153 為 v0.4.3 發版前置,不在本計畫內)</p>
 <blockquote>
 <p>檔名保留 <code>T148-T152</code>:v1.1 起已被任務表、開發日誌與 <code>tools/render_docs.py</code> 引用,
@@ -112,7 +112,7 @@ summary { cursor:pointer; color:#12228f; }
 </thead>
 <tbody>
 <tr>
-<td><strong>Q4</strong></td>
+<td>~~<strong>Q4</strong>~~ ✅ 12-09 裁示「要」,已完工</td>
 <td>T154(第二條審核繞過)、T156、T157、T169 要不要先發安全修補版 <strong>v0.4.10</strong>(原寫 v0.4.4–v0.4.9,已分別由 T161、T173、T175、T177–T183、T184、T186–T187 使用),不等 v0.5.0?</td>
 <td><strong>要</strong>。性質與 T148 相同:既有漏洞,不是新功能</td>
 </tr>
@@ -122,9 +122,9 @@ summary { cursor:pointer; color:#12228f; }
 <td>要,唯讀查詢</td>
 </tr>
 <tr>
-<td><strong>Q6</strong></td>
+<td>~~<strong>Q6</strong>~~ ✅ 12-09 裁示</td>
 <td>private 專案的 <strong>viewer</strong> 能否在核准前下載待審檔案、看到退回理由?</td>
-<td>只限 maintainer 以上與管理員</td>
+<td><strong>只限 maintainer 以上與管理員</strong>(T157 已落地)</td>
 </tr>
 <tr>
 <td>~~Q7~~</td>
@@ -849,8 +849,8 @@ T164 整理上傳頁時順手讀參數即可。</p>
 </tr>
 <tr>
 <td><strong>v0.4.10</strong></td>
-<td>T154、T156、T157、T169(若重驗成立)、T151 的「待審中禁止改說明」</td>
-<td>安全修補(依 Q4;原預留 v0.4.4,六度順延)</td>
+<td>T154、T156、T157、T169(重驗成立)、T189(T151 的「待審中禁止改說明」)</td>
+<td>安全修補 —— ✅ 2026-12-09 完工(待發)</td>
 </tr>
 <tr>
 <td><strong>v0.5.0</strong></td>
@@ -881,6 +881,12 @@ T164 整理上傳頁時順手讀參數即可。</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v1.10</td>
+<td>2026-12-09 15:08</td>
+<td>Claude(Benny:「開始做安全修補」)</td>
+<td>Q4、Q6 裁示落地;v0.4.10 五項完工(T151 的安全前置另編 T189);T169 重驗成立</td>
+</tr>
 <tr>
 <td>v1.9</td>
 <td>2026-12-09 13:44</td>

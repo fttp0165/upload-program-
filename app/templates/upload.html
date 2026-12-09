@@ -125,6 +125,10 @@
       <p class="notice">送審前每一版必須包含<strong>更新文件、執行檔、原始碼包</strong>各至少一個。
         目前還缺:<strong>{{ missing_kinds | join('、') }}</strong>。</p>
     {% endif %}
+    {% if submit_error == 'uploading' %}
+      {# T154:還有檔案在上傳時不能送審 —— 否則管理員核准的不會是最後那一份。 #}
+      <p class="notice notice-err" role="alert">仍有檔案上傳中,請等上傳完成後再送審。</p>
+    {% endif %}
     <form method="post" action="{{ url('/releases/' ~ release.id ~ '/publish') }}" class="publish-form" data-tour="submit-review">
       {# T148:按鈕寫「送審」而不是「發布」——寫「發布」會讓人以為按下去就上架了。 #}
       <button type="submit" class="btn" {% if not artifacts or missing_kinds %}disabled{% endif %}>送審</button>

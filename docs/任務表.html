@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-09 13:44
-<strong>版本:</strong> v2.28</p>
+<strong>最後更新:</strong> 2026-12-09 15:11
+<strong>版本:</strong> v2.31</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1130,9 +1130,9 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <tr>
 <td>T186</td>
 <td>CI 推映像會登出 VM 的 GHCR</td>
-<td>🔵</td>
+<td>✅</td>
 <td>🟢</td>
-<td>v0.4.8 換版 <code>unauthorized</code>:VM <code>~/.docker/config.json</code> 於 13:06:51 被清空,與 tag CI「Push GHCR」結束時間 13:06:57 吻合 —— self-hosted runner 與部署同為 deploy 帳號,<code>docker/login-action</code> 的 post 登出清掉了部署登入(v0.4.6 / v0.4.7 換版的 unauthorized 也是此因,當時誤判為 token 類型);publish job 改用 <code>$RUNNER_TEMP</code> 專屬 <code>DOCKER_CONFIG</code>;⏳ publish 只在 tag 執行,<strong>於下一次發版驗收</strong></td>
+<td>v0.4.8 換版 <code>unauthorized</code>:VM <code>~/.docker/config.json</code> 於 13:06:51 被清空,與 tag CI「Push GHCR」結束時間 13:06:57 吻合 —— self-hosted runner 與部署同為 deploy 帳號,<code>docker/login-action</code> 的 post 登出清掉了部署登入(v0.4.6 / v0.4.7 換版的 unauthorized 也是此因,當時誤判為 token 類型);publish job 改用 <code>$RUNNER_TEMP</code> 專屬 <code>DOCKER_CONFIG</code>;✅ <strong>v0.4.9 驗收</strong>:tag CI 推完映像後 VM <code>pull</code> 未重新登入即成功</td>
 </tr>
 <tr>
 <td>T187</td>
@@ -1147,6 +1147,48 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>✅</td>
 <td>🟢</td>
 <td>Benny:「合併 發 v0.4.9」;本版 T186 + T187;🟢 無 migration;安全修補第六度順延為 <strong>v0.4.10</strong>(計畫書 v1.9);tag 由 Benny 推;本次 tag CI 兼做 T186 驗收</td>
+</tr>
+<tr>
+<td>T154</td>
+<td>🔴 上傳收尾與送審的狀態閘(第二條審核繞過)</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「開始做安全修補」(Q4);上傳收尾以列鎖重讀狀態,送審後才收完的檔案作廢 409、版本已刪 404(原本 500);送審鎖同一列、6 小時內有上傳中檔案 → 422;API 送審冪等、清上次審核人;送審鈕防連點(Chromium 實測);⚠ 曾誤刪 22 個 <code>page.svg</code>(已以 <code>de43bef</code> 補回);<strong>9 條(7 紅→綠)</strong></td>
+</tr>
+<tr>
+<td>T156</td>
+<td>🔴 網頁表單補已開通閘</td>
+<td>✅</td>
+<td>🟢</td>
+<td><code>_require_web_user</code> 名為已開通閘、實際只擋未登入 → 改為 <code>_require_active_web</code>(待開通導向 <code>/pending</code>),12 個 POST 一律經過;<code>set_member</code> 拒絕未開通對象;AST 反向守門;附 Q13 唯讀查詢;<strong>11 條(10 紅→綠)</strong></td>
+</tr>
+<tr>
+<td>T157</td>
+<td>未發布版本可見性收斂</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Q6 裁示只限 maintainer 以上與管理員;<code>may_see_unpublished</code> 單一判準;🔴 非成員原本讀得到待審版本;viewer 不能在核准前讀取 / 下載 / 列出未發布版本;反向守門(AST);1 條既有測試依需求改寫;<strong>6 條(4 紅→綠)</strong></td>
+</tr>
+<tr>
+<td>T169</td>
+<td>🔴 網頁 POST 同站 CSRF 防護</td>
+<td>✅</td>
+<td>🟢</td>
+<td>重驗成立(SameSite=Lax 擋不到 <code>*.sporton.com.tw</code> 同站);Origin / Sec-Fetch-Site 檢查(Bearer、GET 不受影響)+ CSP <code>form-action 'self'</code>;🐛 <strong>Chromium 實測抓到同源表單送 <code>Origin: null</code></strong>(no-referrer 所致),第一版會擋掉全站表單,已修正並補回歸測試;<strong>8 條紅→綠</strong></td>
+</tr>
+<tr>
+<td>T189</td>
+<td>待審中禁止改版本說明(T151 安全前置)</td>
+<td>✅</td>
+<td>🟢</td>
+<td>API PATCH notes 不看狀態,送審後可換說明;改為列鎖讀狀態、待審中 409;T151 本體(已編輯於、稽核留改前全文)未動;<strong>1 條紅→綠,全套 827</strong></td>
+</tr>
+<tr>
+<td>T190</td>
+<td>發版前置:<code>APP_VERSION</code> → 0.4.10 + 狀態總覽回寫</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「合併 發 v0.4.10」;本版 T154、T156、T157、T169、T189(安全修補);🟢 無 migration;tag 由 Benny 推</td>
 </tr>
 <tr>
 <td>T76</td>
@@ -1476,6 +1518,24 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.31</td>
+<td>2026-12-09 15:11</td>
+<td>Claude(Benny:「合併 發 v0.4.10」)</td>
+<td><strong>T190 發版前置 v0.4.10</strong></td>
+</tr>
+<tr>
+<td>v2.30</td>
+<td>2026-12-09 15:08</td>
+<td>Claude(Benny:「開始做安全修補」)</td>
+<td><strong>v0.4.10 安全修補完工</strong>:T154、T156、T157、T169、T189;全套 827</td>
+</tr>
+<tr>
+<td>v2.29</td>
+<td>2026-12-09 14:31</td>
+<td>Claude(Benny 確認收到測試信)</td>
+<td>T186 驗收轉 ✅;v0.4.9 寄信開啟並實寄驗證通過</td>
+</tr>
 <tr>
 <td>v2.28</td>
 <td>2026-12-09 13:44</td>

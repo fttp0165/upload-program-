@@ -8,7 +8,7 @@
   🔴 `sub` 來自 IdP,理論上是 UUID,但不該假設——一律走 autoescape,禁用 |safe。
 
   🔴 開通/停用是狀態變更,一律用 POST 表單(GET 會被瀏覽器預抓、被連結誤觸)。
-  CSRF 由 SameSite=Lax 擋下(見 web.py T44 段的評估)。
+  CSRF:T169 起由 OriginCheckMiddleware 檢查來源(SameSite=Lax 擋不到同站其他主機)。
 #}
 {% extends "base.html" %}
 
@@ -30,6 +30,40 @@
   IdP 沒有姓名、或那個人最後一次登入早於本功能上線,就會是空白。
   空白時請他到「帳號待開通」頁把自己的識別碼複製給你,並對照下面的申請時間。
 </p>
+
+{#
+  T191:搜尋 / 排序 / 篩選。純 GET 表單(零 JS),條件留在網址上可加書籤。
+  🔴 只搜名字與識別碼,**不搜信箱**(契約 §4.2a L1b:信箱不得作查詢鍵,也不得出現在任何頁面)。
+#}
+<form method="get" action="{{ url('/admin/users') }}" class="user-filter" role="search">
+  <label>
+    <span>搜尋</span>
+    <input type="search" name="q" value="{{ user_q }}" maxlength="64" placeholder="名字或識別碼">
+  </label>
+  <label>
+    <span>排序</span>
+    <select name="sort">
+      {% for value, label in [('login', '最後登入(新→舊)'), ('name', '名字(A→Z)'), ('created', '建立時間(新→舊)'), ('role', '角色(管理員優先)')] %}
+        <option value="{{ value }}"{% if sort == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>顯示</span>
+    <select name="status">
+      {% for value, label in [('all', '全部'), ('active', '已開通'), ('disabled', '已停用'), ('admin', '管理員')] %}
+        <option value="{{ value }}"{% if status_filter == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit" class="btn btn-sm">套用</button>
+  {% if user_q or sort != 'login' or status_filter != 'all' %}
+    <a href="{{ url('/admin/users') }}" class="btn btn-quiet btn-sm">清除</a>
+  {% endif %}
+</form>
+{% if user_q %}
+  <p class="muted small">搜尋「{{ user_q }}」:待開通 {{ pending_users | length }} 筆、其他帳號 {{ other_users | length }} 筆。</p>
+{% endif %}
 
 <h2>待開通({{ pending_users | length }})</h2>
 {% if pending_users %}
@@ -148,7 +182,7 @@
     {% endfor %}
   </ul>
 {% else %}
-  <p class="notice">沒有其他帳號。</p>
+  <p class="notice">{% if user_q or status_filter != 'all' %}沒有符合條件的帳號。{% else %}沒有其他帳號。{% endif %}</p>
 {% endif %}
 
 {% endblock %}

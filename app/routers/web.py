@@ -17,7 +17,7 @@ from urllib.parse import urlencode, urlparse
 from fastapi import APIRouter, BackgroundTasks, Form, Query, Request, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -1488,6 +1488,25 @@ async def admin_dashboard_page(
     )
 
 
+# T191:使用者清單的排序。🔴 NULL 一律排最後:從未登入 / 沒有名字的帳號排在最前面,
+# 會把真正要找的人擠到第二頁,而那正是這個功能要解決的事。
+_USER_SORTS = {
+    "login": (User.last_login_at.desc().nulls_last(), User.created_at.desc()),
+    # 不分大小寫:SQLite 依位元組排序會把小寫開頭的名字排到所有大寫之後,
+    # PostgreSQL 則依資料庫的 collation —— 先轉小寫,兩邊結果才一致。
+    "name": (func.lower(User.display_name_cache).asc().nulls_last(), User.sub.asc()),
+    "created": (User.created_at.desc(),),
+    # 管理員優先:字串排序 "admin" < "member",剛好讓管理員在前。
+    "role": (User.platform_role.asc(), User.last_login_at.desc().nulls_last()),
+}
+_USER_FILTERS = {
+    "all": lambda u: True,
+    "active": lambda u: u.status is UserStatus.active,
+    "disabled": lambda u: u.status is UserStatus.disabled,
+    "admin": lambda u: u.platform_role is PlatformRole.admin,
+}
+
+
 @router.get("/admin/users", summary="管理後台:使用者")
 async def admin_users_page(
     request: Request, session: DbSession, identity: OptionalUser
@@ -1503,11 +1522,35 @@ async def admin_users_page(
     if handled is not None:
         return handled
 
+    # T191:搜尋 / 排序 / 篩選(Benny 2026-12-09:60 個帳號只有一條長清單)。
+    # 不認得的值退回預設,不報錯 —— 參數是網址列上的,打錯字不該得到錯誤頁。
+    q = (request.query_params.get("q") or "").strip()[:64]
+    sort = request.query_params.get("sort", "login")
+    if sort not in _USER_SORTS:
+        sort = "login"
+    status_filter = request.query_params.get("status", "all")
+    if status_filter not in _USER_FILTERS:
+        status_filter = "all"
+
+    stmt = select(User)
+    if q:
+        # 🔴 只比對**名字快取**與 **sub**,**絕不比對信箱**(契約 §4.2a L1b:不得作查詢鍵)。
+        # 🔴 `%`、`_` 跳脫:使用者打的是字,不是萬用字元(查 `_` 不該比中所有人)。
+        pattern = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        stmt = stmt.where(
+            or_(
+                User.display_name_cache.ilike(pattern, escape="\\"),
+                User.sub.ilike(pattern, escape="\\"),
+            )
+        )
     rows = (
-        await session.execute(select(User).order_by(User.created_at.desc()).limit(200))
+        await session.execute(stmt.order_by(*_USER_SORTS[sort]).limit(500))
     ).scalars().all()
-    pending = [u for u in rows if u.status is UserStatus.pending]
-    others = [u for u in rows if u.status is not UserStatus.pending]
+    # 待開通區永遠依申請時間(最早的先處理),只受搜尋影響;排序 / 篩選只作用在「其他帳號」。
+    pending = sorted(
+        (u for u in rows if u.status is UserStatus.pending), key=lambda u: u.created_at
+    )
+    others = [u for u in rows if u.status is not UserStatus.pending and _USER_FILTERS[status_filter](u)]
 
     return HTMLResponse(
         render(
@@ -1521,6 +1564,11 @@ async def admin_users_page(
             # 管理員得離開這一頁去查 .env 才知道那是多大。
             global_limit_mb=request.app.state.settings.max_artifact_bytes // (1024 * 1024),
             error=request.query_params.get("error"),
+            # T191:放回表單(autoescape 逸出)。🔴 不叫 `q`:base.html 頁首的「搜尋專案」框
+            # 讀的就是 `q`,同名會把使用者搜尋字串填進全站專案搜尋框(實測截圖抓到)。
+            user_q=q,
+            sort=sort,
+            status_filter=status_filter,
         )
     )
 

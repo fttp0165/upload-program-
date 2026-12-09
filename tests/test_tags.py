@@ -9,7 +9,7 @@ Q4 定案的理由:「專案數量少時搜尋就夠;多了會需要」——標
 
 import pytest
 
-from tests.conftest import auth, make_user
+from tests.conftest import auth, make_listed, make_user
 
 
 async def _project(client, token, slug, *, visibility="internal", tags=None):
@@ -169,6 +169,8 @@ async def test_篩選不會回傳看不到的private專案(client, app, oidc, ac
     _, owner_token = active_user
     await _project(client, owner_token, "secret-tool", visibility="private", tags=["python"])
     await _project(client, owner_token, "open-tool", tags=["python"])
+    await make_listed(client, owner_token, "open-tool")  # T193:非成員只看得到已上架專案
+    await make_listed(client, owner_token, "secret-tool")  # private 也上架:證明擋下它的是可見性,不是未上架
 
     await make_user(app, "sub-outsider")
     resp = await client.get(

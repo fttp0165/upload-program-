@@ -263,6 +263,30 @@ async def complete_kinds(client, token, release_id):
         )
         assert resp.status_code == 201, resp.text
 
+async def make_listed(client, token, slug, version="v0.0.1-listed"):
+    """讓專案「上架」:建一個三類齊備的版本 → 送審 → 核准(T193)。
+
+    T193 起,沒有任何已發布版本的專案對非成員是 404、也不在清單裡。既有測試裡
+    「建了專案就用別人的帳號去看」的,要驗的是別的事(擁有者名字、留言、標籤…),
+    不是「未上架專案看不看得到」—— 所以讓專案真的上架,而不是放寬規則。
+    🔴 走真實 API(同 publish_and_approve 的理由),不直接塞 DB。
+    回傳:核准後的 ReleaseOut JSON。
+    """
+    created = await client.post(
+        f"/v1/projects/{slug}/releases", json={"version": version}, headers=auth(token)
+    )
+    assert created.status_code == 201, created.text
+    release_id = created.json()["id"]
+    up = await client.put(
+        f"/v1/releases/{release_id}/artifacts/listed.exe?kind=binary",
+        content=b"MZ" + b"\x00" * 200,
+        headers=auth(token),
+    )
+    assert up.status_code == 201, up.text
+    await complete_kinds(client, token, release_id)
+    return await publish_and_approve(client, token, release_id)
+
+
 async def publish_and_approve(client, token, release_id):
     """送審 + 核准,把版本推到「真的可以下載」的狀態(T123)。
 

@@ -17,7 +17,7 @@ Benny 四項需求之三:「專案可以增加 user feedback」,裁示做**專�
 4. 留言是使用者可控字串,**HTML 必須被逸出**。
 """
 
-from tests.conftest import auth, make_user
+from tests.conftest import auth, make_listed, make_user
 
 BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 PREFIX = "/upload"
@@ -28,6 +28,8 @@ async def _project(client, token, slug="feedback-tool", **extra):
         "/v1/projects", json={"slug": slug, "name": "回饋測試", **extra}, headers=auth(token)
     )
     assert resp.status_code == 201, resp.text
+    # T193:留言是給「別人看得到的程式」用的;未上架的專案非成員看不到,故先上架。
+    await make_listed(client, token, slug)
 
 
 async def _say(client, token, slug, body):

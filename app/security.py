@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import Depends, Request
-from sqlalchemy import select
+from sqlalchemy import exists, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -27,6 +27,7 @@ from .models import (
     Project,
     ProjectMember,
     ProjectRole,
+    Release,
     ReleaseStatus,
     User,
     UserStatus,
@@ -314,8 +315,21 @@ async def require_project_read(
     if role is not None or identity.user.is_admin:
         return role
     if project.visibility is Visibility.internal:
+        # T193:🔴 還沒有任何已發布版本的專案,不對非成員顯示(Benny 2026-12-09)——
+        # 它對外只是一個空殼,而作者可能還在測。404 而非 403:不承認它存在(與 private 同一個立場)。
+        # 放在這裡而不是各頁面各判一次:專案頁、留言、下載申請、API 全都經過本函式。
+        if not await has_published_release(session, project):
+            raise problems.not_found(f"找不到專案 {project.slug}")
         return None
     raise problems.not_found(f"找不到專案 {project.slug}")  # 不洩漏 private 專案是否存在
+
+
+async def has_published_release(session: AsyncSession, project: Project) -> bool:
+    """這個專案是否「已上架」—— 至少有一個 published 版本(T193)。副作用:唯讀。"""
+    stmt = select(
+        exists().where(Release.project_id == project.id, Release.status == ReleaseStatus.published)
+    )
+    return bool((await session.execute(stmt)).scalar())
 
 
 def may_manage_releases(role: ProjectRole | None, user: User) -> bool:

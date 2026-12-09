@@ -9,7 +9,7 @@
 
 import re
 
-from tests.conftest import auth, complete_kinds, make_user, publish_and_approve
+from tests.conftest import auth, complete_kinds, make_listed, make_user, publish_and_approve
 
 BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 PREFIX = "/upload"
@@ -324,6 +324,7 @@ async def test_專案頁顯示擁有者識別碼(client, app, oidc):
     await make_user(app, "sub-owner-t97-abcdef123456")
     owner_token = oidc.issue("sub-owner-t97-abcdef123456")
     await _project(client, owner_token, slug="owned-tool", name="有主人的工具")
+    await make_listed(client, owner_token, "owned-tool")  # T193:非成員只看得到已上架專案
 
     await make_user(app, "sub-visitor-t97")
     visitor = oidc.issue("sub-visitor-t97")
@@ -357,6 +358,7 @@ async def test_專案頁顯示名字但不得出現email(client, app, oidc):
         "sub-named-t97", name="林小明", email="ming@sporton.com.tw", email_verified=True
     )
     await _project(client, owner_token, slug="named-owner-tool", name="工具")
+    await make_listed(client, owner_token, "named-owner-tool")  # T193:非成員只看得到已上架專案
 
     # 前提斷言:名字真的進了快取,否則下面的反向斷言毫無意義
     await make_user(app, "sub-admin-t97", admin=True)
@@ -382,6 +384,7 @@ async def test_專案頁不得洩漏擁有者完整sub(client, app, oidc):
     await make_user(app, sub)
     owner_token = oidc.issue(sub)
     await _project(client, owner_token, slug="trunc-tool", name="截斷測試")
+    await make_listed(client, owner_token, "trunc-tool")  # T193:非成員只看得到已上架專案
 
     await make_user(app, "sub-visitor-t97c")
     visitor = oidc.issue("sub-visitor-t97c")

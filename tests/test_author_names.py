@@ -12,7 +12,7 @@ Benny 連續三次回報「使用者還是看不到作者」。盤點是兩件�
 少了那條,「放寬顯示」很容易被讀成「放寬一切」。
 """
 
-from tests.conftest import auth, make_user
+from tests.conftest import auth, make_listed, make_user
 
 BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 EXE = b"MZ\x90\x00" + b"\x00" * 60
@@ -52,6 +52,7 @@ async def test_專案頁顯示擁有者的名字(client, app, oidc):
     await make_user(app, "sub-t132-owner-aaaaaaaa")
     owner = oidc.issue("sub-t132-owner-aaaaaaaa", name="林小明")
     await _project(client, owner, "named-tool")
+    await make_listed(client, owner, "named-tool")  # T193:非成員只看得到已上架專案
 
     await make_user(app, "sub-t132-visitor")
     visitor = oidc.issue("sub-t132-visitor", name="訪客乙")
@@ -82,6 +83,7 @@ async def test_留言顯示作者的名字(client, app, oidc):
     await make_user(app, "sub-t132-cmt-cccccccc")
     author = oidc.issue("sub-t132-cmt-cccccccc", name="留言者丁")
     await _project(client, author, "commented-tool")
+    await make_listed(client, author, "commented-tool")  # T193:非成員只看得到已上架專案
     resp = await client.post(
         "/v1/projects/commented-tool/comments",
         json={"body_markdown": "很好用"},
@@ -105,6 +107,7 @@ async def test_沒有名字的人退回識別碼而不是空白(client, app, oid
     await make_user(app, "sub-t132-noname-dddddddd")
     nameless = oidc.issue("sub-t132-noname-dddddddd")  # 刻意不帶 name
     await _project(client, nameless, "nameless-tool")
+    await make_listed(client, nameless, "nameless-tool")  # T193:非成員只看得到已上架專案
 
     await make_user(app, "sub-t132-nn-reader")
     reader = oidc.issue("sub-t132-nn-reader")

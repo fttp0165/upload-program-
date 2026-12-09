@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-09 18:44
-<strong>版本:</strong> v2.24</p>
+<strong>最後更新:</strong> 2026-12-10 07:02
+<strong>版本:</strong> v2.25</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -65,7 +65,8 @@ summary { cursor:pointer; color:#12228f; }
 <hr />
 <h2>1. 一句話</h2>
 <p><strong>線上是 <code>v0.4.11</code>(2026-12-09 18:44 換版,容器實測 <code>running 0.4.11</code>;由 v0.4.9 直接跳版,含 v0.4.10 安全修補)。
-🟢 寄信已開啟並實寄驗證通過;T186 第二度驗收(tag CI 後 <code>pull</code> 不必重新登入)。⏳ 瀏覽器實際操作驗證(T169 不得誤擋)待回報。</strong></p>
+🟢 寄信已開啟並實寄驗證通過;T186 第二度驗收(tag CI 後 <code>pull</code> 不必重新登入)。⏳ 瀏覽器實際操作驗證(T169 不得誤擋)待回報。
+<code>v0.4.12</code>(T193 未發布專案不對一般使用者顯示)準備發布。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -90,7 +91,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td>(無排定)</td>
+<td><strong>v0.4.12</strong>(T193,發版前置 T194;🟢 無 migration、無新 <code>.env</code> 變數)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -142,7 +143,24 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.11:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-09 18:44</strong>)</h2>
+<h2>3. v0.4.12:這一版有什麼(<strong>待發</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>內容</th>
+<th>資料影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T193</strong></td>
+<td><strong>沒有已發布版本的專案不對一般使用者顯示</strong>:非成員的首頁 / 搜尋 / 標籤 / API 看不到、網址 404;成員看得到自己的並標「尚未發布」;管理員首頁分頁「已發布 / 未發布(N)」</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<h2>3a. v0.4.11:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-09 18:44</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -159,7 +177,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </tbody>
 </table>
-<h2>3a. v0.4.10:這一版有什麼(<strong>已發布;未單獨換上 VM,隨 v0.4.11 上線</strong>)</h2>
+<h2>3b. v0.4.10:這一版有什麼(<strong>已發布;未單獨換上 VM,隨 v0.4.11 上線</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -197,7 +215,7 @@ summary { cursor:pointer; color:#12228f; }
 </tbody>
 </table>
 <p>⚠ 同仁會感覺到的變化:viewer 要等核准後才看得到新版本;待開通帳號送表單會被導向開通指引頁。</p>
-<h2>3b. v0.4.9:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 14:14;寄信已開啟</strong>)</h2>
+<h2>3c. v0.4.9:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 14:14;寄信已開啟</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -219,7 +237,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </tbody>
 </table>
-<h2>3c. v0.4.8:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 13:10</strong>)</h2>
+<h2>3d. v0.4.8:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 13:10</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -236,7 +254,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </tbody>
 </table>
-<h2>3d. v0.4.7:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 10:35</strong>)</h2>
+<h2>3e. v0.4.7:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 10:35</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -279,7 +297,7 @@ summary { cursor:pointer; color:#12228f; }
 </tbody>
 </table>
 <p>⚠ 寄信<strong>預設關閉</strong>:換上 v0.4.7 不會自動開始寄信,要在 VM 的 <code>.env</code> 設 <code>MAIL_ENABLED=true</code> 與 SMTP 主機(值待 IT)。</p>
-<h2>3e. v0.4.6:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 08:56</strong>)</h2>
+<h2>3f. v0.4.6:這一版有什麼(<strong>已發布並換上 VM,2026-12-09 08:56</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -296,7 +314,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </tbody>
 </table>
-<h2>3f. v0.4.5:這一版有什麼(<strong>已發布並換上 VM,2026-12-08 17:40</strong>)</h2>
+<h2>3g. v0.4.5:這一版有什麼(<strong>已發布並換上 VM,2026-12-08 17:40</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -319,7 +337,7 @@ summary { cursor:pointer; color:#12228f; }
 </tbody>
 </table>
 <p>⚠ 全站外觀改變,換版後建議逐頁看一遍(特別是管理後台與教學頁)。</p>
-<h2>3g. v0.4.4:有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
+<h2>3h. v0.4.4:有什麼(<strong>已發布並換上 VM,2026-12-08 15:24</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -338,7 +356,7 @@ summary { cursor:pointer; color:#12228f; }
 </table>
 <p>⚠ <strong>API 行為變更</strong>:①刪已發布版本的 <code>DELETE /v1/releases/{id}</code> 須帶 <code>confirm_version</code>(否則 422);
 ②maintainer 可以刪草稿(原本只有 owner)。</p>
-<h2>3h. v0.4.3:有什麼(<strong>已發布 2026-12-08</strong>,已換上 VM)</h2>
+<h2>3i. v0.4.3:有什麼(<strong>已發布 2026-12-08</strong>,已換上 VM)</h2>
 <table>
 <thead>
 <tr>
@@ -368,7 +386,7 @@ summary { cursor:pointer; color:#12228f; }
 <p>⚠ <strong>T148 會改變使用者看到的行為</strong>:換版後網頁按「送審」不再立刻上架,要等管理員核准
 (管理總覽「待審核的版本」)。這是 v0.3.0 起就該有的行為。
 過去經網頁繞過審核上架的 10 個版本已列清單交 Benny 逐一檢視(2026-12-08,T148 日誌)。</p>
-<h2>3i. v0.4.2:有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
+<h2>3j. v0.4.2:有什麼(<strong>已發布 2026-09-09 16:08,但未換上 VM</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -398,7 +416,7 @@ summary { cursor:pointer; color:#12228f; }
 <strong>早於它</strong>,所以線上到現在看到的仍然是 <code>195245216 bytes</code> 和 <code>source</code>。
 七項全部是使用者看得到的東西,而它們在 repo 裡躺了一天。</p>
 <hr />
-<h2>3j. v0.4.1:VM 最後實測的版本(<strong>已發布 2026-09-08 10:26</strong>)</h2>
+<h2>3k. v0.4.1:VM 最後實測的版本(<strong>已發布 2026-09-08 10:26</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -437,7 +455,7 @@ summary { cursor:pointer; color:#12228f; }
 管理員的決定,退版前先跑 migration 檔頭寫的 SELECT)。</p>
 <p>⚠ VM 的 <code>.env</code> 目前是 <code>MAX_ARTIFACT_BYTES=524288000</code>(500 MB),與程式預設一致。</p>
 <hr />
-<h2>3k. v0.3.1 有什麼</h2>
+<h2>3l. v0.3.1 有什麼</h2>
 <table>
 <thead>
 <tr>
@@ -699,6 +717,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.25</td>
+<td>2026-12-10 07:02</td>
+<td>Claude(T194 發版 v0.4.12)</td>
+<td>下一版 <strong>v0.4.12</strong>(T193);新增 §3,原 §3–§3k 降為 §3a–§3l</td>
+</tr>
 <tr>
 <td>v2.24</td>
 <td>2026-12-09 18:44</td>

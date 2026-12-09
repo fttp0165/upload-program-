@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-09 09:01
-<strong>版本:</strong> v2.15</p>
+<strong>最後更新:</strong> 2026-12-09 10:10
+<strong>版本:</strong> v2.16</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -171,6 +171,11 @@ summary { cursor:pointer; color:#12228f; }
 <tr>
 <td><strong>T180</strong></td>
 <td>檔案順序:執行檔 → 說明 → 程式碼</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>T183</strong></td>
+<td>CI:Trivy 弱點資料庫改用快取 + 逾時放寬(掃描標準不變;解決 2026-12-09 連續逾時)</td>
 <td>🟢</td>
 </tr>
 <tr>
@@ -601,6 +606,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.16</td>
+<td>2026-12-09 10:10</td>
+<td>Claude(T183)</td>
+<td>v0.4.7 內容加 T183(CI Trivy 快取)</td>
+</tr>
 <tr>
 <td>v2.15</td>
 <td>2026-12-09 09:01</td>

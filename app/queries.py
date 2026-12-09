@@ -8,7 +8,7 @@
 **同一件事只能有一條路。**
 """
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import exists, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -41,6 +41,32 @@ def visible_projects_condition(user: User):
     )
 
 
+def listed_condition():
+    """「已上架」:至少一個 published 版本(T193)。與 `security.has_published_release` 同一個定義。"""
+    return exists().where(
+        Release.project_id == Project.id, Release.status == ReleaseStatus.published
+    )
+
+
+def _member_condition(user: User):
+    """當事人是擁有者或成員。"""
+    return or_(
+        Project.owner_id == user.id,
+        Project.id.in_(select(ProjectMember.project_id).where(ProjectMember.user_id == user.id)),
+    )
+
+
+async def count_unlisted(session: AsyncSession) -> int:
+    """沒有任何已發布版本的專案數(給管理員的「未發布」分頁標籤)。副作用:唯讀。"""
+    return int(
+        (
+            await session.execute(
+                select(func.count()).select_from(Project).where(~listed_condition())
+            )
+        ).scalar_one()
+    )
+
+
 async def query_projects(
     session: AsyncSession,
     user: User,
@@ -48,16 +74,27 @@ async def query_projects(
     tag: str | None = None,
     limit: int = 20,
     offset: int = 0,
+    view: str = "listed",
 ) -> tuple[int, list[Project]]:
     """列出當事人看得到的專案(含關鍵字與標籤篩選、分頁)。
 
     參數:session、user 當事人、q 關鍵字(比對 name/slug/summary)、
-    tag 標籤(會先正規化)、limit/offset 分頁。
+    tag 標籤(會先正規化)、limit/offset 分頁、
+    view —— `listed`(預設)或 `unpublished`(**只對平台管理員有效**,其他人一律當 listed)。
     回傳:`(符合條件的總數, 本頁的 Project 清單)`。副作用:無(唯讀)。
+
+    T193(Benny 2026-12-09):🔴 **沒有已發布版本的專案不對一般使用者顯示**。
+    - 一般使用者:看得到的(可見性)且(已上架 **或** 自己是成員)—— 作者要找得到自己剛建的專案。
+    - 平台管理員:`listed` = 已上架 + 自己是成員的;`unpublished` = 全部未上架的。
+    直接開專案頁的 404 在 `security.require_project_read`,與這裡同一個「已上架」定義。
     """
     conditions = []
     if (visible := visible_projects_condition(user)) is not None:
         conditions.append(visible)
+    if user.is_admin and view == "unpublished":
+        conditions.append(~listed_condition())
+    else:
+        conditions.append(or_(listed_condition(), _member_condition(user)))
 
     if q:
         pattern = f"%{q.strip()}%"

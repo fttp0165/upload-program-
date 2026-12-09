@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 任務表</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-07-25 15:53
-<strong>最後更新:</strong> 2026-12-09 18:25
-<strong>版本:</strong> v2.33</p>
+<strong>最後更新:</strong> 2026-12-10 07:02
+<strong>版本:</strong> v2.35</p>
 <blockquote>
 <p>狀態:⬜ 未開始 / 🔵 進行中 / ✅ 完成 / ⚠️ 完成但有欠項
 資料影響:🟢 不動資料 / 🟡 加欄位或加表 / 🔴 UPDATE 或刪除
@@ -1205,6 +1205,20 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 <td>Benny:「合併 發 v0.4.11」;本版 T191;🟢 無 migration;tag 由 Benny 推</td>
 </tr>
 <tr>
+<td>T193</td>
+<td>未發布專案不對一般使用者顯示</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny 截圖:「沒有發布成功、還在草稿階段不讓一般使用者看到專案,系統管理員可以透過分頁看到」;上架 = 至少一個 published 版本;非成員:清單 / 搜尋 / 標籤 / API 看不到、專案頁 404(<code>require_project_read</code> 一處生效);成員看得到自己的並標「尚未發布」;管理員首頁分頁「已發布 / 未發布(N)」;15 條既有測試以 <code>make_listed</code> 讓專案真的上架;<strong>5 條紅→綠,全套 844</strong></td>
+</tr>
+<tr>
+<td>T194</td>
+<td>發版前置:<code>APP_VERSION</code> → 0.4.12 + 狀態總覽回寫</td>
+<td>✅</td>
+<td>🟢</td>
+<td>Benny:「合併 發 v0.4.1」—— <code>v0.4.1</code> 已存在(第八條 5 不重發),判讀為 <strong>v0.4.12</strong> 並明講;本版 T193;🟢 無 migration;tag 由 Benny 推</td>
+</tr>
+<tr>
 <td>T76</td>
 <td>README 更新(v2.0)</td>
 <td>✅</td>
@@ -1532,6 +1546,18 @@ A2(缺動工前計畫段)是<strong>已發生的違規,不會消失</strong>,僅
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.35</td>
+<td>2026-12-10 07:02</td>
+<td>Claude(Benny:「合併 發 v0.4.1」→ v0.4.12)</td>
+<td><strong>T194 發版前置 v0.4.12</strong></td>
+</tr>
+<tr>
+<td>v2.34</td>
+<td>2026-12-09 18:57</td>
+<td>Claude(Benny 截圖)</td>
+<td><strong>T193</strong> 未發布專案不對一般使用者顯示</td>
+</tr>
 <tr>
 <td>v2.33</td>
 <td>2026-12-09 18:25</td>

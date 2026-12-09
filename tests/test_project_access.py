@@ -13,7 +13,7 @@ Benny:「發布者可以設定使用者查看權限」+「ADMIN 則都可以看�
    使用者明確要求的行為必須有守門,否則下一次有人「優化」那行條件時不會有東西攔他。
 """
 
-from tests.conftest import auth, make_user
+from tests.conftest import auth, make_listed, make_user
 
 BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 
@@ -46,6 +46,8 @@ async def test_admin看得到別人的private專案(client, app, oidc):
 async def test_admin的清單含別人的private專案(client, app, oidc):
     await make_user(app, "sub-l-owner")
     await _project(client, oidc.issue("sub-l-owner"), "hidden-proj")
+    # T193:管理員的預設清單只列已上架;本條要驗的是「看得到別人的 private」,故先讓它上架。
+    await make_listed(client, oidc.issue("sub-l-owner"), "hidden-proj")
 
     await make_user(app, "sub-l-admin", admin=True)
     resp = await client.get("/", headers={**BROWSER, **auth(oidc.issue("sub-l-admin"))})
@@ -250,6 +252,7 @@ async def test_搜尋最多五筆(client, app, oidc):
 async def test_非擁有者看不到權限區塊(client, app, oidc):
     await make_user(app, "sub-g-owner")
     await _project(client, oidc.issue("sub-g-owner"), "guard-proj", visibility="internal")
+    await make_listed(client, oidc.issue("sub-g-owner"), "guard-proj")  # T193:非成員只看得到已上架專案
     await make_user(app, "sub-g-member")
 
     resp = await client.get(

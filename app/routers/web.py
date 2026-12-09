@@ -51,7 +51,13 @@ from ..models import (
     UserStatus,
     Visibility,
 )
-from ..queries import artifact_sort_key, query_projects, query_releases, ready_artifacts
+from ..queries import (
+    artifact_sort_key,
+    count_unlisted,
+    query_projects,
+    query_releases,
+    ready_artifacts,
+)
 from ..quota import project_limit
 from ..schemas import (
     ProjectCommentCreate,
@@ -122,7 +128,9 @@ async def static_file(path: str, request: Request) -> Response:
 PAGE_SIZE = 20
 
 
-def _page_url(settings, path: str, *, q: str | None, tag: str | None, offset: int) -> str:
+def _page_url(
+    settings, path: str, *, q: str | None, tag: str | None, offset: int, view: str | None = None
+) -> str:
     """組出帶著目前篩選條件的分頁/篩選連結。
 
     🔴 **在 Python 端用 `urlencode` 組,不在模板裡拼字串**:
@@ -133,7 +141,8 @@ def _page_url(settings, path: str, *, q: str | None, tag: str | None, offset: in
     參數:settings、path 服務內部路徑、q/tag 目前的篩選條件、offset 目標位移。
     回傳:帶前綴的 root-relative 網址。副作用:無。
     """
-    params = [(key, value) for key, value in (("q", q), ("tag", tag)) if value]
+    # T193:管理員的「未發布」分頁要跟著分頁連結走,否則按下一頁就跳回已發布。
+    params = [(key, value) for key, value in (("q", q), ("tag", tag), ("view", view)) if value]
     if offset:
         params.append(("offset", str(offset)))
     query = urlencode(params)
@@ -149,8 +158,11 @@ async def home(
     q: Annotated[str | None, Query(max_length=128)] = None,
     tag: Annotated[str | None, Query(max_length=32)] = None,
     offset: Annotated[int, Query(ge=0)] = 0,
+    view: Annotated[str | None, Query(max_length=16)] = None,
 ) -> HTMLResponse:
     """首頁:專案列表 + 關鍵字搜尋 + 標籤篩選 + 分頁(F71)。
+
+    T193:`view=unpublished` 只對平台管理員有效(其他人一律當成一般清單)。
 
     `include_in_schema=False`:網頁路由不該出現在 OpenAPI 文件裡,
     那份文件是給 API 呼叫端看的。
@@ -181,15 +193,45 @@ async def home(
 
     settings = request.app.state.settings
     total, projects, next_url, prev_url = 0, [], None, None
+    unlisted_ids: set = set()
+    unlisted_total = 0
+    is_admin = identity is not None and identity.user.is_active and identity.user.is_admin
+    # T193:非管理員帶 view 一律忽略 —— 參數在網址列上,不能拿來越權看未上架專案。
+    view = "unpublished" if (is_admin and view == "unpublished") else None
 
     if identity is not None and identity.user.is_active:
         total, projects = await query_projects(
-            session, identity.user, q=q, tag=tag, limit=PAGE_SIZE, offset=offset
+            session,
+            identity.user,
+            q=q,
+            tag=tag,
+            limit=PAGE_SIZE,
+            offset=offset,
+            view=view or "listed",
         )
         if offset + PAGE_SIZE < total:
-            next_url = _page_url(settings, "/", q=q, tag=tag, offset=offset + PAGE_SIZE)
+            next_url = _page_url(settings, "/", q=q, tag=tag, offset=offset + PAGE_SIZE, view=view)
         if offset > 0:
-            prev_url = _page_url(settings, "/", q=q, tag=tag, offset=max(0, offset - PAGE_SIZE))
+            prev_url = _page_url(
+                settings, "/", q=q, tag=tag, offset=max(0, offset - PAGE_SIZE), view=view
+            )
+        # T193:清單裡哪幾個還沒上架(成員看得到自己的未上架專案,要標「尚未發布」)。
+        if projects:
+            listed = set(
+                (
+                    await session.execute(
+                        select(Release.project_id)
+                        .where(
+                            Release.project_id.in_([p.id for p in projects]),
+                            Release.status == ReleaseStatus.published,
+                        )
+                        .distinct()
+                    )
+                ).scalars()
+            )
+            unlisted_ids = {p.id for p in projects if p.id not in listed}
+        if is_admin:
+            unlisted_total = await count_unlisted(session)
 
     return HTMLResponse(
         render(
@@ -208,7 +250,12 @@ async def home(
             # 而使用者會同時從 API 與網頁看到它。
             pending_detail=problems.pending_activation().detail,
             # 標籤連結也走 _page_url,才會一併做 URL 編碼(中文標籤必然需要)。
-            tag_url=lambda name: _page_url(settings, "/", q=None, tag=name, offset=0),
+            tag_url=lambda name: _page_url(settings, "/", q=None, tag=name, offset=0, view=view),
+            # T193
+            view=view,
+            is_admin=is_admin,
+            unlisted_ids=unlisted_ids,
+            unlisted_total=unlisted_total,
         )
     )
 

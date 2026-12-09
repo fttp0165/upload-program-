@@ -37,7 +37,7 @@
     <g clip-path="url(#clip-2)"><rect x="13.6" y="807.3" width="195.8" height="1" fill="rgb(220, 228, 238)"/></g>
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.72px" font-weight="600" color="rgb(78, 98, 124)" x="28" y="820.8"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/><path d="M6.5 5.5 3 8l3.5 2.5" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/><path d="M3 8h7" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/></svg>
     <text x="53.6" y="833.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="600" fill="rgb(78, 98, 124)" xml:space="preserve">回到平台入口</text>
-    <text x="28" y="875.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">upload-program v0.4.10</text>
+    <text x="28" y="875.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">upload-program v0.4.11</text>
   </g>
   <g id="main-5" data-name="main.page 專案總覽">
     <g id="header-6" data-name="header.overview-hero 專案總覽">
@@ -70,9 +70,9 @@
         <text x="479" y="500.3" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">image-toolkit</text>
         <text x="348.5" y="528.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(78, 98, 124)" xml:space="preserve">批次轉檔、裁切與浮水印的小工具。支援 PNG / JPG / TIFF,可用命令列或拖放執行。</text>
         <rect x="968.1" y="494.6" width="47.3" height="25.7" rx="12.9" fill="rgb(229, 244, 237)"/>
-        <text x="979.3" y="511.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">影像</text>
+        <text x="979.3" y="511.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">批次</text>
         <rect x="1021.8" y="494.6" width="47.3" height="25.7" rx="12.9" fill="rgb(229, 244, 237)"/>
-        <text x="1033" y="511.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">批次</text>
+        <text x="1033" y="511.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">影像</text>
         <rect x="272.5" y="552.4" width="816.6" height="1" fill="rgb(220, 228, 238)"/>
         <rect x="292.5" y="578.4" width="40" height="40" rx="10.4" fill="rgb(232, 239, 251)"/>
         <text x="303.7" y="604.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="17.6" font-weight="800" fill="rgb(36, 79, 140)" xml:space="preserve">測</text>

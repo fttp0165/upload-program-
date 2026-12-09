@@ -1,6 +1,6 @@
 """專案可見性與授權——deny-by-default 的邊界在這裡定樁。"""
 
-from tests.conftest import auth, make_user
+from tests.conftest import auth, make_listed, make_user
 
 
 async def test_建立專案與短名不可重複(client, active_user):
@@ -49,6 +49,7 @@ async def test_internal專案全站可讀但不可寫(client, app, oidc, active_
     await client.post(
         "/v1/projects", json={"slug": "open-tool", "name": "公開"}, headers=auth(owner_token)
     )
+    await make_listed(client, owner_token, "open-tool")  # T193:非成員只看得到已上架專案
 
     await make_user(app, "sub-reader")
     reader = oidc.issue("sub-reader")

@@ -75,7 +75,9 @@ async def test_網頁送審後其他人在專案頁看不到該版本(client, ap
 
     other = await _author(app, oidc, "sub-web-other-2")
     page = await client.get("/projects/web-review-2", headers={**BROWSER, **auth(other)})
-    assert page.status_code == 200
+    # T193 起更嚴:這個專案還沒有任何已發布版本,別人連專案頁都看不到(404)——
+    # 「未核准的檔案不得出現在別人看得到的頁面」因此由更強的條件保證。
+    assert page.status_code == 404
     assert "tool.bin" not in page.text, "未核准的檔案不得出現在別人看得到的專案頁"
 
 

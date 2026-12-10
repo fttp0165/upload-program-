@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施工計畫書:專案可見性新增「限指定營運處」(T199)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background:#fff; color:#1a2540;
+       font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+       line-height:1.75; max-width:980px; margin:0 auto; padding:32px 20px; }
+h1 { font-size:1.55rem; border-bottom:3px solid #12228f; padding-bottom:10px; }
+h2 { font-size:1.2rem; margin-top:32px; color:#12228f; border-left:5px solid #12228f; padding-left:10px; }
+h3 { font-size:1.02rem; color:#334; margin-top:22px; }
+code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:.88em;
+       font-family:Consolas,"Courier New",monospace; }
+pre { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px; padding:12px;
+      overflow-x:auto; font-size:.82rem; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.86rem; display:block; overflow-x:auto; }
+th,td { border:1px solid #dfe3ea; padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:#f7f8fb; color:#334; }
+blockquote { background:#f7f8fb; border-left:5px solid #12228f; border-radius:0 8px 8px 0;
+             padding:10px 18px; margin:16px 0; color:#334; }
+blockquote > :first-child { margin-top:0; }
+blockquote > :last-child { margin-bottom:0; }
+hr { border:none; border-top:1px solid #e6e9ef; margin:28px 0; }
+ul,ol { padding-left:22px; }
+li { margin:4px 0; }
+a { color:#12228f; }
+figure.diagram { margin:18px 0; overflow-x:auto; }
+figure.diagram svg { max-width:100%; height:auto; display:block; }
+details { margin:10px 0; font-size:.9rem; }
+summary { cursor:pointer; color:#12228f; }
+.banner { background:#f7f8fb; border:1px solid #e6e9ef; border-radius:8px;
+          padding:10px 16px; font-size:.85rem; color:#6b7280; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<div class="banner">本頁由 <code>tools/render_docs.py</code> 自 <code>docs/計畫_專案限營運處可見_T199.md</code> 產生。
+權威版本為 Markdown,請勿直接編輯本 HTML。</div>
+<h1>施工計畫書:專案可見性新增「限指定營運處」(T199)</h1>
+<p><strong>專案:</strong> upload-program
+<strong>建立日期:</strong> 2026-12-10 13:51
+<strong>最後更新:</strong> 2026-12-10 13:51
+<strong>版本:</strong> v1.0
+<strong>對應任務:</strong> T199
+<strong>對應問題:</strong> Q-20261210-1348(Benny「專案新增功能 可以設定開放營運處」;選「A 契約登記例外」「第三種:限指定營運處」)</p>
+<hr />
+<h2>1. 需求</h2>
+<p>專案的「誰看得到」原本兩種:internal(所有已開通同仁)、private(只有成員)。新增第三種
+<strong>「限指定營運處」</strong>:可勾一個或多個營運處(如 <code>HY</code>、<code>HQ</code>),處內同仁看得到,處外看不到;成員與平台管理員照舊看得到。</p>
+<h2>2. 契約依據(先登記,後施工)</h2>
+<p>SSO 契約 §4.2a L2 第 9 條原本不准用 <code>/org</code> 決定「能不能看」。已在 cats-portal 登記<strong>另案核可</strong>(契約 v4.26,ORG-VIS),五條件本計畫逐條照做:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>契約條件</th>
+<th>本計畫怎麼做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>只讀<strong>當次 token</strong> 的 claim,不讀快取</td>
+<td>判斷一律用 <code>identity.claims["groups"]</code>;<code>users.org_units_cache</code> 照舊只供管理後台顯示(T195 的 AST 守門不放寬)</td>
+</tr>
+<tr>
+<td>②</td>
+<td>分段比對</td>
+<td><code>/org/HY/eng/pm</code> → 取第一段 <code>HY</code>,整段相等才算;不用字串前綴(<code>HY</code> 不會對到 <code>HYX</code>)</td>
+</tr>
+<tr>
+<td>③</td>
+<td>只放寬讀取</td>
+<td>看得到專案頁、版本、下載(下載仍受「程式碼需申請」規則管);不給任何寫入權、不自動加成員、不影響開通</td>
+</tr>
+<tr>
+<td>④</td>
+<td>空窗期寫進文件</td>
+<td>見 §5</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>沒有 <code>/org</code> 者不屬任何處</td>
+<td>看不到「限營運處」專案,不報錯</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 設計</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可見性值</td>
+<td><code>Visibility.org</code>(<code>"org"</code>)。DB 欄位是 VARCHAR(<code>native_enum=False</code>),加值不必改型別</td>
+</tr>
+<tr>
+<td>開放清單</td>
+<td>新表 <code>project_org_scopes(project_id, unit)</code>,主鍵兩欄、專案刪除時 CASCADE。用表不用字串:SQL 用 <code>IN</code> 比對,不必處理 LIKE 萬用字元</td>
+</tr>
+<tr>
+<td>處代碼格式</td>
+<td><code>^[A-Za-z0-9_-]{1,32}$</code>,大小寫照 token 原樣、整段相等</td>
+</tr>
+<tr>
+<td>判斷(單一專案)</td>
+<td><code>security.require_project_read</code>:成員 / 管理員 → 可;<code>org</code> 且「我的處 ∩ 開放清單」非空 → 比照 internal(含 T193 未上架 404);否則 404(不承認存在,與 private 同立場)</td>
+</tr>
+<tr>
+<td>判斷(清單)</td>
+<td><code>queries.visible_projects_condition(user, units)</code> 多一個 OR 分支;首頁、<code>/v1/projects</code>、<code>/v1/search</code>、標籤全走這一條(<code>search.py</code> 自己那份 <code>_visible_condition</code> 併掉 —— 兩份遲早分岔)</td>
+</tr>
+<tr>
+<td>設定權限</td>
+<td>只有擁有者(與管理員)能改可見性與開放清單,沿用 T100 / T101 的界線;改動留稽核 <code>project.set_visibility</code>(label 帶清單)</td>
+</tr>
+<tr>
+<td>網頁</td>
+<td>建立專案與專案頁「查看權限與成員」:下拉多一個「限指定營運處」,下面一排營運處勾選框(零 JS)。候選 = 目前已知的處(<code>org_units_cache</code> 第一段去重,<strong>只拿來列選項</strong>)∪ 我自己的處 ∪ 專案已選的處</td>
+</tr>
+<tr>
+<td>驗證</td>
+<td>選 <code>org</code> 卻一個處都沒勾 → 退回表單說明;選 internal / private → 清空開放清單</td>
+</tr>
+<tr>
+<td>API</td>
+<td><code>ProjectCreate</code> / <code>ProjectUpdate</code> 加 <code>org_scope: list[str]</code>;<code>ProjectOut</code> 回傳 <code>org_scope</code>;API 改清單同樣要 owner</td>
+</tr>
+<tr>
+<td>首頁 / 專案頁</td>
+<td>「限營運處」專案顯示徽章「限 HY」</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 對現有資料的影響</h2>
+<p>🟡 <strong>加表</strong>(migration <code>0016_project_org_scopes</code>),不 UPDATE 任何列;既有專案都是 internal / private,行為逐字不變。
+回滾:<code>alembic downgrade 0015_org_units_cache</code>。⚠ 若已有專案設成 <code>org</code>,downgrade 前要先改回 internal 或 private
+(否則舊版程式讀到不認得的 <code>org</code> 值會出錯)—— migration 的 downgrade 會<strong>把 org 改成 private</strong>(較嚴,不外洩)再刪表。</p>
+<h2>5. 空窗期(契約條件 ④)</h2>
+<p>「我屬於哪個處」來自當次 access token。同仁轉調後:</p>
+<ul>
+<li>在他的 token 換新之前(access token 壽命,約數分鐘;session 續期時換新),<strong>舊處的「限營運處」專案仍看得到、新處的還看不到</strong>;</li>
+<li>平台管理員在 portal 轉調時若同時踢掉他的 session,空窗縮到下次登入。</li>
+</ul>
+<p>這不是 bug,是用 token 判斷的代價;換來的是<strong>新進與轉調不需要任何人去改專案設定</strong>。</p>
+<h2>6. 測試(先紅)</h2>
+<p><code>tests/test_org_visibility.py</code>:處內看得到 / 處外 404 / 成員與管理員照舊 / 分段比對(<code>HY</code> vs <code>HYX</code>)/ 沒有 groups 看不到 /
+清單(首頁、API、搜尋)一致 / 未上架照 T193 / org 沒勾處被擋 / 非擁有者改不了 / 切回 internal 清空清單 / 判斷不讀 <code>org_units_cache</code>(AST)。</p>
+<h2>7. 回滾</h2>
+<p>退回 v0.4.14 映像 + <code>alembic downgrade 0015_org_units_cache</code>(org 專案改成 private,不外洩)。</p>
+<hr />
+<h2>版本歷史</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改人</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-10 13:51</td>
+<td>Claude(Benny 裁示 Q-20261210-1348)</td>
+<td>初版</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

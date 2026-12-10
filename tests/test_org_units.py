@@ -162,10 +162,14 @@ def test_授權程式碼不讀單位快取():
             )
             assert not used, f"security.{fn.name} 讀了 org_units_cache"
 
-    # web.py 只准在使用者頁讀
+    # web.py 只准在使用者頁讀;T199 加 `_unit_choices`(只拿來列「限指定營運處」的勾選選項,
+    # 誰看得到由 security.require_project_read 依當次 token 判斷 —— tests/test_org_visibility.py 釘住)。
     tree = ast.parse((ROOT / "app/routers/web.py").read_text(encoding="utf-8"))
     for fn in ast.walk(tree):
-        if isinstance(fn, ast.FunctionDef | ast.AsyncFunctionDef) and fn.name != "admin_users_page":
+        if isinstance(fn, ast.FunctionDef | ast.AsyncFunctionDef) and fn.name not in (
+            "admin_users_page",
+            "_unit_choices",
+        ):
             used = any(
                 isinstance(n, ast.Attribute) and n.attr == "org_units_cache" for n in ast.walk(fn)
             )

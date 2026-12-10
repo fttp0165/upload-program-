@@ -10,7 +10,15 @@ from sqlalchemy.exc import IntegrityError
 from .. import problems
 from ..audit import AuditAction, record
 from ..members import remove_member, set_member
-from ..models import Project, ProjectComment, ProjectMember, ProjectRole, ProjectTag, User
+from ..models import (
+    Project,
+    ProjectComment,
+    ProjectMember,
+    ProjectRole,
+    ProjectTag,
+    User,
+    Visibility,
+)
 from ..queries import query_projects
 from ..quota import limit_for
 from ..schemas import (
@@ -30,6 +38,7 @@ from ..security import (
     AdminUser,
     CurrentUser,
     DbSession,
+    business_units,
     get_project,
     parse_uuid,
     project_out,
@@ -57,7 +66,10 @@ async def list_projects(
     🔴 查詢與可見性規則抽在 `queries.query_projects()`,**與首頁網頁共用**:
     兩份查詢遲早會分岔,而分岔的後果是 private 專案外洩(T41)。
     """
-    total, rows = await query_projects(session, identity.user, q=q, tag=tag, limit=limit, offset=offset)
+    total, rows = await query_projects(
+        session, identity.user, q=q, tag=tag, limit=limit, offset=offset,
+        units=business_units(identity.claims),  # T199
+    )
     settings = request.app.state.settings
     items = [await project_out(session, project, identity, settings) for project in rows]
     return ProjectPage(total=total, limit=limit, offset=offset, items=items)
@@ -77,6 +89,7 @@ async def create_project(
         visibility=payload.visibility,
         owner_id=identity.user.id,
     )
+    project.set_org_scope(payload.org_scope)  # T199;非 org 時 schema 已清成空
     session.add(project)
     # 🔴 先 flush 再記稽核,最後才 commit:稽核與業務**同一個 transaction**,
     # 所以 flush 失敗(短名重複)時根本不會有稽核列——不留假紀錄。
@@ -129,8 +142,21 @@ async def update_project(
     # 繞過 T100 剛把可見性定為 owner 專屬的介面。
     # 🔴 這是**收窄**權限:唯一的行為變化是「maintainer 用 API 改可見性」從成功變 403,
     #    而那正是該被擋掉的事。name / summary 維持 maintainer 可改。
-    if "visibility" in changes:
+    if "visibility" in changes or "org_scope" in changes:
+        # T199:開放清單同樣決定「誰看得到」,與可見性同一條 owner 界線。
         await require_project_role(session, project, identity, ProjectRole.owner)
+
+    # T199:可見性與開放清單要一起看才知道最後狀態對不對。
+    new_vis = changes.pop("visibility", None) or project.visibility
+    new_scope = changes.pop("org_scope", None)
+    if new_scope is None:
+        new_scope = project.org_scope
+    if new_vis is Visibility.org and not new_scope:
+        raise problems.unprocessable(
+            "org-scope-required", "Unprocessable Entity", "「限指定營運處」至少要選一個營運處"
+        )
+    project.visibility = new_vis
+    project.set_org_scope(new_scope if new_vis is Visibility.org else [])
 
     for field, value in changes.items():
         setattr(project, field, value)

@@ -1,0 +1,11 @@
+{# T199:限指定營運處 —— 勾選框(零 JS);只有下拉選「限指定營運處」時才生效,其他可見性會清空。
+   處代碼來自登入 token 的 /org/<處>(中文處名待 portal 提供)。 #}
+<fieldset class="unit-picker">
+  <legend>限指定營運處時,開放給:</legend>
+  {% for u in unit_choices %}
+    <label class="unit-option"><input type="checkbox" name="org_scope" value="{{ u }}"{% if u in selected_units %} checked{% endif %}> <code>{{ u }}</code></label>
+  {% else %}
+    <span class="muted small">目前還沒有人帶著營運處資料登入過,沒有可選的處。</span>
+  {% endfor %}
+  <small class="muted">處內同仁看得到、處外看不到;成員與平台管理員照舊看得到。同仁轉調後,要等他的登入憑證更新(約數分鐘)才會生效。</small>
+</fieldset>

@@ -17,6 +17,7 @@ from .models import (
     ArtifactKind,
     Project,
     ProjectMember,
+    ProjectOrgScope,
     ProjectTag,
     Release,
     ReleaseStatus,
@@ -27,15 +28,28 @@ from .models import (
 from .schemas import normalise_tag
 
 
-def visible_projects_condition(user: User):
+def visible_projects_condition(user: User, units: frozenset[str] = frozenset()):
     """當事人看得到哪些專案;admin 回 None 表示不必過濾。
 
-    參數:user。回傳:SQLAlchemy 條件或 None。副作用:無。
+    參數:user、units 當次 token 的營運處(`security.business_units(claims)`,T199)。
+    回傳:SQLAlchemy 條件或 None。副作用:無。
+
+    🔴 T199:`units` 一律來自**當次 token**,不得從 `org_units_cache` 組(契約 v4.26 條件一)。
+    與 `security.require_project_read` 是同一條規則的清單版 —— 改一邊要改另一邊。
     """
     if user.is_admin:
         return None
+    org_branch = (
+        (Project.visibility == Visibility.org)
+        & Project.id.in_(
+            select(ProjectOrgScope.project_id).where(ProjectOrgScope.unit.in_(sorted(units)))
+        )
+        if units
+        else None
+    )
     return or_(
         Project.visibility == Visibility.internal,
+        *([org_branch] if org_branch is not None else []),
         Project.owner_id == user.id,
         Project.id.in_(select(ProjectMember.project_id).where(ProjectMember.user_id == user.id)),
     )
@@ -75,6 +89,7 @@ async def query_projects(
     limit: int = 20,
     offset: int = 0,
     view: str = "listed",
+    units: frozenset[str] = frozenset(),
 ) -> tuple[int, list[Project]]:
     """列出當事人看得到的專案(含關鍵字與標籤篩選、分頁)。
 
@@ -89,7 +104,7 @@ async def query_projects(
     直接開專案頁的 404 在 `security.require_project_read`,與這裡同一個「已上架」定義。
     """
     conditions = []
-    if (visible := visible_projects_condition(user)) is not None:
+    if (visible := visible_projects_condition(user, units)) is not None:
         conditions.append(visible)
     if user.is_admin and view == "unpublished":
         conditions.append(~listed_condition())

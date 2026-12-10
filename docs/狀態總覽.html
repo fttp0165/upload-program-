@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-10 10:53
-<strong>版本:</strong> v2.28</p>
+<strong>最後更新:</strong> 2026-12-10 15:51
+<strong>版本:</strong> v2.30</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -64,10 +64,10 @@ summary { cursor:pointer; color:#12228f; }
 </blockquote>
 <hr />
 <h2>1. 一句話</h2>
-<p><strong>線上是 <code>v0.4.13</code>(2026-12-10 10:36 換版,容器實測 <code>running 0.4.13</code>;migration <code>0014 → 0015_org_units_cache</code> 已跑;換版前備份 <code>/srv/backups/upload-program/20261210-103603</code>)。
+<p><strong>線上是 <code>v0.4.14</code>(2026-12-10 11:12 換版,容器實測 <code>running 0.4.14</code>;T197 首頁顯示開發者名稱)。前一版 <code>v0.4.13</code>(10:36 換版,容器實測 <code>running 0.4.13</code>;migration <code>0014 → 0015_org_units_cache</code> 已跑;換版前備份 <code>/srv/backups/upload-program/20261210-103603</code>)。
 由 v0.4.11 直接跳版,v0.4.12(T193)未單獨換上、隨本版上線。🟢 寄信設定沿用;T186 第三度驗收(tag CI 後 <code>pull</code> 不必重新登入)。
 ⏳ 瀏覽器實際操作驗證(T169 不得誤擋、未發布分頁、使用者頁單位)待回報。
-<code>v0.4.14</code>(T197 首頁顯示開發者名稱;🟢 無 migration)準備發布。</strong></p>
+<code>v0.4.15</code>(T199 限指定營運處、T200 待開通信改版 + 信件連結修正;🔴 有 migration 0016)準備發布。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -84,15 +84,15 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>最後發布的 tag</td>
-<td><strong>v0.4.13</strong>(2026-12-10,<code>e61a890</code>);v0.4.12(2026-12-10,<code>8ea57a6</code>);v0.4.11(2026-12-09,<code>e96f5cb</code>;v0.4.10 <code>a847026</code> 同日;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
+<td><strong>v0.4.14</strong>(2026-12-10,<code>79b4bf1</code>);v0.4.13(2026-12-10,<code>e61a890</code>);v0.4.12(2026-12-10,<code>8ea57a6</code>);v0.4.11(2026-12-09,<code>e96f5cb</code>;v0.4.10 <code>a847026</code> 同日;⚠ <code>v0.4.0</code> 已被燒掉 —— 見 T143)</td>
 </tr>
 <tr>
 <td>VM 實測</td>
-<td><strong>v0.4.13</strong>(2026-12-10 10:36,<code>running 0.4.13</code>;alembic head = <code>0015_org_units_cache</code>;v0.4.11 直接跳版,v0.4.12 未單獨換上)</td>
+<td><strong>v0.4.14</strong>(2026-12-10 11:12,<code>running 0.4.14</code>);v0.4.13(10:36,alembic head = <code>0015_org_units_cache</code>;v0.4.11 直接跳版,v0.4.12 未單獨換上)</td>
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.14</strong>(T197,發版前置 T198;🟢 無 migration、無新 <code>.env</code> 變數)</td>
+<td><strong>v0.4.15</strong>(T199、T200,發版前置 T201;🔴 <strong>有 migration <code>0016_project_org_scopes</code>,換版要備份 + <code>alembic upgrade head</code></strong>;無新 <code>.env</code> 變數;另需 cats-portal 在 VM 重跑 <code>client-upload-program.sh</code> 才有中文名)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -144,7 +144,30 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.14:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.15:這一版有什麼(<strong>待發</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>內容</th>
+<th>資料影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T199</strong></td>
+<td><strong>專案可見性「限指定營運處」</strong>:勾選開放的營運處,處內同仁看得到、處外 404;以<strong>當次 token</strong> 判斷(cats-portal 契約 v4.26 另案核可)</td>
+<td>🟡 加表(migration <code>0016_project_org_scopes</code>)</td>
+</tr>
+<tr>
+<td><strong>T200</strong></td>
+<td><strong>待開通通知信寫出英文名、中文名、營運處、單位、識別碼與申請時間</strong>,連結直接篩到這個人;🐛 <strong>所有通知信連結 <code>/upload/upload/</code> 前綴重複(404)修正</strong></td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ 中文名要等 cats-portal 在 VM 重跑 <code>idp/bootstrap/client-upload-program.sh</code>(UP-NAME);沒跑前信裡寫「(未提供)」。</p>
+<h2>3-1. v0.4.14:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-10 11:12</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -161,7 +184,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </tbody>
 </table>
-<h2>3-0. v0.4.13:線上這一版有什麼(<strong>已發布並換上 VM,2026-12-10 10:36</strong>)</h2>
+<h2>3-0. v0.4.13:這一版有什麼(<strong>已發布並換上 VM,2026-12-10 10:36</strong>)</h2>
 <table>
 <thead>
 <tr>
@@ -753,6 +776,18 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.30</td>
+<td>2026-12-10 15:51</td>
+<td>Claude(T201 發版 v0.4.15)</td>
+<td>下一版 <strong>v0.4.15</strong>(T199、T200,migration 0016)</td>
+</tr>
+<tr>
+<td>v2.29</td>
+<td>2026-12-10 11:13</td>
+<td>Claude(Benny 回報 VM 換版輸出)</td>
+<td><strong>線上 v0.4.14</strong>(11:12)</td>
+</tr>
 <tr>
 <td>v2.28</td>
 <td>2026-12-10 10:53</td>

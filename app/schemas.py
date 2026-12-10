@@ -23,6 +23,23 @@ from .models import (
 )
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$")
+# T199:營運處代碼 = token `/org/<處>/…` 的第一段。只收單一段(不含 `/`),大小寫照 token 原樣。
+UNIT_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+
+
+def check_units(v: list[str] | None) -> list[str] | None:
+    """驗證並去重營運處代碼清單(T199)。格式不對就 422,不默默丟掉 —— 打錯字要讓人知道。"""
+    if v is None:
+        return None
+    out = set()
+    for item in v:
+        item = (item or "").strip()
+        if not UNIT_RE.match(item):
+            raise ValueError("營運處代碼只能是 1–32 個英數、底線或連字號(例:HY),不含斜線")
+        out.add(item)
+    if len(out) > 50:
+        raise ValueError("營運處最多 50 個")
+    return sorted(out)
 VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
 
 
@@ -54,6 +71,21 @@ class ProjectCreate(BaseModel):
     name: str = Field(min_length=1, max_length=128)
     summary: str = Field(default="", max_length=2000)
     visibility: Visibility = Visibility.internal
+    # T199:visibility=org 時必填(至少一個處);其他可見性會被忽略並存成空清單。
+    org_scope: list[str] = Field(default_factory=list)
+
+    @field_validator("org_scope")
+    @classmethod
+    def _check_org_scope(cls, v: list[str]) -> list[str]:
+        return check_units(v) or []
+
+    @model_validator(mode="after")
+    def _org_needs_units(self):
+        if self.visibility is Visibility.org and not self.org_scope:
+            raise ValueError("「限指定營運處」至少要選一個營運處")
+        if self.visibility is not Visibility.org:
+            self.org_scope = []
+        return self
 
     @field_validator("slug")
     @classmethod
@@ -71,6 +103,13 @@ class ProjectUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=128)
     summary: str | None = Field(default=None, max_length=2000)
     visibility: Visibility | None = None
+    # T199:與 visibility 一樣只有擁有者能改(routers/projects.py)。
+    org_scope: list[str] | None = None
+
+    @field_validator("org_scope")
+    @classmethod
+    def _check_org_scope(cls, v: list[str] | None) -> list[str] | None:
+        return check_units(v)
 
 
 class ProjectOut(ORMModel):
@@ -85,6 +124,8 @@ class ProjectOut(ORMModel):
     updated_at: datetime
     my_role: ProjectRole | None = None
     tags: list[str] = []
+    # T199:「限營運處」的開放清單(排序後的處代碼);其他可見性為空。
+    org_scope: list[str] = []
     quota_tier: QuotaTier = QuotaTier.standard
     # T178:唯讀。修改走專案頁表單(擁有者),API 不開寫入 —— 少一條要守的路徑。
     source_requires_approval: bool = True

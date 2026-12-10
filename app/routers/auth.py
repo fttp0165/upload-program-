@@ -185,7 +185,10 @@ async def callback(
     # ⚠ 已知缺口:只用 Bearer token 打 API 而**從沒走過網頁登入**的新帳號不會觸發
     #   (那條路在認證相依裡,沒有回應可以掛背景任務);實務上新同仁都是從網頁進來。
     if is_new and user.status is UserStatus.pending:
-        await notify.account_pending(request, session, background)
+        # T200:名字與營運處從這次登入的 claims 帶進信裡(不另存 name_zh)。
+        await notify.account_pending(
+            request, session, background, sub=sub, claims=claims, applied_at=user.created_at
+        )
 
     target = f"{settings.external_base}{login_state.next_path}"
     response = RedirectResponse(target, status_code=302)

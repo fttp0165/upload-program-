@@ -5,24 +5,22 @@ from typing import Annotated
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, or_, select
 
-from ..models import Project, ProjectMember, ProjectTag, Visibility
+from ..models import Project, ProjectTag
+from ..queries import visible_projects_condition
 from ..schemas import ProjectPage, TagCount, TagPage
-from ..security import CurrentUser, DbSession, project_out
+from ..security import CurrentUser, DbSession, business_units, project_out
 
 router = APIRouter(prefix="/v1", tags=["search"])
 
 
 def _visible_condition(identity: CurrentUser):
-    """當事人看得到哪些專案。admin 全部看得到,回傳 None 表示不必過濾。"""
-    if identity.user.is_admin:
-        return None
-    return or_(
-        Project.visibility == Visibility.internal,
-        Project.owner_id == identity.user.id,
-        Project.id.in_(
-            select(ProjectMember.project_id).where(ProjectMember.user_id == identity.user.id)
-        ),
-    )
+    """當事人看得到哪些專案。admin 全部看得到,回傳 None 表示不必過濾。
+
+    T199:改為直接用 `queries.visible_projects_condition` —— 原本這裡自己抄了一份
+    (只有 internal / 成員兩個分支),加上「限營運處」之後兩份就會分岔,
+    而分岔的後果是搜尋與首頁看到的專案不一樣。
+    """
+    return visible_projects_condition(identity.user, business_units(identity.claims))
 
 
 @router.get("/search", response_model=ProjectPage, summary="搜尋專案")

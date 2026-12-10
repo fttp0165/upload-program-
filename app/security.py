@@ -148,6 +148,29 @@ def verified_email(claims: dict) -> str | None:
     return email if isinstance(email, str) and email.strip() else None
 
 
+def business_units(claims: dict) -> frozenset[str]:
+    """當次 token 裡這個人屬於哪些**營運處**(T199)。
+
+    參數:claims(當次 access token 的 claims)。回傳:處代碼集合(可能為空)。副作用:無。
+
+    處代碼 = `/org/<處>/…` 的**第一段整段**。🔴 契約 v4.26 另案核可的五條件之二:**分段比對** ——
+    `/org/HYX/eng` 的處是 `HYX`,不是 `HY` 的延伸;取段而不是比字串前綴。
+    🔴 條件之一:**只讀當次 token**,不讀 `users.org_units_cache`(那是給管理後台看的過期資料)。
+    🔴 條件之五:沒有 `groups`、形狀不對、或沒有 `/org/` 路徑 → 空集合(不屬任何處),不報錯。
+    `/svc/`、`/mgr/` 不算處(那是權限,不是歸屬)。
+    """
+    groups = claims.get("groups")
+    if not isinstance(groups, list):
+        return frozenset()
+    units = set()
+    for g in groups:
+        if isinstance(g, str) and g.startswith(_ORG_PREFIX):
+            first = g[len(_ORG_PREFIX) :].split("/", 1)[0]
+            if first:
+                units.add(first)
+    return frozenset(units)
+
+
 # T195:單位快取的上限。正常人只屬一兩個單位;上限是防 IdP 設定出錯時把整棵樹塞進來,
 # 不是業務規則。超過的截掉,不報錯 —— 管理後台多看一行少看一行,不值得讓人登入失敗。
 _ORG_PREFIX = "/org/"
@@ -353,11 +376,16 @@ async def get_project(session: AsyncSession, slug: str) -> Project:
 async def require_project_read(
     session: AsyncSession, project: Project, identity: Identity
 ) -> ProjectRole | None:
-    """internal 專案所有已開通者可讀;private 僅成員可讀。"""
+    """internal 專案所有已開通者可讀;private 僅成員可讀;org 限開放清單內營運處的人(T199)。"""
     role = await project_role(session, project, identity.user)
     if role is not None or identity.user.is_admin:
         return role
-    if project.visibility is Visibility.internal:
+    # T199:限營運處 —— 當次 token 的處與開放清單有交集,就比照 internal(含下面的 T193 未上架 404)。
+    #   交集為空 → 404,與 private 同立場(不承認存在)。
+    org_ok = project.visibility is Visibility.org and bool(
+        business_units(identity.claims) & set(project.org_scope)
+    )
+    if project.visibility is Visibility.internal or org_ok:
         # T193:🔴 還沒有任何已發布版本的專案,不對非成員顯示(Benny 2026-12-09)——
         # 它對外只是一個空殼,而作者可能還在測。404 而非 403:不承認它存在(與 private 同一個立場)。
         # 放在這裡而不是各頁面各判一次:專案頁、留言、下載申請、API 全都經過本函式。

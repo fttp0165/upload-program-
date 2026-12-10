@@ -94,6 +94,10 @@
                   {% if project.visibility.value == 'private' %}
                     <span class="badge">私有</span>
                   {% endif %}
+                  {# T199 #}
+                  {% if project.visibility.value == 'org' %}
+                    <span class="badge" title="限指定營運處可看">限 {{ project.org_scope | join('、') }}</span>
+                  {% endif %}
                   {# T193:只有成員(與管理員)會在清單上看到未上架專案;標出來,免得以為大家都看得到。 #}
                   {% if project.id in unlisted_ids %}
                     <span class="badge badge-warn" title="還沒有已核准的版本,一般同仁看不到這個專案">尚未發布</span>

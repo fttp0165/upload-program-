@@ -29,9 +29,10 @@ BROWSER = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 class _StubbedOidc(OidcClient):
     """真的 OidcClient,只換掉會打網路的部分(比照 test_logout_session.py)。"""
 
-    def __init__(self, settings, sub: str) -> None:
+    def __init__(self, settings, sub: str, extra: dict | None = None) -> None:
         super().__init__(settings)
         self._sub = sub
+        self._extra = extra or {}  # T200:測試可加 name_zh / groups 等 claim
 
     async def load_discovery(self, force: bool = False) -> Discovery:
         return Discovery(
@@ -60,6 +61,7 @@ class _StubbedOidc(OidcClient):
             "name": "登入測試員",
             "email": "login-tester@sporton.com.tw",
             "email_verified": True,
+            **self._extra,
         }
 
 
@@ -69,9 +71,9 @@ def _bake(setter, data) -> str:
     return holder.headers["set-cookie"].split("=", 1)[1].split(";")[0]
 
 
-async def _login(client, app, sub: str):
-    """走完一次真的 callback 往返,回傳回應。"""
-    app.state.oidc = _StubbedOidc(app.state.settings, sub)
+async def _login(client, app, sub: str, **extra):
+    """走完一次真的 callback 往返,回傳回應。`extra` 會併進 access token claims(T200)。"""
+    app.state.oidc = _StubbedOidc(app.state.settings, sub, extra)
     raw = _bake(
         app.state.cookies.set_login_state,
         LoginState(state="s-1", verifier="v-1", nonce="n-1", next_path="/"),

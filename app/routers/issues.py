@@ -137,7 +137,8 @@ async def _notify_admins(request: Request, session, background: BackgroundTasks,
     if not rows:
         return
 
-    link = f"{settings.external_base}{web_url(settings, f'/issues/{issue.id}')}"
+    # 🐛 T200:原本 external_base(已含 /upload)再接 web_url(又加 /upload)→ 404。
+    link = f"{settings.public_base_url}{web_url(settings, f'/issues/{issue.id}')}"
     subject = f"[upload-program] 新的問題回報:{issue.title[:80]}"
     body = (
         "有人在 upload-program 送出問題回報。\n\n"

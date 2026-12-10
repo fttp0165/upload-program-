@@ -172,6 +172,8 @@ async def test_信件內容有標題與連結但沒有回報全文(client, app, 
     _to, subject, body = mailer.sent[0]
     assert "標題會出現" in subject or "標題會出現" in body
     assert "/issues/" in body, "要有直達連結"
+    # T200:連結前綴不得重複(external_base 已含 /upload,web_url 又加一次 → 404)
+    assert "/upload/upload/" not in body
     assert "這段全文不該進信件" not in body
 
 

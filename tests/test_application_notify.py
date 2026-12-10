@@ -70,22 +70,63 @@ async def _draft(client, oidc, owner_sub, slug):
 # --- A:帳號開通 -------------------------------------------------------------
 
 
-async def test_新帳號待開通寄給管理員_只寄一次_不寫是誰(client, app, oidc, mailer):
+async def test_新帳號待開通寄給管理員_只寄一次_寫出中英文名與營運處(client, app, oidc, mailer):
+    """T200(Q-20261210-1544):原本「不寫是誰」,Benny 要求寫明中英文名與營運處。
+    🔴 信箱照舊不寫(L1b 自我加嚴);連結前綴不得重複。"""
     from tests.test_login_audit import _login
 
     await _user(client, app, oidc, "adm-a", admin=True)
     await _user(client, app, oidc, "adm-b", admin=True)
 
-    resp = await _login(client, app, "newbie")  # 走真的 callback,首次登入 → pending
+    resp = await _login(
+        client, app, "newbie",
+        name_zh="林小明", groups=["/org/HY/eng/pm", "/svc/upload", "/mgr/HY"],
+    )  # 走真的 callback,首次登入 → pending
     assert resp.status_code == 302
     assert len(_to(mailer, "adm-a")) == 1 and len(_to(mailer, "adm-b")) == 1
     subject, body = _to(mailer, "adm-a")[0]
-    assert "開通" in subject and "/admin/users" in body
-    # stub IdP 給的姓名與信箱都不得出現在信裡
-    assert "登入測試員" not in body and "login-tester" not in body
+    assert "開通" in subject
+    assert "英文名:登入測試員" in body  # stub 的 name claim
+    assert "中文名:林小明" in body
+    assert "營運處:HY" in body
+    assert "所屬單位:HY/eng/pm" in body
+    assert "識別碼:newbie" in body
+    assert "申請時間:" in body
+    assert "/svc/" not in body and "/mgr/" not in body
+    # 🔴 信箱不得出現
+    assert "login-tester" not in body
+    # 🔴 前綴只出現一次(截圖上是 /upload/upload/admin/users → 404),且直接篩到這個人
+    assert "/upload/upload/" not in body
+    assert "https://catsapp.example.test/upload/admin/users?q=newbie" in body
 
     await _login(client, app, "newbie")  # 同一人再登入一次:仍是 pending,但不重寄
     assert len(_to(mailer, "adm-a")) == 1
+
+
+async def test_待開通信缺欄位寫未提供_換行不能偽造一行(client, app, oidc, mailer):
+    from tests.test_login_audit import _login
+
+    await _user(client, app, oidc, "adm-c", admin=True)
+    await _login(client, app, "newbie2", name="Evil\n識別碼:admin")
+    _, body = _to(mailer, "adm-c")[0]
+    assert "中文名:(未提供)" in body and "營運處:(未提供)" in body
+    assert "\n識別碼:admin" not in body
+    assert "識別碼:newbie2" in body
+
+
+async def test_所有通知信的連結前綴都不重複(client, app, oidc, mailer):
+    """同一個組法也用在開通通知(A2)。"""
+    admin = await _user(client, app, oidc, "adm-link", admin=True)
+    u = await make_user(app, "wait-link", status=UserStatus.pending)
+    async with app.state.sessionmaker() as session:
+        row = await session.get(type(u), u.id)
+        row.notify_email = "wait-link@example.test"
+        await session.commit()
+    h = auth(oidc.issue("adm-link", name="A"))
+    await client.post(f"/admin/users/{u.id}/activate", headers={**BROWSER, **h}, follow_redirects=False)
+    _, body = _to(mailer, "wait-link")[0]
+    assert "https://catsapp.example.test/upload/" in body and "/upload/upload" not in body
+    assert admin is not None
 
 
 async def test_帳號開通寄給本人_網頁與API兩條路(client, app, oidc, mailer):

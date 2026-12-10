@@ -18,6 +18,9 @@
   也沒有權限判斷;要看理由請登入,那條路上有。
 - 🔴 **信裡不放任何人的姓名或信箱**:L1 顯示名稱的放寬只限本服務的 HTML 頁面,
   信件屬於「本服務以外」,不得再散布(CLAUDE.md 紅線)。
+  ⚠ **唯一例外:A1 待開通信(T200,CLAUDE.md v2.12)**—— 收件人只有平台管理員,
+  得寫申請人的英文名、中文名、營運處 / 單位代碼與識別碼(Benny Q-20261210-1544);
+  🔴 **信箱照舊不寫**。
 - 🔴 **收件地址不進 log**(L1b 第 5 條);本模組連「寄給誰」都不記。
 - **自己處理自己的事不寄**(管理員送審自己的版本、作者核准自己的…):寄給自己只是噪音。
 - 只寄給**已開通**的帳號:停用的人不該再收到平台的信。
@@ -25,12 +28,15 @@
 
 import uuid
 from collections.abc import Iterable
+from datetime import datetime
+from urllib.parse import quote
 
 from fastapi import BackgroundTasks, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .audit import AuditAction
+from .clock import taipei
 from .models import AuditEvent, PlatformRole, Project, Release, User, UserStatus
 from .web_urls import web_url
 
@@ -44,9 +50,14 @@ def _enabled(request: Request) -> bool:
 
 
 def _link(request: Request, path: str) -> str:
-    """站內路徑 → 信裡可點的完整網址(與 T99 同一種組法)。"""
+    """站內路徑 → 信裡可點的完整網址。
+
+    🐛 T200 修正:原本是 `external_base + web_url(path)`,而 `external_base` 已含 `api_prefix`、
+    `web_url` 又加一次 → `https://host/upload/upload/admin/users`(404)。測試環境的前綴同樣是
+    `/upload`,但舊測試只檢查「有沒有 /admin/users」,所以沒抓到。改成 `public_base_url + web_url`。
+    """
     settings = request.app.state.settings
-    return f"{settings.external_base}{web_url(settings, path)}"
+    return f"{settings.public_base_url}{web_url(settings, path)}"
 
 
 def _queue(
@@ -95,20 +106,57 @@ async def _user_address(
 # --- A:帳號開通 -------------------------------------------------------------
 
 
-async def account_pending(request: Request, session: AsyncSession, background: BackgroundTasks) -> None:
+def _one_line(value, limit: int = 100) -> str:
+    """把 IdP 給的字串變成信裡的一行:去掉換行與控制字元、截長度;沒有值寫「(未提供)」。
+
+    🔴 不清換行的話,IdP 的 `name` 欄位可以在信裡偽造出一行「識別碼:別人」——
+       管理員是照著這封信去開通的。
+    """
+    if not isinstance(value, str):
+        return "(未提供)"
+    text = "".join(ch if ch.isprintable() else " " for ch in value).strip()
+    return text[:limit] if text else "(未提供)"
+
+
+async def account_pending(
+    request: Request,
+    session: AsyncSession,
+    background: BackgroundTasks,
+    sub: str,
+    claims: dict,
+    applied_at: datetime,
+) -> None:
     """A1:有新同仁首次登入、等待開通 → 每位管理員。
 
-    🔴 信裡**不寫是誰**:名字與信箱都不得散布到本服務以外,管理員登入後台就看得到。
+    參數:sub 申請人、claims **這次登入**的 token claims(名字與營運處都從這裡取,不另存)、
+    applied_at 首登時間(UTC)。副作用:排背景寄信。
+
+    T200(Q-20261210-1544,CLAUDE.md v2.12):寫出英文名(`name`)、中文名(`name_zh`)、
+    營運處(`/org/<處>` 第一段)、所屬單位、識別碼與申請時間;連結直接篩到這個人。
+    🔴 **信箱不寫**(L1b 自我加嚴照舊)。`/svc/`、`/mgr/` 是權限,不寫進信。
     """
     if not _enabled(request):
         return
+    from .security import business_units, org_units  # 延遲匯入:security 匯入 notify 會成環
+
+    units = org_units(claims)
+    lines = [
+        f"英文名:{_one_line(claims.get('name'))}",
+        f"中文名:{_one_line(claims.get('name_zh'))}",
+        f"營運處:{_one_line('、'.join(sorted(business_units(claims))))}",
+        f"所屬單位:{_one_line('、'.join(units.split(chr(10))) if units else None, 300)}",
+        f"識別碼:{_one_line(sub, 255)}",
+        f"申請時間:{taipei(applied_at).strftime('%Y-%m-%d %H:%M')}(台北時間)",
+    ]
     _queue(
         request,
         background,
         await admin_addresses(session),
         "有新同仁等待開通",
         "有一位新同仁第一次登入 upload-program,帳號等待開通。\n\n"
-        f"請到管理後台處理(需登入):\n{_link(request, '/admin/users')}",
+        + "\n".join(lines)
+        + "\n\n請到管理後台開通(需登入):\n"
+        + _link(request, f"/admin/users?q={quote(sub, safe='')}"),
     )
 
 

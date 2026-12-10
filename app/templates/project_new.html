@@ -38,10 +38,12 @@
     <label>
       <span>可見性</span>
       <select name="visibility">
-        <option value="internal" {% if form.visibility != 'private' %}selected{% endif %}>internal —— 所有已開通同仁可看</option>
+        <option value="internal" {% if form.visibility not in ('private', 'org') %}selected{% endif %}>internal —— 所有已開通同仁可看</option>
         <option value="private" {% if form.visibility == 'private' %}selected{% endif %}>private —— 僅專案成員可看</option>
+        <option value="org" {% if form.visibility == 'org' %}selected{% endif %}>org —— 限指定營運處可看</option>
       </select>
     </label>
+    {% with selected_units = form.org_scope or [] %}{% include "_unit_picker.html" %}{% endwith %}
 
     <div class="form-actions">
       <button type="submit" class="btn">建立</button>

@@ -1592,3 +1592,14 @@ button.btn { font-size: .9rem; }
 
 /* T197:首頁專案列的開發者名稱(緊接在專案代號右邊)。 */
 .project-owner { font-size: .82rem; color: var(--fg-muted); padding: .05rem .5rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+
+/* T199:限指定營運處的勾選區(建立專案與專案頁「查看權限與成員」)。 */
+.unit-picker { border: 1px solid var(--line); border-radius: .6rem; padding: .6rem .8rem; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; flex-basis: 100%; }
+.unit-picker legend { font-size: .85rem; color: var(--ink); padding: 0 .3rem; }
+.unit-picker small { flex-basis: 100%; }
+.unit-option { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; }
+/* 勾選項要壓過 .project-setting-body .inline-form label 與 .stack-form label 的 grid,checkbox 與代碼才會同一行。 */
+.unit-picker label.unit-option,
+.project-setting-body .inline-form .unit-picker label.unit-option,
+.stack-form .unit-picker label.unit-option { display: inline-flex; flex: 0 0 auto; gap: .3rem; font-weight: 400; }
+.unit-picker .unit-option input[type="checkbox"] { width: auto; margin: 0; }

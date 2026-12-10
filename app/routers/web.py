@@ -60,15 +60,18 @@ from ..queries import (
 )
 from ..quota import project_limit
 from ..schemas import (
+    UNIT_RE,
     ProjectCommentCreate,
     ProjectCreate,
     ProjectUpdate,
     ReleaseCreate,
     ReleaseReject,
+    check_units,
 )
 from ..security import (
     DbSession,
     OptionalUser,
+    business_units,
     get_project,
     may_delete_release,
     may_manage_releases,
@@ -208,6 +211,7 @@ async def home(
             limit=PAGE_SIZE,
             offset=offset,
             view=view or "listed",
+            units=business_units(identity.claims),  # T199:當次 token 的營運處
         )
         if offset + PAGE_SIZE < total:
             next_url = _page_url(settings, "/", q=q, tag=tag, offset=offset + PAGE_SIZE, view=view)
@@ -306,11 +310,28 @@ def _login_redirect(request: Request, next_path: str) -> RedirectResponse:
     return RedirectResponse(f"{target}?{urlencode({'next': next_path})}", status_code=302)
 
 
+async def _unit_choices(session: AsyncSession, identity, current=()) -> list[str]:
+    """「限指定營運處」可勾的處代碼(T199)。副作用:唯讀,固定一次查詢。
+
+    候選 = 已知的處(`users.org_units_cache` 每行第一段去重)∪ 我自己當次 token 的處 ∪ 專案已選的處。
+    🔴 這裡讀快取**只是為了列出選項**,不是授權:誰看得到一律由
+    `security.require_project_read` 依**當次 token** 判斷(契約 v4.26 條件一)。
+    """
+    rows = (
+        await session.execute(
+            select(User.org_units_cache).where(User.org_units_cache.is_not(None)).distinct()
+        )
+    ).scalars().all()
+    units = {line.split("/", 1)[0] for text in rows for line in text.split("\n") if line}
+    units |= set(business_units(identity.claims)) | set(current)
+    return sorted(u for u in units if UNIT_RE.match(u))
+
+
 # 🐛 **路由順序有意義**:FastAPI 依註冊順序比對,`/projects/new` 必須排在
 # `/projects/{slug}` **之前**,否則 "new" 會被當成 slug,永遠回 404。
 # 這種錯不會有任何警告——只會在某一條網址上安靜地壞掉。
 @router.get("/projects/new", summary="建立專案(表單)")
-async def new_project_form(request: Request, identity: OptionalUser) -> Response:
+async def new_project_form(request: Request, session: DbSession, identity: OptionalUser) -> Response:
     """建立專案的表單。純 HTML,不需要 JS。
 
     ⚠ 這是 GET:待開通帳號**刻意不導走**,由模板顯示開通指引(`pending_detail`)。
@@ -326,6 +347,7 @@ async def new_project_form(request: Request, identity: OptionalUser) -> Response
             form={},
             error=None,
             pending_detail=problems.pending_activation().detail,
+            unit_choices=await _unit_choices(session, identity),  # T199
         )
     )
 
@@ -338,6 +360,7 @@ async def create_project_form(
     name: Annotated[str, Form()] = "",
     summary: Annotated[str, Form()] = "",
     visibility: Annotated[str, Form()] = "internal",
+    org_scope: Annotated[list[str], Form()] = [],  # noqa: B006 —— FastAPI 表單預設值,不會被共用改寫
 ) -> Response:
     """建立專案。
 
@@ -348,9 +371,9 @@ async def create_project_form(
     """
     if (blocked := await _require_active_web(request, identity, "/projects/new")) is not None:
         return blocked
-    form = {"name": name, "summary": summary, "visibility": visibility}
+    form = {"name": name, "summary": summary, "visibility": visibility, "org_scope": org_scope}
 
-    def _back(message: str) -> Response:
+    async def _back(message: str) -> Response:
         return HTMLResponse(
             render(
                 request,
@@ -359,18 +382,21 @@ async def create_project_form(
                 form=form,
                 error=message,
                 pending_detail=problems.pending_activation().detail,
+                unit_choices=await _unit_choices(session, identity, org_scope),
             ),
             status_code=200,
         )
 
     if identity is None or not identity.user.is_active:
-        return _back(problems.pending_activation().detail)
+        return await _back(problems.pending_activation().detail)
 
     # 走與 API 完全相同的 schema 驗證,不另寫一套規則。
     try:
-        payload = ProjectCreate(name=name, summary=summary, visibility=Visibility(visibility))
+        payload = ProjectCreate(
+            name=name, summary=summary, visibility=Visibility(visibility), org_scope=org_scope
+        )
     except Exception as exc:
-        return _back(f"欄位不正確:{exc}")
+        return await _back(f"欄位不正確:{exc}")
 
     # T96:短名自動產生。
     # 🔴 撞名要**自動換一個**,不是把錯誤丟回使用者——表單已經沒有那個欄位了,
@@ -385,6 +411,7 @@ async def create_project_form(
             visibility=payload.visibility,
             owner_id=identity.user.id,
         )
+        project.set_org_scope(payload.org_scope)  # T199
         session.add(project)
         try:
             await session.commit()
@@ -397,7 +424,7 @@ async def create_project_form(
             # (這是 T50「序列化時才 lazy load」那個家族的第三次變形。)
             await session.refresh(identity.user)
             if attempt == 2:
-                return _back("短名產生失敗,請再試一次(同名專案過多)。")
+                return await _back("短名產生失敗,請再試一次(同名專案過多)。")
 
     # T96:轉址用**實際寫進 DB 的那個 slug**,不是 payload 的(它現在可能是 None,
     # 而且撞名重試時換過)。
@@ -536,6 +563,14 @@ async def project_page(
             ),
             my_access=await source_access.my_request(session, project, identity.user),
             locked_kind=source_access.is_locked_kind,
+            # T199:可見性設定的營運處選項與錯誤訊息。
+            unit_choices=(
+                await _unit_choices(session, identity, project.org_scope) if can_manage else []
+            ),
+            visibility_error={
+                "org-scope-required": "「限指定營運處」至少要勾一個營運處。",
+                "bad-visibility": "可見性或營運處代碼不正確。",
+            }.get(request.query_params.get("error", "")),
         )
     )
 
@@ -849,8 +884,9 @@ async def set_visibility(
     session: DbSession,
     identity: OptionalUser,
     visibility: Annotated[str, Form()] = "",
+    org_scope: Annotated[list[str], Form()] = [],  # noqa: B006 —— FastAPI 表單預設值
 ) -> Response:
-    """切換 internal / private。
+    """切換 internal / private / org(限指定營運處,T199)。
 
     參數:slug、visibility 表單值。回傳:303 回專案頁。
     副作用:改 `projects.visibility` + 一筆稽核。
@@ -867,18 +903,26 @@ async def set_visibility(
 
     try:
         wanted = Visibility(visibility)
+        units = check_units(org_scope) or []
     except ValueError:
-        return _redirect(request, f"/projects/{slug}?error=bad-visibility")
+        return _redirect(request, f"/projects/{slug}?error=bad-visibility#project-management")
+    # T199:選了「限指定營運處」卻一個都沒勾 → 不存(存了就變成只有成員看得到,跟作者想的不一樣)。
+    if wanted is Visibility.org and not units:
+        return _redirect(request, f"/projects/{slug}?error=org-scope-required#project-management")
+    if wanted is not Visibility.org:
+        units = []
 
-    if wanted is not project.visibility:
+    if wanted is not project.visibility or units != project.org_scope:
         project.visibility = wanted
+        project.set_org_scope(units)
         record(
             session,
             action=AuditAction.project_set_visibility,
             actor_id=identity.user.id,
             target_type="project",
             target_id=project.id,
-            target_label=f"{project.slug}:{wanted.value}",
+            # T199:稽核看得出開放給哪些處(事後問「什麼時候開給 HQ 的」要有答案)。
+            target_label=f"{project.slug}:{wanted.value}" + (f":{','.join(units)}" if units else ""),
         )
         await session.commit()
     return _redirect(request, f"/projects/{slug}")

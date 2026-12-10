@@ -48,6 +48,9 @@ class PlatformRole(enum.StrEnum):
 class Visibility(enum.StrEnum):
     internal = "internal"  # 所有已開通使用者可讀
     private = "private"  # 僅專案成員可讀
+    # T199(契約 v4.26 L2 第 9 條另案核可):限指定營運處 —— 當次 token 的 /org/<處> 在開放清單內者可讀。
+    # 🔴 判斷只在 security.require_project_read 與 queries.visible_projects_condition,不得另寫。
+    org = "org"
 
 
 class QuotaTier(enum.StrEnum):
@@ -209,6 +212,47 @@ class Project(Base):
     tags: Mapped[list["ProjectTag"]] = relationship(
         back_populates="project", cascade="all, delete-orphan", lazy="selectin"
     )
+    # T199:「限營運處」的開放清單。selectin 的理由同 tags(專案輸出都要帶它)。
+    org_scopes: Mapped[list["ProjectOrgScope"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan", lazy="selectin"
+    )
+
+    @property
+    def org_scope(self) -> list[str]:
+        """開放清單的處代碼(排序後)。只有 visibility=org 時有意義。"""
+        return sorted(s.unit for s in self.org_scopes)
+
+    def set_org_scope(self, units) -> None:
+        """把開放清單改成 `units`(集合語意)。副作用:增刪 `org_scopes` 子列。
+
+        🔴 用差集增刪,不整批換掉:整批換會在同一次 flush 裡「先插新列、後刪舊列」,
+        同一個處代碼就撞上 UniqueConstraint。
+        """
+        wanted = set(units)
+        for row in list(self.org_scopes):
+            if row.unit not in wanted:
+                self.org_scopes.remove(row)
+        have = {row.unit for row in self.org_scopes}
+        for unit in sorted(wanted - have):
+            self.org_scopes.append(ProjectOrgScope(unit=unit))
+
+
+class ProjectOrgScope(Base):
+    """T199:「限營運處」專案開放給哪些營運處(處代碼 = token `/org/<處>/…` 的第一段)。
+
+    用表而不用字串欄位:清單查詢用 `IN` 比對,不必處理 LIKE 萬用字元(`_` 是合法代碼字元)。
+    """
+
+    __tablename__ = "project_org_scopes"
+    __table_args__ = (UniqueConstraint("project_id", "unit", name="uq_project_org_scope"),)
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    unit: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+
+    project: Mapped["Project"] = relationship(back_populates="org_scopes")
 
 
 class ProjectTag(Base):

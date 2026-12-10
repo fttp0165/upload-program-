@@ -49,6 +49,7 @@
         <div class="project-detail-identity">
           <code class="project-slug">{{ project.slug }}</code>
           {% if project.visibility.value == 'private' %}<span class="badge">私有</span>{% endif %}
+          {% if project.visibility.value == 'org' %}<span class="badge" title="限指定營運處可看">限 {{ project.org_scope | join('、') }}</span>{% endif %}
           {% for item in project.tags %}
             <a class="tag" href="{{ tag_url(item.tag) }}">{{ item.tag }}</a>
           {% endfor %}
@@ -263,8 +264,8 @@
 
     {% if can_manage %}
     {% set searching = member_q and member_q.strip() %}
-    <details class="project-setting"{% if searching %} open{% endif %}>
-      <summary><span><strong>查看權限與成員</strong><small>{{ '僅專案成員可見' if project.visibility.value == 'private' else '已開通同仁可見' }}</small></span></summary>
+    <details class="project-setting"{% if searching or visibility_error %} open{% endif %}>
+      <summary><span><strong>查看權限與成員</strong><small>{% if project.visibility.value == 'private' %}僅專案成員可見{% elif project.visibility.value == 'org' %}限指定營運處:{{ project.org_scope | join('、') }}{% else %}已開通同仁可見{% endif %}</small></span></summary>
       <div class="project-setting-body">
         <form method="post" action="{{ url('/projects/' ~ project.slug ~ '/visibility') }}" class="inline-form">
           <label>
@@ -276,9 +277,14 @@
               <option value="private" {% if project.visibility.value == 'private' %}selected{% endif %}>
                 private —— 僅下列成員可看
               </option>
+              <option value="org" {% if project.visibility.value == 'org' %}selected{% endif %}>
+                org —— 限指定營運處可看
+              </option>
             </select>
           </label>
           <button type="submit" class="btn btn-sm">儲存</button>
+          {% if visibility_error %}<p class="notice error">{{ visibility_error }}</p>{% endif %}
+          {% with selected_units = project.org_scope %}{% include "_unit_picker.html" %}{% endwith %}
         </form>
         <p class="muted small">平台管理員一律看得到所有專案(稽核與維運需要)。</p>
 

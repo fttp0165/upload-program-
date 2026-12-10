@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- upload-program 介面線框(T172):由 tools/ui_snapshots/html_to_svg.mjs 依實際排版產生,請勿手改後再重產覆蓋。
      頁面:影像處理工具組 — upload-program · 寬 1440px · 每個區塊為一個 <g>(id 為圖層名,data-name 為區塊說明)。 -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1870" viewBox="0 0 1440 1870">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="2060" viewBox="0 0 1440 2060">
 <title>影像處理工具組 — upload-program</title>
-<defs><clipPath id="clip-1"><rect x="236.9" y="11.4" width="366" height="44.3"/></clipPath><clipPath id="clip-2"><rect x="13.6" y="807.3" width="195.8" height="42.1" rx="10.4"/></clipPath><filter id="blur-3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><linearGradient id="grad-4" x1="0" y1="0.3" x2="1" y2="0.7"><stop offset="15%" stop-color="rgb(16, 35, 68)"/><stop offset="70%" stop-color="rgb(25, 54, 90)"/><stop offset="100%" stop-color="rgb(25, 73, 84)"/></linearGradient><clipPath id="clip-5"><rect x="300.7" y="1270.7" width="713.6" height="98.5"/></clipPath><clipPath id="clip-6"><rect x="1097.4" y="503.9" width="265.9" height="43.5"/></clipPath><clipPath id="clip-7"><rect x="1097.4" y="599.3" width="265.9" height="122.8"/></clipPath><clipPath id="clip-8"><rect x="1097.4" y="935.8" width="181.3" height="30.8"/></clipPath><clipPath id="clip-9"><rect x="1097.4" y="1230.5" width="209.3" height="34"/></clipPath><clipPath id="clip-10"><rect x="1097.4" y="1404.5" width="181.3" height="30.8"/></clipPath></defs>
-  <rect x="0" y="0" width="1440" height="1870" fill="rgb(243, 246, 250)"/>
+<defs><clipPath id="clip-1"><rect x="236.9" y="11.4" width="366" height="44.3"/></clipPath><clipPath id="clip-2"><rect x="13.6" y="807.3" width="195.8" height="42.1" rx="10.4"/></clipPath><filter id="blur-3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><linearGradient id="grad-4" x1="0" y1="0.3" x2="1" y2="0.7"><stop offset="15%" stop-color="rgb(16, 35, 68)"/><stop offset="70%" stop-color="rgb(25, 54, 90)"/><stop offset="100%" stop-color="rgb(25, 73, 84)"/></linearGradient><clipPath id="clip-5"><rect x="300.7" y="1270.7" width="713.6" height="98.5"/></clipPath><clipPath id="clip-6"><rect x="1097.4" y="503.9" width="265.9" height="43.5"/></clipPath><clipPath id="clip-7"><rect x="1097.4" y="599.3" width="265.9" height="122.8"/></clipPath><clipPath id="clip-8"><rect x="1097.4" y="935.8" width="181.3" height="30.8"/></clipPath><clipPath id="clip-9"><rect x="1097.4" y="1420" width="209.3" height="34"/></clipPath><clipPath id="clip-10"><rect x="1097.4" y="1594" width="181.3" height="30.8"/></clipPath></defs>
+  <rect x="0" y="0" width="1440" height="2060" fill="rgb(243, 246, 250)"/>
   <g id="nav-1" data-name="nav.nav">
     <rect x="0" y="0" width="1440" height="68.1" fill="rgb(255, 255, 255)"/>
     <rect x="0" y="67.1" width="1440" height="1" fill="rgb(220, 228, 238)"/>
@@ -36,7 +36,7 @@
     <g clip-path="url(#clip-2)"><rect x="13.6" y="807.3" width="195.8" height="1" fill="rgb(220, 228, 238)"/></g>
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.72px" font-weight="600" color="rgb(78, 98, 124)" x="28" y="820.8"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/><path d="M6.5 5.5 3 8l3.5 2.5" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/><path d="M3 8h7" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/></svg>
     <text x="53.6" y="833.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="600" fill="rgb(78, 98, 124)" xml:space="preserve">回到平台入口</text>
-    <text x="28" y="875.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">upload-program v0.4.13</text>
+    <text x="28" y="875.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">upload-program v0.4.14</text>
   </g>
   <g id="main-5" data-name="main.page 影像處理工具組">
     <g id="nav-6" data-name="nav">
@@ -55,9 +55,9 @@
       <text x="371.7" y="207.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="33.8" font-weight="800" fill="rgb(15, 36, 71)" xml:space="preserve">影像處理工具組</text>
       <text x="371.7" y="239.1" font-family="ui-monospace, Menlo, &quot;Cascadia Code&quot;, Consolas, monospace" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">image-toolkit</text>
       <rect x="485.5" y="222.3" width="47.3" height="25.7" rx="12.9" fill="rgb(229, 244, 237)"/>
-      <text x="496.7" y="239.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">批次</text>
+      <text x="496.7" y="239.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">影像</text>
       <rect x="540.8" y="222.3" width="47.3" height="25.7" rx="12.9" fill="rgb(229, 244, 237)"/>
-      <text x="552" y="239.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">影像</text>
+      <text x="552" y="239.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="rgb(8, 116, 86)" xml:space="preserve">批次</text>
       <text x="371.7" y="274.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="300" fill="rgb(78, 98, 124)" xml:space="preserve">批次轉檔、裁切與浮水印的小工具。支援 PNG / JPG / TIFF,可用命令列或拖放執行。</text>
       <rect x="1125.8" y="210.3" width="121.8" height="37.6" rx="9.6" fill="rgb(24, 48, 89)"/>
       <text x="1141.8" y="233.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">＋</text>
@@ -82,7 +82,7 @@
         <rect x="272.5" y="336" width="769.9" height="157.1" fill="url(#grad-4)"/>
         <text x="299.7" y="377.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="rgb(180, 238, 217)" xml:space="preserve">最新版本</text>
         <text x="299.7" y="423.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="40" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">v1.0.0</text>
-        <text x="434.1" y="423" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.4" font-weight="400" fill="rgb(225, 237, 247)" xml:space="preserve">發布於 2026-12-10 10:44</text>
+        <text x="434.1" y="423" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.4" font-weight="400" fill="rgb(225, 237, 247)" xml:space="preserve">發布於 2026-12-10 13:58</text>
         <text x="299.7" y="459.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="400" fill="rgb(225, 237, 247)" xml:space="preserve">首版:批次轉檔與裁切。</text>
       </g>
       <g id="ul-11" data-name="ul.project-files 檔案資訊">
@@ -145,15 +145,15 @@
         <rect x="299.7" y="1022.8" width="715.6" height="81.4" rx="15.2" fill="rgb(249, 251, 253)"/>
         <rect x="300.2" y="1023.3" width="714.6" height="80.4" rx="15.2" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
         <text x="319.9" y="1053.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="700" fill="rgb(33, 37, 41)" xml:space="preserve">ui-viewe…</text>
-        <text x="400.8" y="1053.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">2026-12-10 10:44</text>
+        <text x="400.8" y="1053.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">2026-12-10 13:58</text>
         <text x="319.9" y="1082" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.1" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">請問有支援 HEIC 嗎?手機照片很多是這個格式。</text>
         <rect x="299.7" y="1113.1" width="715.6" height="81.4" rx="15.2" fill="rgb(249, 251, 253)"/>
         <rect x="300.2" y="1113.6" width="714.6" height="80.4" rx="15.2" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
         <text x="319.9" y="1143.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="700" fill="rgb(33, 37, 41)" xml:space="preserve">ui-owner…</text>
-        <text x="402.6" y="1143.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">2026-12-10 10:44</text>
+        <text x="402.6" y="1143.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">2026-12-10 13:58</text>
         <text x="319.9" y="1172.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.1" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">目前還沒有,已列入下一版的待辦。</text>
         <g id="form-17" data-name="form">
-          <text x="525.6" y="1143.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="400" fill="rgb(88, 110, 137)" text-decoration="underline" xml:space="preserve">刪除</text>
+          <text x="524.5" y="1143.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="400" fill="rgb(88, 110, 137)" text-decoration="underline" xml:space="preserve">刪除</text>
         </g>
       </g>
       <g id="form-18" data-name="form.stack-form">
@@ -168,9 +168,9 @@
     </g>
     <g id="aside-19" data-name="aside.project-detail-side 專案管理">
       <g id="section-20" data-name="section.project-management 專案管理">
-        <rect x="1068.3" y="337" width="324.2" height="1188" rx="15.2" fill="rgba(28, 54, 90, 0.04)" filter="url(#blur-3)" data-role="shadow"/>
-        <rect x="1068.3" y="335" width="324.2" height="1188" rx="15.2" fill="rgb(255, 255, 255)"/>
-        <rect x="1068.8" y="335.5" width="323.2" height="1187" rx="15.2" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
+        <rect x="1068.3" y="337" width="324.2" height="1377.5" rx="15.2" fill="rgba(28, 54, 90, 0.04)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="1068.3" y="335" width="324.2" height="1377.5" rx="15.2" fill="rgb(255, 255, 255)"/>
+        <rect x="1068.8" y="335.5" width="323.2" height="1376.5" rx="15.2" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
         <text x="1096.4" y="382.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="rgb(24, 48, 89)" xml:space="preserve">專案管理</text>
         <g id="details-21" data-name="details.project-setting 編輯專案標題與簡介">
           <rect x="1096.4" y="400.8" width="267.9" height="1" fill="rgb(220, 228, 238)"/>
@@ -200,14 +200,14 @@
           <text x="1096.4" y="865.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="rgb(24, 48, 89)" xml:space="preserve">查看權限與成員</text>
           <text x="1096.4" y="886.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="rgb(78, 98, 124)" xml:space="preserve">已開通同仁可見</text>
           <rect x="1359.9" y="866.7" width="2" height="11.3" fill="rgb(33, 37, 41)"/><rect x="1350.6" y="876" width="11.3" height="2" fill="rgb(33, 37, 41)"/>
-          <text x="1096.4" y="990.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">平台管理員一律看得到所有專案(稽核與維運需</text>
-          <text x="1096.4" y="1011" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">要)。</text>
-          <text x="1096.4" y="1047.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="500" fill="rgb(33, 37, 41)" xml:space="preserve">成員</text>
-          <text x="1096.4" y="1192.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="500" fill="rgb(33, 37, 41)" xml:space="preserve">加入成員</text>
-          <text x="1096.4" y="1288.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">最多顯示 5 筆;只找得到</text>
-          <text x="1230.5" y="1288.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="700" fill="rgb(88, 110, 137)" xml:space="preserve">已開通</text>
-          <text x="1268.8" y="1288.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">的帳號。</text>
-          <g id="form-24" data-name="form.inline-form">
+          <text x="1096.4" y="1180" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">平台管理員一律看得到所有專案(稽核與維運需</text>
+          <text x="1096.4" y="1200.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">要)。</text>
+          <text x="1096.4" y="1236.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="500" fill="rgb(33, 37, 41)" xml:space="preserve">成員</text>
+          <text x="1096.4" y="1382.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15.2" font-weight="500" fill="rgb(33, 37, 41)" xml:space="preserve">加入成員</text>
+          <text x="1096.4" y="1478" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">最多顯示 5 筆;只找得到</text>
+          <text x="1230.5" y="1478" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="700" fill="rgb(88, 110, 137)" xml:space="preserve">已開通</text>
+          <text x="1268.8" y="1478" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">的帳號。</text>
+          <g id="form-24" data-name="form.inline-form 限指定營運處時,開放給:">
             <text x="1096.4" y="924.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">誰看得到這個專案</text>
             <rect x="1096.4" y="934.8" width="211.3" height="32.8" rx="8.8" fill="rgb(255, 255, 255)"/>
             <rect x="1096.9" y="935.3" width="210.3" height="31.8" rx="8.8" fill="none" stroke="rgb(191, 204, 220)" stroke-width="1"/>
@@ -215,71 +215,80 @@
             <path d="M 1290.7 949.2 L 1294.7 953.2 L 1298.7 949.2" fill="none" stroke="rgb(0, 0, 0)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-role="select-arrow"/>
             <rect x="1315.7" y="935.6" width="48.6" height="32" rx="9.6" fill="rgb(24, 48, 89)"/>
             <text x="1326.9" y="955.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">儲存</text>
-          </g>
-          <g id="ul-25" data-name="ul.member-list">
-            <rect x="1096.4" y="1091.4" width="267.9" height="1" fill="rgb(237, 242, 247)"/>
-            <text x="1096.4" y="1079.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(41, 62, 90)" xml:space="preserve">ui-owner…</text>
-            <rect x="1180.2" y="1064.4" width="53" height="19.8" rx="9.9" fill="rgb(240, 242, 248)"/>
-            <text x="1189" y="1077.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(78, 98, 124)" xml:space="preserve">owner</text>
-            <rect x="1096.4" y="1126.6" width="267.9" height="1" fill="rgb(237, 242, 247)"/>
-            <text x="1096.4" y="1114.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(41, 62, 90)" xml:space="preserve">黃志明</text>
-            <rect x="1147.6" y="1099.6" width="77.9" height="19.8" rx="9.9" fill="rgb(240, 242, 248)"/>
-            <text x="1156.4" y="1112.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(78, 98, 124)" xml:space="preserve">maintainer</text>
-            <rect x="1096.4" y="1161.8" width="267.9" height="1" fill="rgb(237, 242, 247)"/>
-            <text x="1096.4" y="1149.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(41, 62, 90)" xml:space="preserve">ui-viewe…</text>
-            <rect x="1178.4" y="1134.8" width="55.5" height="19.8" rx="9.9" fill="rgb(240, 242, 248)"/>
-            <text x="1187.2" y="1148.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(78, 98, 124)" xml:space="preserve">viewer</text>
-            <g id="form-26" data-name="form">
-              <text x="1233.5" y="1114.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(8, 116, 86)" text-decoration="underline" xml:space="preserve">移除</text>
+            <g id="fieldset-25" data-name="fieldset.unit-picker 限指定營運處時,開放給:">
+              <rect x="1096.9" y="985.7" width="266.9" height="170.9" rx="9.6" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
+              <text x="1115" y="1010.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(24, 48, 89)" xml:space="preserve">限指定營運處時,開放給:</text>
+              <text x="1128" y="1044.6" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="11.6" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">DEMO</text>
+              <text x="1110.2" y="1072.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">處內同仁看得到、處外看不到;成員與</text>
+              <text x="1110.2" y="1094.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">平台管理員照舊看得到。同仁轉調後,</text>
+              <text x="1110.2" y="1117.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">要等他的登入憑證更新(約數分鐘)才會</text>
+              <text x="1110.2" y="1139.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">生效。</text>
             </g>
+          </g>
+          <g id="ul-26" data-name="ul.member-list">
+            <rect x="1096.4" y="1280.8" width="267.9" height="1" fill="rgb(237, 242, 247)"/>
+            <text x="1096.4" y="1268.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(41, 62, 90)" xml:space="preserve">ui-owner…</text>
+            <rect x="1180.2" y="1253.8" width="53" height="19.8" rx="9.9" fill="rgb(240, 242, 248)"/>
+            <text x="1189" y="1267.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(78, 98, 124)" xml:space="preserve">owner</text>
+            <rect x="1096.4" y="1316.1" width="267.9" height="1" fill="rgb(237, 242, 247)"/>
+            <text x="1096.4" y="1304.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(41, 62, 90)" xml:space="preserve">黃志明</text>
+            <rect x="1147.6" y="1289.1" width="77.9" height="19.8" rx="9.9" fill="rgb(240, 242, 248)"/>
+            <text x="1156.4" y="1302.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(78, 98, 124)" xml:space="preserve">maintainer</text>
+            <rect x="1096.4" y="1351.3" width="267.9" height="1" fill="rgb(237, 242, 247)"/>
+            <text x="1096.4" y="1339.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(41, 62, 90)" xml:space="preserve">ui-viewe…</text>
+            <rect x="1178.4" y="1324.3" width="55.5" height="19.8" rx="9.9" fill="rgb(240, 242, 248)"/>
+            <text x="1187.2" y="1337.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(78, 98, 124)" xml:space="preserve">viewer</text>
             <g id="form-27" data-name="form">
-              <text x="1241.9" y="1149.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(8, 116, 86)" text-decoration="underline" xml:space="preserve">移除</text>
+              <text x="1233.5" y="1304.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(8, 116, 86)" text-decoration="underline" xml:space="preserve">移除</text>
+            </g>
+            <g id="form-28" data-name="form">
+              <text x="1241.9" y="1339.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="600" fill="rgb(8, 116, 86)" text-decoration="underline" xml:space="preserve">移除</text>
             </g>
           </g>
-          <g id="form-28" data-name="form.inline-form">
-            <text x="1096.4" y="1219.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">搜尋名字</text>
-            <rect x="1096.4" y="1229.5" width="211.3" height="36" rx="8.8" fill="rgb(255, 255, 255)"/>
-            <rect x="1096.9" y="1230" width="210.3" height="35" rx="8.8" fill="none" stroke="rgb(191, 204, 220)" stroke-width="1"/>
-            <g clip-path="url(#clip-9)"><text x="1105.4" y="1251.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(117, 117, 117)" xml:space="preserve">輸入姓名片段</text></g>
-            <rect x="1315.7" y="1233.6" width="48.6" height="32" rx="9.6" fill="rgb(24, 48, 89)"/>
-            <text x="1326.9" y="1253.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">搜尋</text>
+          <g id="form-29" data-name="form.inline-form">
+            <text x="1096.4" y="1408.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">搜尋名字</text>
+            <rect x="1096.4" y="1419" width="211.3" height="36" rx="8.8" fill="rgb(255, 255, 255)"/>
+            <rect x="1096.9" y="1419.5" width="210.3" height="35" rx="8.8" fill="none" stroke="rgb(191, 204, 220)" stroke-width="1"/>
+            <g clip-path="url(#clip-9)"><text x="1105.4" y="1441.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(117, 117, 117)" xml:space="preserve">輸入姓名片段</text></g>
+            <rect x="1315.7" y="1423" width="48.6" height="32" rx="9.6" fill="rgb(24, 48, 89)"/>
+            <text x="1326.9" y="1443.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">搜尋</text>
           </g>
         </g>
-        <g id="details-29" data-name="details.project-setting 程式碼下載需要申請">
-          <rect x="1096.4" y="1303.6" width="267.9" height="1" fill="rgb(220, 228, 238)"/>
-          <text x="1096.4" y="1334.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="rgb(24, 48, 89)" xml:space="preserve">程式碼下載</text>
-          <text x="1096.4" y="1355.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="rgb(78, 98, 124)" xml:space="preserve">需要申請</text>
-          <rect x="1359.9" y="1335.4" width="2" height="11.3" fill="rgb(33, 37, 41)"/><rect x="1350.6" y="1344.7" width="11.3" height="2" fill="rgb(33, 37, 41)"/>
-          <text x="1096.4" y="1459.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">只影響程式碼;執行檔與說明一律可直接下載。</text>
-          <text x="1096.4" y="1479.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">私人專案仍只有成員看得到。</text>
-          <g id="form-30" data-name="form.inline-form">
-            <text x="1096.4" y="1393" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">非成員下載程式碼</text>
-            <rect x="1096.4" y="1403.5" width="211.3" height="32.8" rx="8.8" fill="rgb(255, 255, 255)"/>
-            <rect x="1096.9" y="1404" width="210.3" height="31.8" rx="8.8" fill="none" stroke="rgb(191, 204, 220)" stroke-width="1"/>
-            <g clip-path="url(#clip-10)"><text x="1109.4" y="1423.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(0, 0, 0)" xml:space="preserve">需要申請 —— 非成員要你核准才能下載</text></g>
-            <path d="M 1290.7 1417.9 L 1294.7 1421.9 L 1298.7 1417.9" fill="none" stroke="rgb(0, 0, 0)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-role="select-arrow"/>
-            <rect x="1315.7" y="1404.3" width="48.6" height="32" rx="9.6" fill="rgb(24, 48, 89)"/>
-            <text x="1326.9" y="1424.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">儲存</text>
+        <g id="details-30" data-name="details.project-setting 程式碼下載需要申請">
+          <rect x="1096.4" y="1493.1" width="267.9" height="1" fill="rgb(220, 228, 238)"/>
+          <text x="1096.4" y="1523.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="rgb(24, 48, 89)" xml:space="preserve">程式碼下載</text>
+          <text x="1096.4" y="1545" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="rgb(78, 98, 124)" xml:space="preserve">需要申請</text>
+          <rect x="1359.9" y="1524.9" width="2" height="11.3" fill="rgb(33, 37, 41)"/><rect x="1350.6" y="1534.2" width="11.3" height="2" fill="rgb(33, 37, 41)"/>
+          <text x="1096.4" y="1648.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">只影響程式碼;執行檔與說明一律可直接下載。</text>
+          <text x="1096.4" y="1669.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="12.8" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">私人專案仍只有成員看得到。</text>
+          <g id="form-31" data-name="form.inline-form">
+            <text x="1096.4" y="1582.5" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(33, 37, 41)" xml:space="preserve">非成員下載程式碼</text>
+            <rect x="1096.4" y="1593" width="211.3" height="32.8" rx="8.8" fill="rgb(255, 255, 255)"/>
+            <rect x="1096.9" y="1593.5" width="210.3" height="31.8" rx="8.8" fill="none" stroke="rgb(191, 204, 220)" stroke-width="1"/>
+            <g clip-path="url(#clip-10)"><text x="1109.4" y="1613.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.3" font-weight="400" fill="rgb(0, 0, 0)" xml:space="preserve">需要申請 —— 非成員要你核准才能下載</text></g>
+            <path d="M 1290.7 1607.4 L 1294.7 1611.4 L 1298.7 1607.4" fill="none" stroke="rgb(0, 0, 0)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-role="select-arrow"/>
+            <rect x="1315.7" y="1593.8" width="48.6" height="32" rx="9.6" fill="rgb(24, 48, 89)"/>
+            <text x="1326.9" y="1614" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.1" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">儲存</text>
           </g>
         </g>
       </g>
-      <g id="section-31" data-name="section.project-facts 專案資訊">
-        <rect x="1068.3" y="1549.8" width="324.2" height="258.7" rx="15.2" fill="rgba(28, 54, 90, 0.04)" filter="url(#blur-3)" data-role="shadow"/>
-        <rect x="1068.3" y="1547.8" width="324.2" height="258.7" rx="15.2" fill="rgb(255, 255, 255)"/>
-        <rect x="1068.8" y="1548.3" width="323.2" height="257.7" rx="15.2" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
-        <text x="1096.4" y="1595.2" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="rgb(24, 48, 89)" xml:space="preserve">專案資訊</text>
-        <g id="dl-32" data-name="dl.info-grid">
-          <text x="1096.4" y="1641.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">擁有者</text>
-          <text x="1163.6" y="1641.3" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="700" fill="rgb(41, 62, 90)" xml:space="preserve">ui-owner…</text>
-          <text x="1096.4" y="1672.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">容量</text>
-          <text x="1163.6" y="1672.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">19.1 KB / 2.0 GB</text>
-          <text x="1267" y="1672.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">(standard 級</text>
-          <text x="1163.6" y="1694.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">距)</text>
-          <rect x="1163.6" y="1707.6" width="200.7" height="8" rx="4" fill="rgb(243, 246, 250)"/>
-          <text x="1096.4" y="1740.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">建立時間</text>
-          <text x="1163.6" y="1740.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">2026-12-10 10:44</text>
-          <text x="1096.4" y="1771.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">最後更新</text>
-          <text x="1163.6" y="1771.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">2026-12-10 10:44</text>
+      <g id="section-32" data-name="section.project-facts 專案資訊">
+        <rect x="1068.3" y="1739.3" width="324.2" height="258.7" rx="15.2" fill="rgba(28, 54, 90, 0.04)" filter="url(#blur-3)" data-role="shadow"/>
+        <rect x="1068.3" y="1737.3" width="324.2" height="258.7" rx="15.2" fill="rgb(255, 255, 255)"/>
+        <rect x="1068.8" y="1737.8" width="323.2" height="257.7" rx="15.2" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
+        <text x="1096.4" y="1784.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="rgb(24, 48, 89)" xml:space="preserve">專案資訊</text>
+        <g id="dl-33" data-name="dl.info-grid">
+          <text x="1096.4" y="1830.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">擁有者</text>
+          <text x="1163.6" y="1830.7" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="700" fill="rgb(41, 62, 90)" xml:space="preserve">ui-owner…</text>
+          <text x="1096.4" y="1862.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">容量</text>
+          <text x="1163.6" y="1862.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">19.1 KB / 2.0 GB</text>
+          <text x="1267" y="1862.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">(standard 級</text>
+          <text x="1163.6" y="1883.8" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">距)</text>
+          <rect x="1163.6" y="1897.1" width="200.7" height="8" rx="4" fill="rgb(243, 246, 250)"/>
+          <text x="1096.4" y="1929.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">建立時間</text>
+          <text x="1163.6" y="1929.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">2026-12-10 13:58</text>
+          <text x="1096.4" y="1960.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="600" fill="rgb(88, 110, 137)" xml:space="preserve">最後更新</text>
+          <text x="1163.6" y="1960.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="13.6" font-weight="400" fill="rgb(41, 62, 90)" xml:space="preserve">2026-12-10 13:58</text>
         </g>
       </g>
     </g>

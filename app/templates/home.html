@@ -86,6 +86,11 @@
                 <div class="project-head">
                   <a class="project-name" href="{{ url('/projects/' ~ project.slug) }}">{{ project.name }}</a>
                   <code class="project-slug">{{ project.slug }}</code>
+                  {# T197:開發者(擁有者)名稱,即 token 的 name claim(英文顯示名稱)。
+                     沒有名字時是 sub 前 8 碼 —— 那是「這個人還沒登入過新版」,不是壞掉。 #}
+                  {% if owner_labels.get(project.owner_id) %}
+                    <span class="project-owner" title="開發者">{{ owner_labels.get(project.owner_id) }}</span>
+                  {% endif %}
                   {% if project.visibility.value == 'private' %}
                     <span class="badge">私有</span>
                   {% endif %}

@@ -233,6 +233,10 @@ async def home(
         if is_admin:
             unlisted_total = await count_unlisted(session)
 
+    # T197:每列顯示開發者(擁有者)名稱。沿用 T132 的 `_labels_by_id`:一次 IN 查完,
+    # 查詢數與專案數無關;沒名字退回 sub 前 8 碼(契約第 6 項)。🔴 只進 HTML,不進 API。
+    owner_labels = await _labels_by_id(session, {p.owner_id for p in projects})
+
     return HTMLResponse(
         render(
             request,
@@ -256,6 +260,7 @@ async def home(
             is_admin=is_admin,
             unlisted_ids=unlisted_ids,
             unlisted_total=unlisted_total,
+            owner_labels=owner_labels,  # T197
         )
     )
 

@@ -1585,3 +1585,7 @@ button.btn { font-size: .9rem; }
 .project-view-tabs a { padding: .45rem .85rem; color: var(--fg-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: .9rem; }
 .project-view-tabs a:hover { color: var(--ink); }
 .project-view-tabs a[aria-current="page"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--green); }
+
+/* T195:使用者頁的單位代碼標籤(一個單位一個標籤;沒有時顯示灰字)。 */
+.user-units { display: flex; flex-wrap: wrap; gap: .35rem; margin: .35rem 0 0; }
+.unit-code { font-size: .8rem; padding: .1rem .45rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--ink); }

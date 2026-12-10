@@ -25,25 +25,25 @@
 {% endif %}
 
 <p class="muted">
-  本平台依帳號系統接入契約,業務資料庫<strong>只存 sub</strong>,個資一律不落地。
-  名字是<strong>登入當下的快取</strong>(契約 §4.2a L1,僅 <code>name</code> claim)——
-  IdP 沒有姓名、或那個人最後一次登入早於本功能上線,就會是空白。
+  本平台依帳號系統接入契約,<strong>身分只認 sub</strong>(識別碼);名字與單位只供辨識,不作權限判斷。
+  名字與<strong>單位代碼</strong>都是<strong>登入當下的快取</strong>(名字取 <code>name</code> claim,單位取 <code>groups</code> 裡的 <code>/org/</code> 路徑)——
+  IdP 沒有資料、或那個人最後一次登入早於該功能上線,就會是空白(單位會顯示「無單位資料」)。
   空白時請他到「帳號待開通」頁把自己的識別碼複製給你,並對照下面的申請時間。
 </p>
 
 {#
   T191:搜尋 / 排序 / 篩選。純 GET 表單(零 JS),條件留在網址上可加書籤。
-  🔴 只搜名字與識別碼,**不搜信箱**(契約 §4.2a L1b:信箱不得作查詢鍵,也不得出現在任何頁面)。
+  🔴 搜名字、識別碼與單位代碼(T195),**不搜信箱**(本專案對 L1b 的自我加嚴:信箱不得作查詢鍵,也不得出現在任何頁面)。
 #}
 <form method="get" action="{{ url('/admin/users') }}" class="user-filter" role="search">
   <label>
     <span>搜尋</span>
-    <input type="search" name="q" value="{{ user_q }}" maxlength="64" placeholder="名字或識別碼">
+    <input type="search" name="q" value="{{ user_q }}" maxlength="64" placeholder="名字、識別碼或單位">
   </label>
   <label>
     <span>排序</span>
     <select name="sort">
-      {% for value, label in [('login', '最後登入(新→舊)'), ('name', '名字(A→Z)'), ('created', '建立時間(新→舊)'), ('role', '角色(管理員優先)')] %}
+      {% for value, label in [('login', '最後登入(新→舊)'), ('name', '名字(A→Z)'), ('created', '建立時間(新→舊)'), ('role', '角色(管理員優先)'), ('unit', '單位(A→Z)')] %}
         <option value="{{ value }}"{% if sort == value %} selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
@@ -91,6 +91,7 @@
             <button class="btn" type="submit">開通</button>
           </form>
         </div>
+        {% include "_user_units.html" %}
       </li>
     {% endfor %}
   </ul>
@@ -157,6 +158,7 @@
             {% endif %}
           {% endif %}
         </div>
+        {% include "_user_units.html" %}
         {# T141:這個帳號的單檔上限。
            🔴 以 **MB** 收而不是 bytes:`524288000` 這種數字是給程式看的,
            要求人現場換算只會換算錯,而**換算錯不會有任何錯誤訊息**。

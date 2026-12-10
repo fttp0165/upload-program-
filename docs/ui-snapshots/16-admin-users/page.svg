@@ -46,7 +46,7 @@
     <g clip-path="url(#clip-2)"><rect x="13.6" y="807.3" width="195.8" height="1" fill="rgb(220, 228, 238)"/></g>
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.72px" font-weight="600" color="rgb(78, 98, 124)" x="28" y="820.8"><path d="M9.5 2.5H13a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H9.5" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/><path d="M6.5 5.5 3 8l3.5 2.5" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/><path d="M3 8h7" fill="none" stroke="rgb(78, 98, 124)" stroke-width="1.6px"/></svg>
     <text x="53.6" y="833.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.7" font-weight="600" fill="rgb(78, 98, 124)" xml:space="preserve">回到平台入口</text>
-    <text x="28" y="875.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">upload-program v0.4.12</text>
+    <text x="28" y="875.6" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">upload-program v0.4.13</text>
   </g>
   <g id="main-5" data-name="main.page 使用者管理">
     <text x="271.5" y="145.9" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="33.8" font-weight="800" fill="rgb(15, 36, 71)" xml:space="preserve">使用者管理</text>
@@ -103,13 +103,13 @@
       <rect x="381.5" y="504.1" width="54.1" height="21.8" rx="10.9" fill="rgb(253, 243, 227)"/>
       <rect x="382" y="504.6" width="53.1" height="20.8" rx="10.9" fill="none" stroke="rgb(242, 221, 184)" stroke-width="1"/>
       <text x="391.3" y="518.4" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="rgb(163, 92, 20)" xml:space="preserve">待開通</text>
-      <text x="445.3" y="518.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">申請於 2026-12-10 09:31</text>
+      <text x="445.3" y="518.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="rgb(88, 110, 137)" xml:space="preserve">申請於 2026-12-10 10:44</text>
       <rect x="294.9" y="538.3" width="108.5" height="25.7" rx="5.6" fill="rgb(255, 255, 255)"/>
       <rect x="295.4" y="538.8" width="107.5" height="24.7" rx="5.6" fill="none" stroke="rgb(220, 228, 238)" stroke-width="1"/>
       <text x="303.1" y="555" font-family="SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace" font-size="12.8" font-weight="400" fill="rgb(24, 48, 89)" xml:space="preserve">DEMO/pending</text>
       <g id="form-9" data-name="form">
-        <rect x="640" y="495.1" width="60.8" height="37.6" rx="9.6" fill="rgb(24, 48, 89)"/>
-        <text x="656" y="519.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">開通</text>
+        <rect x="640.9" y="495.1" width="60.8" height="37.6" rx="9.6" fill="rgb(24, 48, 89)"/>
+        <text x="656.9" y="519.1" font-family="&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, system-ui, -apple-system, sans-serif" font-size="14.4" font-weight="700" fill="rgb(255, 255, 255)" xml:space="preserve">開通</text>
       </g>
     </g>
     <g id="ul-10" data-name="ul.project-list">

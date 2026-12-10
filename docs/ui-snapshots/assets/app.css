@@ -1589,3 +1589,6 @@ button.btn { font-size: .9rem; }
 /* T195:使用者頁的單位代碼標籤(一個單位一個標籤;沒有時顯示灰字)。 */
 .user-units { display: flex; flex-wrap: wrap; gap: .35rem; margin: .35rem 0 0; }
 .unit-code { font-size: .8rem; padding: .1rem .45rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--ink); }
+
+/* T197:首頁專案列的開發者名稱(緊接在專案代號右邊)。 */
+.project-owner { font-size: .82rem; color: var(--fg-muted); padding: .05rem .5rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }

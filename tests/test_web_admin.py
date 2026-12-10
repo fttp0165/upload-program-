@@ -122,12 +122,17 @@ async def test_管理員看得到待開通清單(client, app, oidc, admin_user):
 async def test_管理後台說明為何只有sub(client, admin_user):
     """第一次用的管理員一定會問「怎麼沒有名字」。
 
-    與其讓人以為壞掉,不如講清楚:業務庫依契約只存 sub,這是紅線不是缺陷。
+    與其讓人以為壞掉,不如講清楚:名字是登入當下的快取,沒有就是空白。
+
+    T195 改斷言:原本比對「不落地 / 只存 / 個資」—— 那是契約 v4.0 之前「業務庫只存 sub」的說法,
+    紅線已同步 v4.0(CLAUDE.md v2.10),頁面改說「身分只認 sub」。**這條測試守的意圖不變**:
+    頁面要說明 sub 是身分、名字為何可能空白。
     """
     _, admin_token = admin_user
     body = (await client.get("/admin/users", headers={**BROWSER, **auth(admin_token)})).text
     assert "sub" in body
-    assert "不落地" in body or "只存" in body or "個資" in body
+    assert "身分只認 sub" in body
+    assert "空白" in body
 
 
 async def test_管理後台不顯示個資欄位(client, app, oidc, admin_user):

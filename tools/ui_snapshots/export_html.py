@@ -121,7 +121,8 @@ async def _seed(client, app, oidc) -> dict:
             obj.display_name_cache = name
             await session.commit()
         users[role] = user
-        tokens[role] = oidc.issue(sub)
+        # T195:假單位代碼,讓使用者頁快照看得到「單位」那一列(DEMO = 假資料,非真實組織)。
+        tokens[role] = oidc.issue(sub, groups=[f"/org/DEMO/{role}"])
 
     owner = auth(tokens["owner"])
 

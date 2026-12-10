@@ -1,0 +1,9 @@
+{# T195:單位代碼(token groups 的 /org/ 路徑,登入當下的快取)。只供辨識,不作授權依據。
+   多個單位各自一個標籤;沒有時明寫,不留白 —— 空白會被讀成「沒顯示」而不是「沒資料」。 #}
+<div class="user-units">
+  {% if user.org_units_cache %}
+    {% for unit in user.org_units_cache.split('\n') %}<code class="unit-code">{{ unit }}</code>{% endfor %}
+  {% else %}
+    <span class="muted small">(無單位資料)</span>
+  {% endif %}
+</div>

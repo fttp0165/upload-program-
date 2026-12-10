@@ -1545,6 +1545,8 @@ _USER_SORTS = {
     "created": (User.created_at.desc(),),
     # 管理員優先:字串排序 "admin" < "member",剛好讓管理員在前。
     "role": (User.platform_role.asc(), User.last_login_at.desc().nulls_last()),
+    # T195:依單位代碼(多個單位時以排序後的第一個為準,因為存的就是排序後串接的字串)。
+    "unit": (func.lower(User.org_units_cache).asc().nulls_last(), User.sub.asc()),
 }
 _USER_FILTERS = {
     "all": lambda u: True,
@@ -1581,13 +1583,15 @@ async def admin_users_page(
 
     stmt = select(User)
     if q:
-        # 🔴 只比對**名字快取**與 **sub**,**絕不比對信箱**(契約 §4.2a L1b:不得作查詢鍵)。
+        # 🔴 比對**名字快取**、**sub** 與 **單位代碼**(T195),**絕不比對信箱**
+        #    (本專案對 L1b 的自我加嚴:不得作查詢鍵 —— 契約 v4.0 放寬了,本專案沒有跟著放)。
         # 🔴 `%`、`_` 跳脫:使用者打的是字,不是萬用字元(查 `_` 不該比中所有人)。
         pattern = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
         stmt = stmt.where(
             or_(
                 User.display_name_cache.ilike(pattern, escape="\\"),
                 User.sub.ilike(pattern, escape="\\"),
+                User.org_units_cache.ilike(pattern, escape="\\"),
             )
         )
     rows = (

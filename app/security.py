@@ -148,27 +148,68 @@ def verified_email(claims: dict) -> str | None:
     return email if isinstance(email, str) and email.strip() else None
 
 
+# T195:單位快取的上限。正常人只屬一兩個單位;上限是防 IdP 設定出錯時把整棵樹塞進來,
+# 不是業務規則。超過的截掉,不報錯 —— 管理後台多看一行少看一行,不值得讓人登入失敗。
+_ORG_PREFIX = "/org/"
+_ORG_MAX_UNITS = 20
+_ORG_MAX_LEN = 200
+
+
+def org_units(claims: dict) -> str | None:
+    """從 token `groups` claim 取出**單位代碼**(T195,契約 v4.0 §4.2 組織歸屬)。
+
+    參數:claims(ID/access token 的 claims)。
+    回傳:去掉 `/org/` 前綴、去重、排序後以換行串接的字串(如 `"HQ/it\nHY/eng/pm"`);
+          沒有任何單位時回 None。副作用:無。
+
+    🔴 只收 `/org/` 開頭:`/svc/...` 是服務開通、`/mgr/...` 是主管範圍 —— 那是**權限**,
+       不是「這個人屬於哪個單位」。快取權限就會有人拿快取去做判斷,而快取是過期資料。
+    🔴 claim 形狀不可信:不是 list、元素不是字串 → 當作沒有,不拋錯
+       (portal 契約 §3.1:group 路徑日後可能增加,本服務必須能承受)。
+    """
+    groups = claims.get("groups")
+    if not isinstance(groups, list):
+        return None
+    units = {
+        g[len(_ORG_PREFIX) :].strip("/")[:_ORG_MAX_LEN]
+        for g in groups
+        if isinstance(g, str) and g.startswith(_ORG_PREFIX)
+    }
+    units.discard("")
+    if not units:
+        return None
+    return "\n".join(sorted(units)[:_ORG_MAX_UNITS])
+
+
 async def upsert_user(
     session: AsyncSession,
     sub: str,
     settings: Settings,
     display_name: str | None = None,
     notify_email: str | None = None,
+    org_units: str | None = None,
 ) -> User:
     """首登自動建 user:狀態 pending、零角色。之後由本服務管理員開通。
 
     副作用:首登建立資料列;既有 pending 帳號在 bootstrap 清單內時升級並寫稽核;
     T59(契約 §4.2a):每次登入以本人 token 的 `name` claim 覆寫顯示名稱快取
     (claim 不存在 → 寫 NULL,畫面 fallback 到 sub)。
+    T195:單位快取(`org_units`,見 `org_units()`)同一語意 —— 每次登入覆寫,含覆寫成 NULL。
     """
     user = (await session.execute(select(User).where(User.sub == sub))).scalar_one_or_none()
     if user is not None:
         # §4.2a:每次登入覆寫(含覆寫成 NULL——IdP 拿掉名字,快取不得留舊值)。
         # T99:`notify_email`(L1b)走**完全相同**的語意,包括覆寫成 NULL
         # ——信箱從已驗證變成未驗證時,舊值留著就等於拿「聲稱」當「事實」。
-        if user.display_name_cache != display_name or user.notify_email != notify_email:
+        # T195:單位同語意 —— 人被調離單位時,舊單位留著就是在畫面上說謊。
+        if (
+            user.display_name_cache != display_name
+            or user.notify_email != notify_email
+            or user.org_units_cache != org_units
+        ):
             user.display_name_cache = display_name
             user.notify_email = notify_email
+            user.org_units_cache = org_units
             await session.commit()
             await session.refresh(user)
         # 🐛 首次上線實測(2026-07-29):bootstrap 原本只在**建號時**生效,但 T45 的
@@ -199,6 +240,7 @@ async def upsert_user(
         sub=sub,
         display_name_cache=display_name,
         notify_email=notify_email,
+        org_units_cache=org_units,
         status=UserStatus.active if is_bootstrap else UserStatus.pending,
         platform_role=PlatformRole.admin if is_bootstrap else PlatformRole.member,
         activated_at=datetime.now(UTC) if is_bootstrap else None,
@@ -237,6 +279,7 @@ async def get_identity(
         settings,
         display_name=claims.get("name"),
         notify_email=verified_email(claims),
+        org_units=org_units(claims),  # T195
     )
     if user.status is UserStatus.disabled:
         raise problems.forbidden("此帳號已被停用,請聯絡平台管理員。")

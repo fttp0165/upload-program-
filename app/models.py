@@ -142,6 +142,11 @@ class User(Base):
     #    ——唯一鍵永遠是 `sub`(一個人可以換信箱,換信箱不該讓他變成另一個人)。
     # 320 = RFC 5321 的地址上限(64 local + @ + 255 domain)。
     notify_email: Mapped[str | None] = mapped_column(String(320), default=None)
+    # T195(契約 v4.0 §4.2 組織歸屬):單位代碼快取,`groups` claim 裡 `/org/` 路徑去前綴,
+    # 多個以換行分隔(如 "HQ/it\nHY/eng/pm")。每次登入覆寫(含 NULL)。
+    # 🔴 **只供管理後台顯示與搜尋,不得作授權依據**(tests/test_org_units.py AST 守門)、不進 log。
+    # 🔴 欄位名刻意不叫 groups:`/svc/`、`/mgr/` 是權限,不在這裡(test_groups_claim.py)。
+    org_units_cache: Mapped[str | None] = mapped_column(Text, default=None)
     # T141:這個帳號的單檔上限(bytes)。
     # 🔴 **nullable 而不是「建帳號時填入全站值」**:後者會讓全站上限被調整時,
     # 既有帳號全部卡在舊值,而且看不出哪些是「刻意設定」哪些是「當時的預設快照」。

@@ -125,7 +125,7 @@
     </a>
 
     
-    <p class="muted side-version">upload-program v0.4.11</p>
+    <p class="muted side-version">upload-program v0.4.12</p>
   </aside>
 
 
@@ -153,9 +153,9 @@
 
 
 <p class="muted">
-  本平台依帳號系統接入契約,業務資料庫<strong>只存 sub</strong>,個資一律不落地。
-  名字是<strong>登入當下的快取</strong>(契約 §4.2a L1,僅 <code>name</code> claim)——
-  IdP 沒有姓名、或那個人最後一次登入早於本功能上線,就會是空白。
+  本平台依帳號系統接入契約,<strong>身分只認 sub</strong>(識別碼);名字與單位只供辨識,不作權限判斷。
+  名字與<strong>單位代碼</strong>都是<strong>登入當下的快取</strong>(名字取 <code>name</code> claim,單位取 <code>groups</code> 裡的 <code>/org/</code> 路徑)——
+  IdP 沒有資料、或那個人最後一次登入早於該功能上線,就會是空白(單位會顯示「無單位資料」)。
   空白時請他到「帳號待開通」頁把自己的識別碼複製給你,並對照下面的申請時間。
 </p>
 
@@ -163,7 +163,7 @@
 <form method="get" action="../16-admin-users/index.html" class="user-filter" role="search">
   <label>
     <span>搜尋</span>
-    <input type="search" name="q" value="" maxlength="64" placeholder="名字或識別碼">
+    <input type="search" name="q" value="" maxlength="64" placeholder="名字、識別碼或單位">
   </label>
   <label>
     <span>排序</span>
@@ -176,6 +176,8 @@
         <option value="created">建立時間(新→舊)</option>
       
         <option value="role">角色(管理員優先)</option>
+      
+        <option value="unit">單位(A→Z)</option>
       
     </select>
   </label>
@@ -211,12 +213,18 @@
           <span class="badge badge-warn">待開通</span>
           
           
-          <span class="muted" title="2026-12-09T10:56:24">
-            申請於 2026-12-09 18:56</span>
-          <form method="post" action="#" data-href="/upload/admin/users/a3256aae-eb43-4ff9-95b1-84ca98b4dacf/activate">
+          <span class="muted" title="2026-12-10T01:31:32">
+            申請於 2026-12-10 09:31</span>
+          <form method="post" action="#" data-href="/upload/admin/users/d55573ee-c74c-4d82-86b1-c2fef1f06064/activate">
             <button class="btn" type="submit">開通</button>
           </form>
         </div>
+        
+<div class="user-units">
+  
+    <code class="unit-code">DEMO/pending</code>
+  
+</div>
       </li>
     
   </ul>
@@ -241,14 +249,14 @@
           
           
             
-              <form method="post" action="#" data-href="/upload/admin/users/5fe93a74-1370-433b-8a2f-1644d5db9d50/disable">
+              <form method="post" action="#" data-href="/upload/admin/users/c308f169-a99a-4eef-b681-ed094b12f4ae/disable">
                 <button class="btn" type="submit">停用</button>
               </form>
             
 
             
             
-              <form method="post" action="#" data-href="/upload/admin/users/5fe93a74-1370-433b-8a2f-1644d5db9d50/role">
+              <form method="post" action="#" data-href="/upload/admin/users/c308f169-a99a-4eef-b681-ed094b12f4ae/role">
                 <input type="hidden" name="role" value="admin">
                 <button class="btn" type="submit">設為管理員</button>
               </form>
@@ -256,10 +264,16 @@
           
         </div>
         
+<div class="user-units">
+  
+    <span class="muted small">(無單位資料)</span>
+  
+</div>
+        
         <form class="limit-form" method="post"
-              action="#" data-href="/upload/admin/users/5fe93a74-1370-433b-8a2f-1644d5db9d50/upload-limit">
-          <label for="limit-5fe93a74-1370-433b-8a2f-1644d5db9d50">單檔上限</label>
-          <input id="limit-5fe93a74-1370-433b-8a2f-1644d5db9d50" name="limit_mb" type="number" min="1"
+              action="#" data-href="/upload/admin/users/c308f169-a99a-4eef-b681-ed094b12f4ae/upload-limit">
+          <label for="limit-c308f169-a99a-4eef-b681-ed094b12f4ae">單檔上限</label>
+          <input id="limit-c308f169-a99a-4eef-b681-ed094b12f4ae" name="limit_mb" type="number" min="1"
                  step="1" inputmode="numeric" placeholder="沿用全站"
                  value="">
           <span class="muted">MB</span>
@@ -290,10 +304,16 @@
           
         </div>
         
+<div class="user-units">
+  
+    <code class="unit-code">DEMO/admin</code>
+  
+</div>
+        
         <form class="limit-form" method="post"
-              action="#" data-href="/upload/admin/users/09a4cf08-c313-48b9-bc68-3703db91ce39/upload-limit">
-          <label for="limit-09a4cf08-c313-48b9-bc68-3703db91ce39">單檔上限</label>
-          <input id="limit-09a4cf08-c313-48b9-bc68-3703db91ce39" name="limit_mb" type="number" min="1"
+              action="#" data-href="/upload/admin/users/69957063-e426-4390-bc91-c7241862529e/upload-limit">
+          <label for="limit-69957063-e426-4390-bc91-c7241862529e">單檔上限</label>
+          <input id="limit-69957063-e426-4390-bc91-c7241862529e" name="limit_mb" type="number" min="1"
                  step="1" inputmode="numeric" placeholder="沿用全站"
                  value="">
           <span class="muted">MB</span>
@@ -320,14 +340,14 @@
           
           
             
-              <form method="post" action="#" data-href="/upload/admin/users/ab7513db-b485-4f95-ac64-61091d9b0fb6/disable">
+              <form method="post" action="#" data-href="/upload/admin/users/f06ccbea-e372-4352-8e43-7d96927e1eb7/disable">
                 <button class="btn" type="submit">停用</button>
               </form>
             
 
             
             
-              <form method="post" action="#" data-href="/upload/admin/users/ab7513db-b485-4f95-ac64-61091d9b0fb6/role">
+              <form method="post" action="#" data-href="/upload/admin/users/f06ccbea-e372-4352-8e43-7d96927e1eb7/role">
                 <input type="hidden" name="role" value="admin">
                 <button class="btn" type="submit">設為管理員</button>
               </form>
@@ -335,10 +355,16 @@
           
         </div>
         
+<div class="user-units">
+  
+    <code class="unit-code">DEMO/viewer</code>
+  
+</div>
+        
         <form class="limit-form" method="post"
-              action="#" data-href="/upload/admin/users/ab7513db-b485-4f95-ac64-61091d9b0fb6/upload-limit">
-          <label for="limit-ab7513db-b485-4f95-ac64-61091d9b0fb6">單檔上限</label>
-          <input id="limit-ab7513db-b485-4f95-ac64-61091d9b0fb6" name="limit_mb" type="number" min="1"
+              action="#" data-href="/upload/admin/users/f06ccbea-e372-4352-8e43-7d96927e1eb7/upload-limit">
+          <label for="limit-f06ccbea-e372-4352-8e43-7d96927e1eb7">單檔上限</label>
+          <input id="limit-f06ccbea-e372-4352-8e43-7d96927e1eb7" name="limit_mb" type="number" min="1"
                  step="1" inputmode="numeric" placeholder="沿用全站"
                  value="">
           <span class="muted">MB</span>
@@ -366,14 +392,14 @@
           
           
             
-              <form method="post" action="#" data-href="/upload/admin/users/ae7d3165-0b68-4e54-b3b4-ce40d43828b1/disable">
+              <form method="post" action="#" data-href="/upload/admin/users/fa9debd6-f653-491d-92c9-e02d644eb473/disable">
                 <button class="btn" type="submit">停用</button>
               </form>
             
 
             
             
-              <form method="post" action="#" data-href="/upload/admin/users/ae7d3165-0b68-4e54-b3b4-ce40d43828b1/role">
+              <form method="post" action="#" data-href="/upload/admin/users/fa9debd6-f653-491d-92c9-e02d644eb473/role">
                 <input type="hidden" name="role" value="admin">
                 <button class="btn" type="submit">設為管理員</button>
               </form>
@@ -381,10 +407,16 @@
           
         </div>
         
+<div class="user-units">
+  
+    <span class="muted small">(無單位資料)</span>
+  
+</div>
+        
         <form class="limit-form" method="post"
-              action="#" data-href="/upload/admin/users/ae7d3165-0b68-4e54-b3b4-ce40d43828b1/upload-limit">
-          <label for="limit-ae7d3165-0b68-4e54-b3b4-ce40d43828b1">單檔上限</label>
-          <input id="limit-ae7d3165-0b68-4e54-b3b4-ce40d43828b1" name="limit_mb" type="number" min="1"
+              action="#" data-href="/upload/admin/users/fa9debd6-f653-491d-92c9-e02d644eb473/upload-limit">
+          <label for="limit-fa9debd6-f653-491d-92c9-e02d644eb473">單檔上限</label>
+          <input id="limit-fa9debd6-f653-491d-92c9-e02d644eb473" name="limit_mb" type="number" min="1"
                  step="1" inputmode="numeric" placeholder="沿用全站"
                  value="">
           <span class="muted">MB</span>
@@ -411,14 +443,14 @@
           
           
             
-              <form method="post" action="#" data-href="/upload/admin/users/2cc62002-b41a-45c8-828b-514eb4fa6619/disable">
+              <form method="post" action="#" data-href="/upload/admin/users/920ec187-f952-4c91-9df5-b5858c4aecf2/disable">
                 <button class="btn" type="submit">停用</button>
               </form>
             
 
             
             
-              <form method="post" action="#" data-href="/upload/admin/users/2cc62002-b41a-45c8-828b-514eb4fa6619/role">
+              <form method="post" action="#" data-href="/upload/admin/users/920ec187-f952-4c91-9df5-b5858c4aecf2/role">
                 <input type="hidden" name="role" value="admin">
                 <button class="btn" type="submit">設為管理員</button>
               </form>
@@ -426,10 +458,16 @@
           
         </div>
         
+<div class="user-units">
+  
+    <code class="unit-code">DEMO/owner</code>
+  
+</div>
+        
         <form class="limit-form" method="post"
-              action="#" data-href="/upload/admin/users/2cc62002-b41a-45c8-828b-514eb4fa6619/upload-limit">
-          <label for="limit-2cc62002-b41a-45c8-828b-514eb4fa6619">單檔上限</label>
-          <input id="limit-2cc62002-b41a-45c8-828b-514eb4fa6619" name="limit_mb" type="number" min="1"
+              action="#" data-href="/upload/admin/users/920ec187-f952-4c91-9df5-b5858c4aecf2/upload-limit">
+          <label for="limit-920ec187-f952-4c91-9df5-b5858c4aecf2">單檔上限</label>
+          <input id="limit-920ec187-f952-4c91-9df5-b5858c4aecf2" name="limit_mb" type="number" min="1"
                  step="1" inputmode="numeric" placeholder="沿用全站"
                  value="">
           <span class="muted">MB</span>

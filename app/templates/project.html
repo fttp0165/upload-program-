@@ -142,7 +142,15 @@
               <div class="project-file-main">
                 <span class="project-file-icon" aria-hidden="true">{{ {'source': '</>', 'binary': '▸', 'doc': '▤'}[artifact.kind.value] }}</span>
                 <div class="project-file-text">
+                  <div class="project-file-title">
                   <h4>{{ artifact.filename }}</h4>
+                  {# T202(Benny 2026-12-14):需申請的程式碼,檔名旁紅色粗體提示。
+                     🔴 給所有看得到的人(含擁有者 —— 讓作者看到別人看到的是什麼);
+                     只是提示,真正的把關仍在伺服器端(`source_access.may_download`)。 #}
+                  {% if locked_kind(artifact.kind) and project.source_requires_approval %}
+                    <span class="source-locked-notice">此檔案未開放下載,需提交申請</span>
+                  {% endif %}
+                  </div>
                   <p class="project-file-meta">
                     <span>{{ artifact.kind | kind_label }} · <span title="{{ artifact.size_bytes }} bytes">{{ artifact.size_bytes | human_bytes }}</span> · {{ artifact.download_count }} 次下載</span>
                     {# 🔴 掃毒狀態放在第一眼看得到的地方,不收進「檔案資訊」——

@@ -1603,3 +1603,7 @@ button.btn { font-size: .9rem; }
 .project-setting-body .inline-form .unit-picker label.unit-option,
 .stack-form .unit-picker label.unit-option { display: inline-flex; flex: 0 0 auto; gap: .3rem; font-weight: 400; }
 .unit-picker .unit-option input[type="checkbox"] { width: auto; margin: 0; }
+
+/* T202:需申請的程式碼檔案,檔名旁的紅色粗體提示。 */
+.project-file-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
+.source-locked-notice { color: var(--red); font-weight: 700; font-size: .9rem; }

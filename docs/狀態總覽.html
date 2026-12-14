@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-14 17:17
-<strong>版本:</strong> v2.35</p>
+<strong>最後更新:</strong> 2026-12-14 18:44
+<strong>版本:</strong> v2.36</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -697,8 +697,8 @@ cats-portal 已重跑 <code>client-upload-program.sh</code>(name_zh)→ 待開�
 <td>runbook 文件齊備,<strong>還原本身尚未實際演練過</strong> —— 🔴 沒還原過的備份等於沒有備份</td>
 </tr>
 <tr>
-<td><strong>SMTP relay 從沒驗過</strong></td>
-<td><code>MAIL_ENABLED</code> 仍 <code>false</code>,而<strong>後台沒有任何地方看得出來「寄信其實沒開」</strong>(與 T135 修掉的那個病同一形狀,建議比照處理)</td>
+<td>~~SMTP relay 從沒驗過~~</td>
+<td>✅ <strong>2026-12-09 已解除</strong>:T187 對齊公司 relay、VM <code>.env</code> 開 <code>MAIL_ENABLED=true</code>、實寄驗證收到;管理總覽有「寄信通知」狀態列</td>
 </tr>
 <tr>
 <td>~~VM 的 GHCR 憑證過期~~</td>
@@ -814,6 +814,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.36</td>
+<td>2026-12-14 18:44</td>
+<td>Claude</td>
+<td>§5.1「SMTP relay 從沒驗過」改為已解除(12-09 已開啟並實寄驗證,此列過期)</td>
+</tr>
 <tr>
 <td>v2.35</td>
 <td>2026-12-14 17:17</td>

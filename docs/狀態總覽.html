@@ -43,8 +43,8 @@ summary { cursor:pointer; color:#12228f; }
 <h1>upload-program 狀態總覽</h1>
 <p><strong>專案:</strong> upload-program
 <strong>建立日期:</strong> 2026-08-26 08:20
-<strong>最後更新:</strong> 2026-12-14 10:14
-<strong>版本:</strong> v2.31</p>
+<strong>最後更新:</strong> 2026-12-14 13:19
+<strong>版本:</strong> v2.32</p>
 <blockquote>
 <p>這一頁回答四個問題:<strong>線上是哪一版、下一版準備到哪、卡在什麼、誰的球。</strong></p>
 <p>為什麼需要它:狀態散在任務表(200+ 列)、36 篇開發日誌、跨專案文件索引
@@ -67,7 +67,7 @@ summary { cursor:pointer; color:#12228f; }
 <p><strong>線上是 <code>v0.4.14</code>(2026-12-10 11:12 換版,容器實測 <code>running 0.4.14</code>;T197 首頁顯示開發者名稱)。前一版 <code>v0.4.13</code>(10:36 換版,容器實測 <code>running 0.4.13</code>;migration <code>0014 → 0015_org_units_cache</code> 已跑;換版前備份 <code>/srv/backups/upload-program/20261210-103603</code>)。
 由 v0.4.11 直接跳版,v0.4.12(T193)未單獨換上、隨本版上線。🟢 寄信設定沿用;T186 第三度驗收(tag CI 後 <code>pull</code> 不必重新登入)。
 ⏳ 瀏覽器實際操作驗證(T169 不得誤擋、未發布分頁、使用者頁單位)待回報。
-<code>v0.4.15</code>(T199、T200)tag 已推(2026-12-14,<code>12231a4</code>),VM 換版待回報;cats-portal 已於 2026-12-14 在 VM 重跑 <code>client-upload-program.sh</code>(name_zh mapper 就緒)。<code>v0.4.16</code>(T202 程式碼需申請紅字提示)準備發布。</strong></p>
+<code>v0.4.15</code>(T199、T200)tag 已推(2026-12-14,<code>12231a4</code>),VM 換版待回報;cats-portal 已於 2026-12-14 在 VM 重跑 <code>client-upload-program.sh</code>(name_zh mapper 就緒)。<code>v0.4.17</code>(T202 程式碼需申請紅字提示、T204 稽核員看登入紀錄;🔴 有 migration 0017)準備發布 —— ⚠ <strong>v0.4.16 未打 tag、直接併入 v0.4.17</strong>(Benny 2026-12-14 選一起發)。</strong></p>
 <hr />
 <h2>2. 線上狀態</h2>
 <table>
@@ -92,7 +92,7 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 <tr>
 <td>準備發的下一版</td>
-<td><strong>v0.4.16</strong>(T202,發版前置 T203;本版無 migration,🔴 但 VM 若仍是 v0.4.14,跳版要跨過 v0.4.15 的 <code>0016_project_org_scopes</code> → <strong>備份 + <code>alembic upgrade head</code></strong>;無新 <code>.env</code> 變數)</td>
+<td><strong>v0.4.17</strong>(T202、T204,發版前置 T205;🔴 <strong>有 migration <code>0017_user_is_auditor</code></strong>;VM 若仍是 v0.4.14 還會一起跑 <code>0016</code>;換版要<strong>備份 + <code>alembic upgrade head</code></strong>;無新 <code>.env</code> 變數)。v0.4.16 未打 tag(不存在的版本,不是燒掉的版本)</td>
 </tr>
 <tr>
 <td>服務狀態</td>
@@ -144,7 +144,7 @@ summary { cursor:pointer; color:#12228f; }
 (<code>tools/smoke.sh --vm --expect vX.Y.Z</code> 可一鍵驗證)。</p>
 </blockquote>
 <hr />
-<h2>3. v0.4.16:這一版有什麼(<strong>待發</strong>)</h2>
+<h2>3. v0.4.17:這一版有什麼(<strong>待發</strong>;含原訂 v0.4.16 的 T202)</h2>
 <table>
 <thead>
 <tr>
@@ -154,6 +154,11 @@ summary { cursor:pointer; color:#12228f; }
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong>T204</strong></td>
+<td><strong>「稽核員」角色</strong>:平台管理員在使用者頁指派;稽核員側欄有「登入紀錄」(登入成功 / 停用被拒,可依名字、單位、結果、日期篩選),唯讀、不匯出</td>
+<td>🟡 加欄位(migration <code>0017_user_is_auditor</code>)</td>
+</tr>
 <tr>
 <td><strong>T202</strong></td>
 <td>需申請的程式碼檔名旁加紅色粗體「此檔案未開放下載,需提交申請」</td>
@@ -793,6 +798,12 @@ T132 已把專案 / 版本 / 留言三處的 <code>sub</code> 前 8 碼換成真
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v2.32</td>
+<td>2026-12-14 13:19</td>
+<td>Claude(T205 發版 v0.4.17)</td>
+<td>下一版 <strong>v0.4.17</strong>(T202 + T204,migration 0017);v0.4.16 未打 tag、併入</td>
+</tr>
 <tr>
 <td>v2.31</td>
 <td>2026-12-14 10:14</td>

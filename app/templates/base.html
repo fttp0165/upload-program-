@@ -177,6 +177,16 @@
       </a>
     {% endif %}
 
+    {# T204:稽核員(與管理員)的登入紀錄入口。🔴 只讀 is_auditor 決定「要不要出現入口」,
+       權限判斷在路由(_require_web_auditor);模板判錯只是多一個 403 連結。 #}
+    {% if identity.user.is_active and (identity.user.is_admin or identity.user.is_auditor) %}
+      {% if not identity.user.is_admin %}<div class="side-sect">稽核</div>{% endif %}
+      <a class="side-link{% if current_path.startswith('/audit/logins') %} active{% endif %}" href="{{ url('/audit/logins') }}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>
+        登入紀錄
+      </a>
+    {% endif %}
+
     {# T67 → T89:回到平台入口移到側欄**最下面**(Benny 2026-08-24 回報)。
        T67 原本放最上方,理由是「離場動作與站內走動是不同層級」——層級判斷沒錯,
        方向錯了:同一份理由更支持放最後,第一眼該看到的是「在這個 App 裡能做什麼」,

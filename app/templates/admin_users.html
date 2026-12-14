@@ -115,6 +115,7 @@
           {% endif %}
           <span class="badge">{{ user.status.value }}</span>
           {% if user.platform_role.value == 'admin' %}<span class="badge">管理員</span>{% endif %}
+          {% if user.is_auditor %}<span class="badge">稽核員</span>{% endif %}
           {# T108:最後登入。欄位早就在存,但兩個月來一個畫面都沒顯示過。
              🔴 沒有值時明寫「從未登入」而不是留白——空白與「沒顯示」在畫面上
              長得一樣,而「這個帳號從來沒人用過」是開通後最該被看見的事實。 #}
@@ -145,6 +146,18 @@
                缺的只是這個按鈕——而會打 API 的人不需要這個後台。
                🔴 未開通者不給「設為管理員」:待開通是 deny-by-default,
                跳過開通直接給管理權等於用後門繞過自己的門禁(伺服器端同樣擋)。 #}
+            {# T204:稽核員(唯讀看登入紀錄)。只給已開通的帳號(伺服器端同樣擋)。 #}
+            {% if user.is_auditor %}
+              <form method="post" action="{{ url('/admin/users/' ~ user.id ~ '/auditor') }}">
+                <input type="hidden" name="auditor" value="0">
+                <button class="btn" type="submit">取消稽核員</button>
+              </form>
+            {% elif user.status.value == 'active' %}
+              <form method="post" action="{{ url('/admin/users/' ~ user.id ~ '/auditor') }}">
+                <input type="hidden" name="auditor" value="1">
+                <button class="btn" type="submit">設為稽核員</button>
+              </form>
+            {% endif %}
             {% if user.platform_role.value == 'admin' %}
               <form method="post" action="{{ url('/admin/users/' ~ user.id ~ '/role') }}">
                 <input type="hidden" name="role" value="member">

@@ -9,7 +9,7 @@
 """
 
 import logging
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlencode, urlparse
@@ -24,6 +24,7 @@ from sqlalchemy.orm import selectinload
 
 from .. import notify, problems, source_access
 from ..audit import AuditAction, record
+from ..clock import TAIPEI
 from ..dashboard import (
     QUOTA_WARN_RATIO,
     STALE_DRAFT_DAYS,
@@ -1779,6 +1780,52 @@ async def admin_set_role(
     return _redirect(request, "/admin/users")
 
 
+@router.post("/admin/users/{user_id}/auditor", summary="指派/取消稽核員")
+async def admin_set_auditor(
+    user_id: str,
+    request: Request,
+    session: DbSession,
+    identity: OptionalUser,
+    auditor: Annotated[str, Form()] = "",
+) -> Response:
+    """把一位使用者設為「稽核員」或取消(T204,Q-20261214-0939)。
+
+    參數:user_id 目標、auditor `1` 設定 / `0` 取消。回傳:303 回使用者清單。
+    副作用:改 `users.is_auditor` + 一筆稽核 `user.set_auditor`。
+
+    稽核員只能看「登入紀錄」頁,沒有任何寫入權(tests/test_auditor.py AST 守門)。
+    🔴 只能指派**已開通**的帳號:待開通是 deny-by-default,跳過開通直接給查看權等於繞過門禁
+       (與 T122「待開通不能設為管理員」同一個理由)。
+    """
+    handled = await _require_web_admin(request, identity, "/admin/users")
+    if handled is not None:
+        return handled
+    if auditor not in ("0", "1"):
+        raise problems.unprocessable("bad-auditor", "參數不正確", "auditor 只能是 0 或 1。")
+    wanted = auditor == "1"
+
+    user = (
+        await session.execute(select(User).where(User.id == parse_uuid(user_id, "使用者")))
+    ).scalar_one_or_none()
+    if user is None:
+        raise problems.not_found("找不到該使用者")
+    if wanted and user.status is not UserStatus.active:
+        raise problems.conflict("要先開通這個帳號,才能設為稽核員。")
+
+    if user.is_auditor != wanted:
+        user.is_auditor = wanted
+        record(
+            session,
+            action=AuditAction.user_set_auditor,
+            actor_id=identity.user.id,
+            target_type="user",
+            target_id=user.id,
+            target_label="auditor" if wanted else "none",
+        )
+        await session.commit()
+    return _redirect(request, "/admin/users")
+
+
 @router.post("/admin/users/{user_id}/upload-limit", summary="設定帳號的單檔上限")
 async def admin_set_upload_limit(
     user_id: str,
@@ -2211,3 +2258,131 @@ def _audit_url(settings, action: str | None, offset: int) -> str:
     query = urlencode(params)
     url = web_url(settings, "/admin/audit")
     return f"{url}?{query}" if query else url
+
+
+# --- T204 稽核員:登入紀錄 ---------------------------------------------------
+
+_LOGIN_ACTIONS = {
+    "login": AuditAction.user_login.value,
+    "denied": AuditAction.user_login_denied.value,
+}
+_LOGIN_PAGE_SIZE = 50
+
+
+async def _require_web_auditor(request: Request, identity, next_path: str):
+    """網頁的「稽核員或平台管理員」關卡(T204)。
+
+    回傳 Response 表示已處理(未登入 → 送去登入);None 表示可以繼續;不夠格 → 403。
+    🔴 待開通一律 403(`require_active` 的語意),即使旗標被設上也一樣 —— 停用的人不該還看得到紀錄。
+    """
+    if identity is None:
+        return _login_redirect(request, next_path)
+    user = identity.user
+    if not user.is_active:
+        raise problems.pending_activation()
+    if not (user.is_admin or user.is_auditor):
+        raise problems.forbidden("需要稽核員或平台管理員權限。")
+    return None
+
+
+def _taipei_day(value: str | None, end: bool = False):
+    """`YYYY-MM-DD`(台北日界)→ UTC datetime;格式不對回 None(打錯字當作沒篩,不報錯)。"""
+    if not value:
+        return None
+    try:
+        day = datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        return None
+    start = day.replace(tzinfo=TAIPEI)
+    return (start + timedelta(days=1) if end else start).astimezone(UTC)
+
+
+@router.get("/audit/logins", summary="稽核:使用者登入紀錄")
+async def audit_logins_page(
+    request: Request, session: DbSession, identity: OptionalUser
+) -> Response:
+    """使用者登入紀錄(T204;Benny「稽核處可以查看使用者登入紀錄」)。
+
+    給**稽核員**(與平台管理員)看:登入成功、停用帳號被拒兩種事件。
+    頁面**唯讀**,沒有匯出(Q-20261214-0939 第 3 題:先不匯出)。
+    名字、單位只出現在本服務的 HTML 頁面(CLAUDE.md L1 照舊),不進 API。
+    副作用:唯讀(固定兩次查詢 + 一次名字查詢,與筆數無關)。
+    """
+    handled = await _require_web_auditor(request, identity, "/audit/logins")
+    if handled is not None:
+        return handled
+
+    q = (request.query_params.get("q") or "").strip()[:64]
+    result = request.query_params.get("result", "all")
+    if result not in ("all", "login", "denied"):
+        result = "all"
+    date_from = request.query_params.get("from") or ""
+    date_to = request.query_params.get("to") or ""
+    raw_offset = request.query_params.get("offset") or "0"
+    offset = int(raw_offset) if raw_offset.isdigit() else 0  # 打錯字回第一頁,不報錯
+
+    actions = list(_LOGIN_ACTIONS.values()) if result == "all" else [_LOGIN_ACTIONS[result]]
+    conditions = [AuditEvent.action.in_(actions)]
+    if (start := _taipei_day(date_from)) is not None:
+        conditions.append(AuditEvent.occurred_at >= start)
+    if (end := _taipei_day(date_to, end=True)) is not None:
+        conditions.append(AuditEvent.occurred_at < end)
+    if q:
+        # 🔴 比對名字 / 識別碼 / 單位;**不比對信箱**(L1b 自我加嚴)。`%` `_` 跳脫。
+        pattern = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        conditions.append(
+            AuditEvent.actor_id.in_(
+                select(User.id).where(
+                    or_(
+                        User.display_name_cache.ilike(pattern, escape="\\"),
+                        User.sub.ilike(pattern, escape="\\"),
+                        User.org_units_cache.ilike(pattern, escape="\\"),
+                    )
+                )
+            )
+        )
+
+    total = (
+        await session.execute(select(func.count()).select_from(AuditEvent).where(*conditions))
+    ).scalar_one()
+    events = (
+        await session.execute(
+            select(AuditEvent)
+            .where(*conditions)
+            .order_by(AuditEvent.occurred_at.desc(), AuditEvent.id.desc())
+            .limit(_LOGIN_PAGE_SIZE)
+            .offset(offset)
+        )
+    ).scalars().all()
+    ids = {e.actor_id for e in events if e.actor_id}
+    people = {}
+    if ids:
+        people = {
+            u.id: u
+            for u in (await session.execute(select(User).where(User.id.in_(ids)))).scalars().all()
+        }
+
+    def page_url(new_offset: int) -> str:
+        params = {"q": q, "result": result, "from": date_from, "to": date_to, "offset": new_offset}
+        return web_url(
+            request.app.state.settings,
+            "/audit/logins?" + urlencode({k: v for k, v in params.items() if v not in ("", 0, "all")}),
+        )
+
+    return HTMLResponse(
+        render(
+            request,
+            "audit_logins.html",
+            identity=identity,
+            events=events,
+            people=people,
+            total=total,
+            q=q,
+            result=result,
+            date_from=date_from,
+            date_to=date_to,
+            next_url=page_url(offset + _LOGIN_PAGE_SIZE) if offset + _LOGIN_PAGE_SIZE < total else None,
+            prev_url=page_url(max(0, offset - _LOGIN_PAGE_SIZE)) if offset > 0 else None,
+            login_action=AuditAction.user_login.value,
+        )
+    )

@@ -84,6 +84,8 @@ PAGES: list[Page] = [
     Page("21-project-outsider", "/projects/{slug}", "outsider", "專案頁(非成員視角)"),
     # T181:同一頁,但「專案管理」三格全部展開(畫面上要點開才看得到)
     Page("22-project-manage", "/projects/{slug}", "owner", "專案頁(專案管理展開)", open_settings=True),
+    # T204:稽核員(與管理員)看的登入紀錄
+    Page("23-audit-logins", "/audit/logins", "admin", "稽核:使用者登入紀錄"),
 ]
 
 # 假身分:sub → 顯示名稱。🔴 全部是虛構的人名。

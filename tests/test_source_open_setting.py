@@ -146,3 +146,34 @@ async def test_專案頁依設定顯示(client, app, oidc, storage):
     owner_body = (await client.get(f"/projects/{slug}", headers={**BROWSER, **auth(owner_token)})).text
     assert 'action="/upload/projects/' + slug + '/source-access"' in owner_body
     assert 'value="0" selected' in owner_body
+
+
+# --- T202:需申請時,程式碼那一列顯示紅色粗體提示 -----------------------------
+
+_NOTICE = "此檔案未開放下載,需提交申請"
+
+
+def _row(body: str, filename: str) -> str:
+    """專案頁「版本檔案」裡某個檔名所在的那一列(到下一個 </li> 為止)。"""
+    start = body.index(f"<h4>{filename}</h4>")
+    return body[start : body.index("</li>", start)]
+
+
+async def test_需申請時程式碼列顯示紅字提示_擁有者與非成員都看得到(client, app, oidc, storage):
+    _, owner_token, slug, _, ids = await _setup(client, app, oidc, slug="notice-tool")
+    await make_user(app, "sub-notice-out")
+    outsider = oidc.issue("sub-notice-out")
+    for token in (owner_token, outsider):
+        body = (await client.get(f"/projects/{slug}", headers={**BROWSER, **auth(token)})).text
+        src = next(n for n in ids if n.endswith(".zip"))
+        assert _NOTICE in _row(body, src)
+        assert 'class="source-locked-notice"' in _row(body, src)
+        for other in (n for n in ids if not n.endswith(".zip")):
+            assert _NOTICE not in _row(body, other)
+
+
+async def test_不需申請時沒有紅字提示(client, app, oidc, storage):
+    _, owner_token, slug, _, _ = await _setup(client, app, oidc, slug="notice-open")
+    await _set(client, owner_token, slug, "0")
+    body = (await client.get(f"/projects/{slug}", headers={**BROWSER, **auth(owner_token)})).text
+    assert _NOTICE not in body

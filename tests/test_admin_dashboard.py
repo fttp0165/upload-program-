@@ -124,7 +124,8 @@ async def test_KPI數字等於實際資料(client, app, oidc, active_user):
     assert metric("releases-published") == "1"
     assert metric("releases-draft") == "1"
     assert metric("artifacts-total") == "3"
-    assert metric("artifacts-not-scanned") == "3"  # 掃毒未接,一律 not_scanned
+    # T206:管理總覽不再顯示「未掃描」(掃毒從未接上,這個數字永遠等於檔案總數)
+    assert 'data-metric="artifacts-not-scanned"' not in body
     assert metric("users-pending") == "1"
     assert metric("downloads-total") == "0"
 

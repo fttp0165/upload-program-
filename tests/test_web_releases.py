@@ -197,8 +197,8 @@ async def test_最新版預設展開其餘收合(client, active_user):
     assert body.count("<details") == 2
 
 
-async def test_掃毒狀態在歷史頁也誠實顯示(client, active_user):
-    """🔴 同 T42:任何有下載按鈕的地方都要看得到 not_scanned。"""
+async def test_歷史頁不顯示掃毒狀態(client, active_user):
+    """T206:畫面不再顯示掃毒狀態(🔴 需求變更改測試,原本要求看得到 not_scanned)。"""
     _, token = active_user
     await _project(client, token)
     rid = await _create(client, token, "cli-tool", "v1.0.0")
@@ -206,7 +206,7 @@ async def test_掃毒狀態在歷史頁也誠實顯示(client, active_user):
     await _publish(client, token, rid)
 
     body = (await client.get("/projects/cli-tool/releases", headers={**BROWSER, **auth(token)})).text
-    assert "not_scanned" in body or "未掃描" in body
+    assert "not_scanned" not in body and "未掃描" not in body and "掃毒" not in body
 
 
 async def test_無版本時顯示提示(client, active_user):

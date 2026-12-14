@@ -59,10 +59,10 @@ async def test_搜尋成員後該格自動展開(client, app, oidc, storage):
     assert opened and opened.group(1) == "查看權限與成員"
 
 
-async def test_掃毒狀態不被收進檔案資訊(client, app, oidc, storage):
+async def test_檔案列不顯示掃毒狀態_校驗碼在檔案資訊(client, app, oidc, storage):
+    """T206:「未掃描」徽章拿掉(🔴 需求變更改測試,原本要求它在第一眼看得到);SHA-256 照舊。"""
     _, owner_token, slug, _, _ = await _setup(client, app, oidc, slug="rd-scan")
     body = await _page(client, slug, owner_token)
     for item in re.findall(r'<li class="project-file">(.*?)</li>', body, re.DOTALL):
-        before_details = item.split("<details", 1)[0]
-        assert "未掃描" in before_details, "掃毒狀態必須在第一眼看得到的地方"
+        assert "未掃描" not in item and "掃毒" not in item
         assert "SHA-256" in item.split("<details", 1)[1]

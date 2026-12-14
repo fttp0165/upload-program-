@@ -4,7 +4,8 @@
   🔴 專案名稱、摘要、版本說明、檔名全是使用者可控內容,靠 autoescape 逸出,禁用 |safe。
   🔴 版面順序刻意是「標題列 → 最新版本 → 專案資訊」:來這頁的人十之八九是要抓最新版,
      不該讓他先捲過一堆 metadata(Q8 裁示「最新版本至頂」)。
-  🔴 掃毒狀態必須顯示——這是使用者按下載之前最後看到的畫面。
+  T206(Benny 2026-12-14「病毒掃描跟標示 先拿掉」):掃毒從未接上,畫面不再顯示掃毒狀態;
+     `scan_status` 資料與 API 照舊誠實(CLAUDE.md v2.13)。SHA-256 照舊在「檔案資訊」。
   T181:版面依 Benny 交付的設計稿改版(兩欄、可收合的專案管理、檔案資訊收合)。
 #}
 {% extends "base.html" %}
@@ -153,13 +154,6 @@
                   </div>
                   <p class="project-file-meta">
                     <span>{{ artifact.kind | kind_label }} · <span title="{{ artifact.size_bytes }} bytes">{{ artifact.size_bytes | human_bytes }}</span> · {{ artifact.download_count }} 次下載</span>
-                    {# 🔴 掃毒狀態放在第一眼看得到的地方,不收進「檔案資訊」——
-                       這是使用者按下載之前最後看到的畫面。 #}
-                    {% if artifact.scan_status.value == 'not_scanned' %}
-                      <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
-                    {% else %}
-                      <span class="badge">{{ artifact.scan_status.value }}</span>
-                    {% endif %}
                   </p>
                 </div>
                 {# T142:程式碼需作者同意時,下載鈕換成說明(伺服器端仍會擋)。 #}
@@ -180,9 +174,6 @@
                   <dd><a class="permalink" href="{{ absolute(latest_url(artifact.filename)) }}"
                          >{{ absolute(latest_url(artifact.filename)) }}</a></dd>
                 </dl>
-                {% if artifact.scan_status.value == 'not_scanned' %}
-                  <p class="muted small">尚未接上掃毒;請以 SHA-256 校驗檔案來源。</p>
-                {% endif %}
               </details>
             </li>
           {% endfor %}

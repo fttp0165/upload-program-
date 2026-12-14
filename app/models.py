@@ -19,6 +19,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     Uuid,
+    false,
     true,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -150,6 +151,12 @@ class User(Base):
     # 🔴 **只供管理後台顯示與搜尋,不得作授權依據**(tests/test_org_units.py AST 守門)、不進 log。
     # 🔴 欄位名刻意不叫 groups:`/svc/`、`/mgr/` 是權限,不在這裡(test_groups_claim.py)。
     org_units_cache: Mapped[str | None] = mapped_column(Text, default=None)
+    # T204(Q-20261214-0939):稽核員 —— 只能看「登入紀錄」頁,沒有任何寫入權。
+    # 🔴 不塞進 platform_role:那欄 VARCHAR(6) 放不下 auditor,而且稽核員與管理員是兩件獨立的事
+    #    (一個人可以兩者都是,也可以只是其一)。由平台管理員在使用者頁指派。
+    is_auditor: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false(), nullable=False
+    )
     # T141:這個帳號的單檔上限(bytes)。
     # 🔴 **nullable 而不是「建帳號時填入全站值」**:後者會讓全站上限被調整時,
     # 既有帳號全部卡在舊值,而且看不出哪些是「刻意設定」哪些是「當時的預設快照」。

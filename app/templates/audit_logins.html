@@ -1,0 +1,57 @@
+{#
+  T204:使用者登入紀錄(稽核員與平台管理員)。Benny 2026-12-14「稽核處可以查看使用者登入紀錄」。
+
+  🔴 唯讀、不匯出(Q-20261214-0939);名字與單位只在本服務頁面顯示,不進 API。
+  🔴 一律 autoescape,禁用 |safe(名字、單位、sub 都來自 IdP)。
+#}
+{% extends "base.html" %}
+
+{% block title %}登入紀錄 — upload-program{% endblock %}
+
+{% block content %}
+<h1>使用者登入紀錄</h1>
+<p class="muted">登入成功與停用帳號被拒都會記在這裡。名字與單位是該使用者最後一次登入時的資料;沒有名字時顯示識別碼前 8 碼。</p>
+
+<form method="get" action="{{ url('/audit/logins') }}" class="user-filter" role="search">
+  <label><span>搜尋</span>
+    <input type="search" name="q" value="{{ q }}" maxlength="64" placeholder="名字、識別碼或單位"></label>
+  <label><span>結果</span>
+    <select name="result">
+      {% for value, label in [('all', '全部'), ('login', '登入成功'), ('denied', '停用帳號被拒')] %}
+        <option value="{{ value }}"{% if result == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select></label>
+  <label><span>從</span><input type="date" name="from" value="{{ date_from }}"></label>
+  <label><span>到</span><input type="date" name="to" value="{{ date_to }}"></label>
+  <button type="submit" class="btn btn-sm">套用</button>
+  {% if q or result != 'all' or date_from or date_to %}
+    <a href="{{ url('/audit/logins') }}" class="btn btn-quiet btn-sm">清除</a>
+  {% endif %}
+</form>
+
+<p class="muted small">共 {{ total }} 筆(時間為台北時間)。</p>
+
+{% if events %}
+<table class="login-table">
+  <thead><tr><th>時間</th><th>結果</th><th>名字</th><th>單位</th><th>識別碼</th></tr></thead>
+  <tbody>
+  {% for e in events %}
+    {% set u = people.get(e.actor_id) %}
+    <tr>
+      <td title="{{ e.occurred_at.isoformat(timespec='seconds') }}">{{ e.occurred_at | taipei_time('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>{% if e.action == login_action %}<span class="badge">登入成功</span>{% else %}<span class="badge badge-warn">停用帳號被拒</span>{% endif %}</td>
+      <td>{{ (u.display_name_cache if u else '') or '—' }}</td>
+      <td>{% if u and u.org_units_cache %}{{ u.org_units_cache.split('\n') | join('、') }}{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td>{% if u %}<code title="{{ u.sub }}">{{ u.sub[:8] }}…</code>{% else %}<span class="muted">(帳號已不存在)</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav class="pager">
+  {% if prev_url %}<a href="{{ prev_url }}">← 較新</a>{% endif %}
+  {% if next_url %}<a href="{{ next_url }}">較舊 →</a>{% endif %}
+</nav>
+{% else %}
+<p class="notice">沒有符合條件的登入紀錄。</p>
+{% endif %}
+{% endblock %}

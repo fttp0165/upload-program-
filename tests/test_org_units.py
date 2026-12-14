@@ -169,6 +169,8 @@ def test_授權程式碼不讀單位快取():
         if isinstance(fn, ast.FunctionDef | ast.AsyncFunctionDef) and fn.name not in (
             "admin_users_page",
             "_unit_choices",
+            # T204:登入紀錄頁顯示與搜尋單位(稽核員看的是「誰登入」,單位只是辨識)。
+            "audit_logins_page",
         ):
             used = any(
                 isinstance(n, ast.Attribute) and n.attr == "org_units_cache" for n in ast.walk(fn)

@@ -108,15 +108,6 @@
                       {# T144:🔴 **不截短** —— 校驗用的值截了就沒用。改成點一下全選
                    (`user-select: all`),不必用滑鼠拖 64 個字。 #}
                 <dt>SHA-256</dt><dd><code class="hash">{{ artifact.sha256 }}</code></dd>
-                      <dt>掃毒狀態</dt>
-                      <dd>
-                        {% if artifact.scan_status.value == 'not_scanned' %}
-                          <span class="badge badge-warn" title="scan_status = not_scanned">未掃描</span>
-                          <span class="muted">(尚未接上掃毒;請自行以 SHA-256 校驗來源)</span>
-                        {% else %}
-                          {{ artifact.scan_status.value }}
-                        {% endif %}
-                      </dd>
                     </dl>
                   </li>
                 {% endfor %}

@@ -44,8 +44,6 @@
   <div class="kpi card">
     <div class="kpi-label">檔案</div>
     <div class="kpi-value" data-metric="artifacts-total">{{ kpis.artifacts_total }}</div>
-    {# 掃毒未接上前一律 not_scanned——這個數字是誠實揭露,不是缺陷。 #}
-    <div class="kpi-note">未掃描 <strong data-metric="artifacts-not-scanned">{{ kpis.artifacts_not_scanned }}</strong></div>
   </div>
 
   <div class="kpi card">
@@ -170,16 +168,6 @@
       </div>
     {% endif %}
 
-    {% if todos.not_scanned_artifacts %}
-      <div class="todo card">
-        <h3>未掃描的檔案({{ todos.not_scanned_artifacts }})</h3>
-        <p class="muted">
-          掃毒尚未接上,所有檔案一律標示 <code>not_scanned</code>——這是誠實揭露,
-          不是壞掉。下載頁與 API 都會如實回報這個狀態。
-        </p>
-        <p><a href="{{ url('/help') }}">使用教學的檔案安全規則 →</a></p>
-      </div>
-    {% endif %}
 
   {% endif %}
 </section>

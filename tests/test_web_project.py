@@ -188,17 +188,23 @@ async def test_待開通者看到與API相同的指引文案(client, app, oidc):
 # --- 🔴 下載與校驗資訊 ------------------------------------------------------
 
 
-async def test_掃毒狀態誠實顯示(client, active_user):
-    """🔴 紅線:掃毒未接上前必須誠實標示 not_scanned。
+async def test_畫面不顯示掃毒狀態_API照舊誠實(client, active_user):
+    """T206(Benny 2026-12-14「病毒掃描跟標示 先拿掉」):畫面不再顯示「未掃描」。
 
-    這一頁是使用者按下載之前最後看到的畫面,不能只把它藏在 API 回應裡。
+    🔴 需求變更改測試:原本這條要求畫面看得到 not_scanned(CLAUDE.md 舊紅線)。
+    紅線已改為「資料與 API 照舊誠實、畫面不顯示」(CLAUDE.md v2.13),所以反過來釘:
+    畫面沒有、API 仍是 not_scanned(不得填假的「已掃描」)。
     """
     _, token = active_user
     await _project(client, token)
     await _publish(client, token, "demo-tool", "v1.0.0")
 
     body = (await client.get("/projects/demo-tool", headers={**BROWSER, **auth(token)})).text
-    assert "not_scanned" in body or "未掃描" in body
+    assert "not_scanned" not in body and "未掃描" not in body and "掃毒" not in body
+    assert "SHA-256" in body  # 校驗碼照舊
+    rel = (await client.get("/v1/projects/demo-tool/releases", headers=auth(token))).json()
+    items = rel["items"] if isinstance(rel, dict) else rel
+    assert all(a["scan_status"] == "not_scanned" for r in items for a in r["artifacts"])
 
 
 async def test_顯示校驗資訊與下載次數(client, active_user):

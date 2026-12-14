@@ -133,7 +133,7 @@ class Todos:
             self.pending_users
             or self.open_issues
             or self.pending_reviews
-            or self.not_scanned_artifacts
+            # T206:未掃描不算待辦 —— 掃毒從未接上,它永遠成立,只會讓待辦區永遠不是空的。
             or self.quota_warnings
             or self.stale_drafts
             or self.orphan_projects
